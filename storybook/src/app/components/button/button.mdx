@@ -1,0 +1,138 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from './button.stories';
+
+<Meta of={ButtonStories} />
+
+# Button
+
+The design-system button, in three variants: **filled** (primary emphasis),
+**outline** (medium emphasis), and **transparent** (low emphasis). Mirrors
+the Figma "button / filled" (node `6:636`), "button / outline" (node
+`19:494`), and "button / transparent" (node `37:339`) components. All
+visuals use `@theme` design tokens — no hard-coded values.
+
+## Usage
+
+<Canvas of={ButtonStories.Default} />
+<Controls of={ButtonStories.Default} />
+
+## Sizes
+
+Three sizes — `default` (40px), `medium` (32px), `small` (24px — Figma calls
+this one "inline"; renamed here for consistency with every other sized
+component in this system, e.g. Tag/SegmentedControl's own `small`/`sm`).
+
+<Canvas of={ButtonStories.Sizes} />
+
+## Variants
+
+`filled` for the single most important action; `outline` for medium-emphasis
+secondary actions; `transparent` for the lowest-emphasis actions (no fill,
+no border — just a tinted background on hover/pressed/focus).
+
+<Canvas of={ButtonStories.Outline} />
+<Canvas of={ButtonStories.Transparent} />
+
+## When to use
+
+- ✅ `filled` — the single most important action in a view or section
+- ✅ `outline` — secondary actions next to a filled button
+- ✅ `transparent` — low-emphasis actions inside toolbars, cards, or dense UI where a bordered button would be too heavy
+- ✅ Form submit / confirm
+- ✅ `destructive` for irreversible actions (delete, remove) — pair with confirmation
+
+## When NOT to use
+
+- ❌ Navigation between pages → use a Link
+- ❌ More than one filled button competing in the same section
+
+## States
+
+Real states from Figma: default / hover / pressed / focus / disabled × destructive.
+Hover / pressed / focus are CSS interaction states (shown via the pseudo-states addon).
+
+<Canvas of={ButtonStories.Destructive} />
+<Canvas of={ButtonStories.Focused} />
+<Canvas of={ButtonStories.TransparentHover} />
+<Canvas of={ButtonStories.TransparentFocused} />
+<Canvas of={ButtonStories.AllStates} />
+
+Figma defines no Focus or Pressed variant for any destructive button — the
+DS-wide `--shadow-focus` ring is applied there too for accessibility.
+Confirmed from Figma's per-instance code: `transparent`'s destructive Hover
+uses the 10% background shade (`transparent`'s own Pressed level), one step
+darker than non-destructive Hover's 5%.
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Primary default | background | `--color-action-primary` | `#6760f9` | Figma `action/primary/default` |
+| Primary hover | background | `--color-action-primary-hover` | `#533cee` | Figma `action/primary/hover` |
+| Primary pressed | background | `--color-action-primary-press` | `#4630d0` | Figma `action/primary/press` |
+| Primary disabled | background | `--color-action-primary-disabled` | `#a9b3fe` | Figma `action/primary/disabled` |
+| Filled destructive default | background | `--color-action-error` | `#cc311a` | Figma `action/error/default` |
+| Filled destructive hover | background | `--color-action-error-hover` | `#de4c3c` | Figma `action/error/hover` |
+| Filled destructive disabled | background | `--color-action-error-disabled` | `#e7736a` | Figma `action/error/disabled` |
+| Filled border (default/hover) | border | `--color-border-transparent-level-1` | `#0000001a` | Figma `border/transparent/1-level` |
+| Filled border (pressed) | border | `--color-border-transparent-level-2` | `#00000033` | Figma `border/transparent/2-level` |
+| Filled border (disabled) | border | `--color-border-transparent` | `#0000000d` | Figma `border/transparent/0-default` |
+| Filled label | color | `--color-text-white` | `#ffffff` | Figma `text/base/white` |
+| Outline bg (default/focus/disabled) | background | `--color-action-outline` | `#ffffff` | Figma `action/outline/default` |
+| Outline bg hover | background | `--color-action-outline-hover` | `#0000000d` | Figma `action/outline/hover` |
+| Outline bg pressed | background | `--color-action-transparent-hover` | `#0000001a` | Figma `action/transparent/hover` |
+| Outline border pressed | border | `--color-border-level-1` | `#d6d8db` | Figma `border/solid-default/1-level` |
+| Outline label (default) | color | `--color-text` | `#040711` | Figma `text/base/default` |
+| Outline label disabled | color | `--color-text-disabled` | `#9fa2ab` | Figma `text/base/disabled` |
+| Outline destructive label | color | `--color-text-error` / `-hover` / `-disabled` | `#cc311a` / `#de4c3c` / `#efa9a4` | Figma `text/error/*` |
+| Transparent bg hover | background | `--color-action-transparent` | `#0000000d` (5%) | Figma `action/transparent/default` |
+| Transparent bg pressed/focus-visible base | background | `--color-action-transparent-hover` / `--color-surface` | `#0000001a` (10%) / `#fff` | Figma `action/transparent/hover`; focus uses white |
+| Transparent destructive bg hover | background | `--color-action-transparent-hover` | `#0000001a` (10%) | Figma `action/transparent/hover` (quirk above) |
+| Transparent label (default) | color | `--color-text` | `#040711` | Figma `text/base/default` |
+| Transparent destructive label | color | `--color-text-error` / `-hover` / `-disabled` | `#cc311a` / `#de4c3c` / `#efa9a4` | Figma `text/error/*` |
+| Resting shadow | box-shadow | `--shadow-button` | `0 2px 3px -1px #00000008` | Figma effect `Action/Button` (not used by `transparent`) |
+| Focus ring | box-shadow | `--shadow-focus` | `0 0 0 2px #fff, 0 0 0 4px #a9b3fe` | Figma effect `Action/Focused` |
+| Corner (default/medium) | border-radius | `--radius-default` | `8px` | Figma `border/radius/default` **(new)** |
+| Corner (small) | border-radius | `--radius-sm` | `6px` | Figma `border/radius/small` **(new)** |
+| Label typography (40/32) | font | `text-button` | 15/24 Inter Medium | Figma `button/default` |
+| Label typography (24) | font | `text-button-inline` | 13/20 Inter Medium | Figma `button/inline` (token keeps Figma's name; the `size` prop value was renamed to `small`) |
+| Padding | padding | `spacing*2 / *1 / *0.5` | `8 / 4 / 2px` | Figma → Tailwind spacing |
+
+All colors and shadows come from real Figma variables (`get_design_context` +
+per-variant `get_variable_defs`), mapped to `@theme` tokens. `--radius-sm` and
+`--radius-default` were newly added from Figma `border/radius/*`. No AI-defined colors.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `'filled' \| 'outline' \| 'transparent'` | `'filled'` | Visual emphasis |
+| `size` | `'default' \| 'medium' \| 'small'` | `'default'` | Button height 40 / 32 / 24 (Figma calls the last one "inline") |
+| `destructive` | `boolean` | `false` | Error/destructive styling |
+| `disabled` | `boolean` | `false` | Disables the button |
+| `leftIcon` | `boolean` | `false` | Show the leading icon (Figma `leftIcon`) |
+| `rightIcon` | `boolean` | `false` | Show the trailing icon (Figma `rightIcon`) |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type |
+
+Label goes in the default slot. `leftIcon` / `rightIcon` toggle the icon slots
+(matching Figma's hidden icon layers); the icon size and stroke scale with `size`.
+
+## Code example
+
+```html
+<app-button (click)="save()">Save changes</app-button>
+
+<app-button size="medium" [destructive]="true" (click)="remove()">Delete</app-button>
+
+<app-button [leftIcon]="true">Add item</app-button>
+<app-button variant="outline" [rightIcon]="true">Next</app-button>
+<app-button variant="transparent">Cancel</app-button>
+```
+
+## Accessibility
+
+- Renders a native `<button>` — Enter/Space activation and semantics for free.
+- Visible focus ring on keyboard focus via `--shadow-focus` (`:focus-visible`),
+  including the destructive variant (not defined in Figma, added for a11y).
+- Uses the native `disabled` attribute, so disabled buttons are skipped in tab order.
+- Label text keeps `white-space: nowrap`; provide concise labels.

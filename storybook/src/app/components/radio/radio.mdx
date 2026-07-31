@@ -1,0 +1,94 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as RadioStories from './radio.stories';
+
+<Meta of={RadioStories} />
+
+# Radio
+
+Lets the user pick exactly **one** option from a set of mutually exclusive choices.
+Mirrors the Figma "Radio" component (node `123:269`). All visuals use `@theme`
+design tokens — no hard-coded values.
+
+## Usage
+
+<Canvas of={RadioStories.Default} />
+<Controls of={RadioStories.Default} />
+
+## When to use
+
+- ✅ 2–5 mutually exclusive options that should all be visible at once
+- ✅ When the user must actively choose one value before proceeding
+- ✅ Inside a labelled group (share one `name` so only one can be selected)
+
+## When NOT to use
+
+- ❌ Toggling a single on/off setting → use a **Switch** or **Checkbox**
+- ❌ Selecting more than one value → use **Checkboxes**
+- ❌ More than ~6 options, or options that don't fit on screen → use a **Select**
+
+## States
+
+Real states defined in Figma: Enabled / Hover / Focus / Pressed / Disabled ×
+Active On/Off. Hover, Focus and Pressed are CSS interaction states (shown here via
+the pseudo-states addon). There is **no Error state** — it is not defined in Figma
+and was intentionally not invented.
+
+<Canvas of={RadioStories.Focused} />
+<Canvas of={RadioStories.Disabled} />
+<Canvas of={RadioStories.AllStates} />
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Control (resting) | background | `--color-surface` | `#ffffff` | Figma `surface/base/0-default` |
+| Unchecked ring | border-color | `--color-border-strong` | `#00000066` | Figma `border/transparent/3-border-strong` |
+| Unchecked hover | background | `--color-surface-level-1` | `#f6f6f7` | Figma `surface/base/1-level` |
+| Unchecked pressed | background | `--color-surface-level-2` | `#f2f2f2` | Figma `surface/base/2-level` |
+| Checked ring + dot | border / dot | `--color-action-primary` | `#6760f9` | Figma `action/primary/default` |
+| Checked hover | border / dot | `--color-action-primary-hover` | `#533cee` | Figma `action/primary/hover` |
+| Checked pressed | border / dot | `--color-action-primary-press` | `#4630d0` | Figma `action/primary/press` |
+| Focus (any) | box-shadow | `--shadow-focus` | `0 0 0 2px #fff, 0 0 0 4px #a9b3fe` | Figma effect `Action/Focused` |
+| Disabled ring (off & on) | border | `--color-border-level-1` | `#d6d8db` | Figma `border/solid-default/1-level` |
+| Disabled checked dot | dot | `--color-border-level-1` | `#d6d8db` | Figma `border/solid-default/1-level` |
+| Disabled background | background | `--color-surface-level-1` | `#f6f6f7` | Figma `surface/base/1-level` |
+| Control size | width/height | `calc(var(--spacing) * 6)` | `24px` | Figma (24×24) → Tailwind spacing |
+| Dot | width/height | `calc(var(--spacing) * 2.5)` | `10px` | Tailwind spacing scale |
+| Ring | border-width | `calc(var(--spacing) * 0.5)` | `2px` | Figma stroke → Tailwind spacing |
+| Gap to label | gap | `gap-2` | `8px` | Existing Tailwind spacing |
+| Label | typography | `text-body-md` | 15/24 Inter | Existing `@theme` (body/M) |
+
+All colors and the focus shadow come from real Figma variables (via `get_variable_defs`),
+mapped to existing `@theme` tokens. No AI-defined colors.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `checked` | `boolean` (model) | `false` | Selected state (Figma "Active On/Off"). Two-way bindable via `[(checked)]` |
+| `disabled` | `boolean` | `false` | Disables interaction |
+| `name` | `string` | `''` | Radio group name — native grouping so only one is selectable |
+| `value` | `string` | — | Value submitted when this option is selected |
+
+## Code example
+
+```html
+<!-- Grouped radios: same [name], only one selectable -->
+<app-radio name="plan" value="basic" [(checked)]="isBasic">Basic</app-radio>
+<app-radio name="plan" value="pro" [(checked)]="isPro">Pro</app-radio>
+
+<!-- Disabled -->
+<app-radio name="plan" value="legacy" [disabled]="true">Legacy</app-radio>
+```
+
+## Accessibility
+
+- Built on a native `<input type="radio">` — keyboard support (arrow keys move within
+  a group, Space selects) and screen-reader semantics come for free.
+- Visible focus ring on keyboard focus via `--shadow-focus` (`:focus-visible`).
+- Uses the native `disabled` attribute (not just `aria-disabled`), so disabled options
+  are skipped in tab/arrow navigation.
+- Always wrap in a `<label>` (this component does — the projected content is the label),
+  so the whole row is clickable and announced.
+- Group related radios in a `<fieldset>` with a `<legend>` at the form level for a
+  group-level accessible name.

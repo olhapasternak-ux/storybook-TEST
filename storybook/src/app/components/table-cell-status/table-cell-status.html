@@ -1,0 +1,18 @@
+<div [class]="cellClasses()" role="cell" [attr.aria-selected]="state() === 'selected' ? true : null">
+  @if (empty()) {
+    <!-- empty state — "-" placeholder in disabled colour -->
+    <span class="text-body-md text-text-disabled">-</span>
+  } @else {
+    <!-- projected status tag (Atoms/Tag, status="blue" with leading dot) -->
+    <ng-content />
+  }
+
+  @if (editable()) {
+    <!-- table-cell-hover-overlay: rounded inset tint — the inline-editing
+         affordance. Shown on hover, and persistently in the editing state;
+         holds optional edit controls via [cellAction]. -->
+    <div [class]="overlayClasses()" aria-hidden="true">
+      <ng-content select="[cellAction]" />
+    </div>
+  }
+</div>

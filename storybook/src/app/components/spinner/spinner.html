@@ -1,0 +1,19 @@
+<span
+  class="relative inline-block shrink-0 text-action-primary animate-spin motion-reduce:[animation-duration:2.5s]"
+  role="status"
+  aria-label="Loading"
+  [style.width.px]="size()"
+  [style.height.px]="size()"
+>
+  <span
+    class="absolute inset-0 rounded-full [background:conic-gradient(from_90deg,rgba(103,96,249,0)_0deg,var(--color-action-primary)_360deg)] [mask-image:radial-gradient(closest-side,transparent_calc(100%-var(--spinner-stroke)),#000_calc(100%-var(--spinner-stroke)))] [-webkit-mask-image:radial-gradient(closest-side,transparent_calc(100%-var(--spinner-stroke)),#000_calc(100%-var(--spinner-stroke)))]"
+    [style.--spinner-stroke.px]="strokeWidth()"
+    aria-hidden="true"
+  ></span>
+  <svg class="absolute top-[39.97%] right-0 w-[8.7106%] h-[14.199%]" viewBox="0 0 4.18107 6.81527" fill="none" aria-hidden="true">
+    <path
+      d="M1.74431 0.0166609C2.8398 -0.124676 3.84244 0.648817 3.98378 1.74431C4.11517 2.76269 4.18107 3.78845 4.18107 4.81527C4.18107 5.91984 3.28563 6.81527 2.18107 6.81527C1.0765 6.81527 0.181066 5.91984 0.181066 4.81527C0.181066 3.95959 0.126154 3.10478 0.0166605 2.25613C-0.124674 1.16064 0.648817 0.157999 1.74431 0.0166609Z"
+      fill="currentColor"
+    />
+  </svg>
+</span>

@@ -1,0 +1,342 @@
+@import "tailwindcss";
+
+/* Explicit source globs so Tailwind generates utilities under every build tool
+   (Angular esbuild AND Storybook Vite). Paths are relative to this file (src/). */
+@source "./**/*.{html,ts}";
+
+/* ============================================================================
+   XILO 2.0 — Design System · Color tokens
+   Source of truth: Figma library "XILO 2.0 / Design System" (color variables)
+   Generated via Figma MCP (get_variable_defs). Tailwind v4 @theme format.
+
+   Two tiers:
+     1. Primitives — raw color ramps + alpha (source hex values live here)
+     2. Semantic   — role-based tokens referencing primitives via var()
+   Utilities are generated automatically, e.g. bg-brand-500, text-text-secondary,
+   border-border-strong, bg-surface-primary.
+   ============================================================================ */
+
+@theme static {
+  /* ---------- Font family ---------- */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+
+  /* ---------- Primitives · Accent (cyan) ---------- */
+  --color-accent-50: #ecfeff;
+  --color-accent-100: #cefafe;
+  --color-accent-200: #a2f4fd;
+  --color-accent-300: #52eafd;
+  --color-accent-400: #00d3f2;
+  --color-accent-500: #00b8db;
+  --color-accent-600: #0092b8;
+  --color-accent-700: #007595;
+  --color-accent-800: #015f79;
+  --color-accent-900: #0f4e64;
+  --color-accent-950: #073345;
+
+  /* ---------- Primitives · Brand (blue) ---------- */
+  --color-brand-25: #f2f7ff;
+  --color-brand-50: #eff5ff;
+  --color-brand-100: #dbe8fe;
+  --color-brand-200: #bfd7fe;
+  --color-brand-300: #93bbfd;
+  --color-brand-400: #6098fa;
+  --color-brand-500: #3b76f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4fd8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-brand-950: #172554;
+
+  /* ---------- Primitives · Gray (neutral) ---------- */
+  --color-gray-25: #fbfbfb;
+  --color-gray-50: #f6f6f7;
+  --color-gray-100: #f2f2f2;
+  --color-gray-200: #ebebed;
+  --color-gray-300: #d6d8db;
+  --color-gray-400: #9fa2ab;
+  --color-gray-500: #656975;
+  --color-gray-600: #484f5c;
+  --color-gray-700: #23262f;
+  --color-gray-800: #181d25;
+  --color-gray-950: #040711;
+
+  /* ---------- Primitives · Green (success) ---------- */
+  --color-green-50: #f3fdf5;
+  --color-green-100: #e4fbe8;
+  --color-green-200: #caf5d2;
+  --color-green-300: #a1edae;
+  --color-green-400: #73da7e;
+  --color-green-500: #5dc460;
+  --color-green-600: #4ba24b;
+  --color-green-700: #3c7f3f;
+  --color-green-800: #326436;
+  --color-green-900: #2a5230;
+  --color-green-950: #142d18;
+
+  /* ---------- Primitives · Orange (warning) ---------- */
+  --color-orange-50: #fefbec;
+  --color-orange-100: #fbf4cb;
+  --color-orange-200: #f7e791;
+  --color-orange-300: #f5d552;
+  --color-orange-400: #f0be0f;
+  --color-orange-500: #eaa100;
+  --color-orange-600: #cd7a00;
+  --color-orange-700: #a85701;
+  --color-orange-800: #87440d;
+  --color-orange-900: #6e3912;
+  --color-orange-950: #3e1d05;
+
+  /* ---------- Primitives · Red (error) ---------- */
+  --color-red-50: #fcf3f3;
+  --color-red-100: #f8e4e2;
+  --color-red-200: #f4cdca;
+  --color-red-300: #efa9a4;
+  --color-red-400: #e7736a;
+  --color-red-500: #de4c3c;
+  --color-red-600: #cc311a;
+  --color-red-700: #aa2814;
+  --color-red-800: #8c2618;
+  --color-red-900: #73261d;
+  --color-red-950: #3e100b;
+
+  /* ---------- Primitives · Black alpha (suffix = opacity %) ---------- */
+  --color-black-5: #0000000d;
+  --color-black-10: #0000001a;
+  --color-black-20: #00000033;
+  --color-black-30: #0000004d;
+  --color-black-40: #00000066;
+  --color-black-50: #00000080;
+  --color-black-60: #00000099;
+  --color-black-70: #000000b2;
+  --color-black-80: #000000cc;
+  --color-black-90: #000000e5;
+  --color-black-100: #000000;
+
+  /* ---------- Primitives · White alpha (suffix = opacity %) ---------- */
+  --color-white-5: #ffffff0d;
+  --color-white-10: #ffffff1a;
+  --color-white-20: #ffffff33;
+  --color-white-30: #ffffff4d;
+  --color-white-40: #ffffff66;
+  --color-white-50: #ffffff80;
+  --color-white-60: #ffffff99;
+  --color-white-70: #ffffffb2;
+  --color-white-80: #ffffffcc;
+  --color-white-90: #ffffffe5;
+  --color-white-100: #ffffff;
+
+  /* ======================================================================
+     Semantic tokens (Figma group "○ …-2_0") — reference primitives
+     ====================================================================== */
+
+  /* ---------- Action ---------- */
+  --color-action-primary: var(--color-brand-500);
+  --color-action-primary-hover: var(--color-brand-600);
+  --color-action-primary-press: var(--color-brand-700);
+  --color-action-primary-disabled: var(--color-brand-300);
+
+  --color-action-secondary: var(--color-gray-950);
+  --color-action-secondary-hover: var(--color-gray-600);
+  --color-action-secondary-disabled: var(--color-gray-400);
+
+  --color-action-accent: var(--color-accent-700);
+  --color-action-accent-hover: var(--color-accent-600);
+  --color-action-accent-disabled: var(--color-accent-500);
+
+  --color-action-success: var(--color-green-700);
+  --color-action-success-hover: var(--color-green-600);
+  --color-action-success-disabled: var(--color-green-500);
+
+  --color-action-warning: var(--color-orange-700);
+  --color-action-warning-hover: var(--color-orange-600);
+  --color-action-warning-disabled: var(--color-orange-500);
+
+  --color-action-error: var(--color-red-600);
+  --color-action-error-hover: var(--color-red-500);
+  --color-action-error-disabled: var(--color-red-400);
+
+  --color-action-outline: var(--color-white-100);
+  --color-action-outline-hover: var(--color-black-5);
+  --color-action-outline-disabled: var(--color-white-100);
+
+  --color-action-transparent: var(--color-black-5);
+  --color-action-transparent-hover: var(--color-black-10);
+  --color-action-transparent-disabled: var(--color-black-20);
+
+  /* ---------- Surface ---------- */
+  --color-surface: var(--color-white-100);
+  --color-surface-level-05: var(--color-gray-25);
+  --color-surface-level-1: var(--color-gray-50);
+  --color-surface-level-2: var(--color-gray-100);
+  --color-surface-level-3: var(--color-gray-200);
+
+  --color-surface-primary: var(--color-brand-25);
+  --color-surface-primary-level-1: var(--color-brand-50);
+  --color-surface-primary-level-2: var(--color-brand-100);
+
+  --color-surface-accent: var(--color-accent-50);
+  --color-surface-accent-level-1: var(--color-accent-100);
+
+  --color-surface-success: var(--color-green-50);
+  --color-surface-success-level-1: var(--color-green-100);
+
+  --color-surface-warning: var(--color-orange-50);
+  --color-surface-warning-level-1: var(--color-orange-100);
+
+  --color-surface-error: var(--color-red-50);
+  --color-surface-error-level-1: var(--color-red-100);
+
+  /* ---------- Text ---------- */
+  --color-text: var(--color-gray-950);
+  --color-text-secondary: var(--color-gray-500);
+  --color-text-disabled: var(--color-gray-400);
+  --color-text-white: var(--color-white-100);
+  --color-text-white-secondary: var(--color-white-80);
+
+  --color-text-accent: var(--color-accent-700);
+  --color-text-accent-hover: var(--color-accent-600);
+  --color-text-accent-disabled: var(--color-accent-500);
+
+  --color-text-link: var(--color-brand-500);
+  --color-text-link-hover: var(--color-brand-600);
+  --color-text-link-disabled: var(--color-brand-300);
+
+  --color-text-success: var(--color-green-700);
+  --color-text-success-hover: var(--color-green-600);
+  --color-text-success-disabled: var(--color-green-500);
+
+  --color-text-warning: var(--color-orange-700);
+  --color-text-warning-hover: var(--color-orange-600);
+  --color-text-warning-disabled: var(--color-orange-500);
+
+  --color-text-error: var(--color-red-600);
+  --color-text-error-hover: var(--color-red-500);
+  --color-text-error-disabled: var(--color-red-300);
+
+  /* ---------- Border ---------- */
+  --color-border: var(--color-gray-100);
+  --color-border-level-1: var(--color-gray-300);
+  --color-border-primary: var(--color-brand-500);
+  --color-border-primary-level-1: var(--color-brand-600);
+  --color-border-transparent: var(--color-black-5);
+  --color-border-transparent-level-1: var(--color-black-10);
+  --color-border-transparent-level-2: var(--color-black-20);
+  --color-border-strong: var(--color-black-40);
+
+  /* ======================================================================
+     Typography — Figma text styles (family "Inter")
+     Each --text-* token sets font-size; the paired modifiers set
+     line-height, font-weight and letter-spacing, so `text-<name>`
+     reproduces the full Figma style. Utilities: text-h1, text-body-md, …
+     ====================================================================== */
+
+  /* ---------- Headings ---------- */
+  --text-h1: 32px;
+  --text-h1--line-height: 40px;
+  --text-h1--font-weight: 600;
+  --text-h1--letter-spacing: -2px;
+
+  --text-h2: 26px;
+  --text-h2--line-height: 32px;
+  --text-h2--font-weight: 600;
+  --text-h2--letter-spacing: -1px;
+
+  --text-h3: 22px;
+  --text-h3--line-height: 27px;
+  --text-h3--font-weight: 600;
+  --text-h3--letter-spacing: -1px;
+
+  /* ---------- Body ---------- */
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+  --text-body-lg--letter-spacing: 0px;
+
+  --text-body-lg-medium: 18px;
+  --text-body-lg-medium--line-height: 24px;
+  --text-body-lg-medium--font-weight: 500;
+  --text-body-lg-medium--letter-spacing: 0px;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--font-weight: 400;
+  --text-body-md--letter-spacing: 0px;
+
+  --text-body-md-medium: 15px;
+  --text-body-md-medium--line-height: 21px;
+  --text-body-md-medium--font-weight: 500;
+  --text-body-md-medium--letter-spacing: 0px;
+
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+  --text-body-sm--letter-spacing: 0px;
+
+  --text-body-sm-medium: 13px;
+  --text-body-sm-medium--line-height: 20px;
+  --text-body-sm-medium--font-weight: 500;
+  --text-body-sm-medium--letter-spacing: 0px;
+
+  /* ---------- Caption ---------- */
+  --text-caption: 13px;
+  --text-caption--line-height: 20px;
+  --text-caption--font-weight: 400;
+  --text-caption--letter-spacing: 0px;
+
+  --text-caption-medium: 13px;
+  --text-caption-medium--line-height: 20px;
+  --text-caption-medium--font-weight: 500;
+  --text-caption-medium--letter-spacing: 0px;
+
+  /* ---------- Button ---------- */
+  --text-button: 15px;
+  --text-button--line-height: 24px;
+  --text-button--font-weight: 500;
+  --text-button--letter-spacing: 0px;
+
+  --text-button-inline: 13px;
+  --text-button-inline--line-height: 20px;
+  --text-button-inline--font-weight: 500;
+  --text-button-inline--letter-spacing: 0px;
+
+  /* ======================================================================
+     Shadows — Figma effect styles. Utilities: shadow-elevation-1, shadow-focus…
+     Colors reference primitives where a token exists; raw hex otherwise.
+     Scroll-indicator tokens are inset (inner) shadows.
+     ====================================================================== */
+  --shadow-elevation-1: 0 2px 4px 0 var(--color-black-10), 0 4px 8px 0 var(--color-black-5);
+  --shadow-elevation-2: 0 16px 32px -12px var(--color-black-10);
+  --shadow-elevation-3: 0 16px 32px -12px var(--color-black-20);
+  --shadow-scroll-top: inset 0 5px 17px -5px #9d9fa61c;
+  --shadow-scroll-bottom: inset 0 -5px 17px -5px #9d9fa61c;
+  --shadow-button: 0 2px 3px -1px #00000008;
+  --shadow-focus: 0 0 0 2px var(--color-white-100), 0 0 0 4px var(--color-action-primary-disabled);
+
+  /* ======================================================================
+     Radius — Figma "border/radius/*". Utilities: rounded-xs, rounded-lg …
+     ====================================================================== */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* ======================================================================
+     Animations — Figma motion/effect. Utilities: animate-shimmer …
+     ====================================================================== */
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+/* Loading shimmer — sweeps a light highlight across clipped text
+   (StepHeader "Loading" variant, Figma "Text Shimmer Effect"). */
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* You can add global styles to this file, and also import other style files */

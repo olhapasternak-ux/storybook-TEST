@@ -1,0 +1,97 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TableCellCheckboxStories from './table-cell-checkbox.stories';
+
+<Meta of={TableCellCheckboxStories} />
+
+# TableCellCheckbox
+
+The row-select checkbox cell for a data row. Mirrors the Figma
+"table-cell / checkbox" set (node `474:3805`): a single
+[`Checkbox`](?path=/docs/atoms-checkbox--docs) in the shared cell frame.
+
+One of several **per-content-type cell components**; it reuses the same frame
+(background per state, bottom divider, square corners) as `TableCellTags` /
+`TableCellStatus`. **Simpler** than those: Figma defines only `State` =
+Default / Selected / Hover here — there is **no** "Inline editing" Type and
+**no** editing overlay. Hover is a live `:hover` (grey tint); `selected` is
+the persistent purple-tint row-selected surface. Content is **centred** by
+default (checkbox columns are narrow), overridable via `align`.
+
+In Figma the checkbox is unchecked when Default and checked when Selected,
+but `checked` is an independent two-way model here so any pairing can be
+shown.
+
+## Usage
+
+<Canvas of={TableCellCheckboxStories.Default} />
+<Controls of={TableCellCheckboxStories.Default} />
+
+## States
+
+<Canvas of={TableCellCheckboxStories.Selected} />
+<Canvas of={TableCellCheckboxStories.Hover} />
+<Canvas of={TableCellCheckboxStories.Indeterminate} />
+
+## All variants
+
+<Canvas of={TableCellCheckboxStories.AllVariants} />
+
+## When to use
+
+- ✅ The leading row-select column of a data table
+- ✅ `indeterminate` for a "select all" header when only some rows are selected
+
+## When NOT to use
+
+- ❌ Column headers with text → use `TableHeaderCell`
+- ❌ An on/off setting cell → use `TableCellToggle`
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Default | background | `--color-surface` | `#ffffff` | Figma `surface/base/0-default` |
+| Hover | background | `--color-surface-level-05` | `#fbfbfb` | Figma `surface/base/0,5-level` |
+| Selected | background | `--color-surface-primary-level-1` | `#eff2fe` | Figma `surface/primary/1-default` |
+| Row divider | border-bottom | `--color-border-transparent` | `#0000000d` (5%) | Figma `border/transparent/0-default` |
+| Cell corner radius | border-radius | — (none) | `0` | Squared per design team so cells tile |
+| Cell size / padding | size | `w-10` / `h-12` / `p-3` | 40 × 48 / 12px | Figma frame — fixed 40×48 (narrow row-select column, does not stretch) |
+| Checkbox (checked) | fill | `--color-action-primary` | `#6760f9` | Figma `action/primary/default` (via `Checkbox`) |
+
+All tokens already existed in `styles.css` — no new tokens were added.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `state` | `'default' \| 'selected'` | `'default'` | Persistent state (Figma `State`; Hover is a live `:hover`) |
+| `checked` | `boolean` | `false` | Checked state of the inner checkbox (two-way) |
+| `indeterminate` | `boolean` | `false` | Mixed state of the inner checkbox (two-way) |
+| `disabled` | `boolean` | `false` | Disables the inner checkbox |
+| `align` | `'left' \| 'center' \| 'right'` | `'center'` | Content alignment |
+
+## Code example
+
+```html
+<!-- row-select cell -->
+<app-table-cell-checkbox [(checked)]="row.selected" />
+
+<!-- selected row -->
+<app-table-cell-checkbox state="selected" [checked]="true" />
+
+<!-- select-all header -->
+<app-table-cell-checkbox [indeterminate]="someButNotAllSelected" />
+```
+
+## Accessibility
+
+- `role="cell"` with `aria-selected` on selected cells; the inner
+  `Checkbox` is a native `<input type="checkbox">` (labelled, focusable).
+  Pair with `role="row"`/`role="rowgroup"` (or native `<td>`/`<tr>`) at the
+  table level.
+
+## Related components
+
+- `TableCellToggle` — the on/off sibling with the same frame
+- `TableCellTags` / `TableCellStatus` — the tag-content siblings
+- [Checkbox](?path=/docs/atoms-checkbox--docs) — the control rendered inside this cell

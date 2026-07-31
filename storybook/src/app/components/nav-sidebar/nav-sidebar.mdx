@@ -1,0 +1,156 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as NavSidebarStories from './nav-sidebar.stories';
+
+<Meta of={NavSidebarStories} />
+
+# NavSidebar
+
+The app shell's sidebar navigation. Mirrors the Figma "nav-sidebar"
+component (node `355:1316`): org header, search, notifications, the main
+nav list, and a footer help action — composed from
+[`NavItem`](?path=/docs/atoms-navitem--docs) rows. Covers both Figma
+variants: `collapsed=no` (node `355:1317`) and `collapsed=yes` (node
+`355:1323`).
+
+**Scope note:** deliberately excludes Figma's "nav-section / space" (nodes
+`355:1320` / `355:1326`) — the "Sales" workspace-switcher row with its "..."
+more button — per explicit request. Everything else from the Figma frame
+is here.
+
+## Usage
+
+<Canvas of={NavSidebarStories.Default} />
+<Controls of={NavSidebarStories.Default} />
+
+## Collapsed vs expanded
+
+<Canvas of={NavSidebarStories.ExpandedVsCollapsed} />
+
+Collapsed swaps every row to icon-only and moves the sidebar-toggle button
+from the header row into its own row at the top of the fixed section —
+matching Figma's own structure (it's a different sub-tree per variant, not
+a CSS-only reflow). The notification indicator also changes shape: a count
+pill (via [`IconBadge`](?path=/docs/atoms-iconbadge--docs)) when expanded,
+a plain dot overlaid on the bell icon when collapsed — both are the same
+`showNotifBadge` prop, matching Figma's own boolean.
+
+## Active item
+
+Real apps mark the current route active via `activeItem` (an id from the
+hardcoded nav list — see Props below), which renders that row with
+`NavItem`'s `current` state.
+
+<Canvas of={NavSidebarStories.WithActiveItem} />
+<Canvas of={NavSidebarStories.WithActiveItemCollapsed} />
+
+## Without the notification badge
+
+<Canvas of={NavSidebarStories.WithoutNotifBadge} />
+
+## Edge case — long organization name
+
+<Canvas of={NavSidebarStories.LongOrgName} />
+
+## The main nav list is hardcoded, not data-driven
+
+Figma's "nav-sidebar" is a concrete instance (Clients, Tasks, Dashboard,
+Reports, Forms, Links, Master Forms, Task History, Analytics, Workflows,
+Settings) — not a template with an arbitrary `items` array prop. This
+component matches that 1:1 rather than inventing an `items` input Figma
+never defined. Dashboard and Analytics intentionally share the same Figma
+icon (`ic/outline/chart-analytics`) — confirmed from the source, not a
+copy/paste mistake here.
+
+## Real icons, reconstructed from Figma's own exports
+
+Every icon (org logo excepted) is rebuilt from Figma's own per-vector SVG
+exports via an internal `<app-nav-icon>` helper (see `nav-icons-data.ts`)
+— Figma positions each icon's sub-paths with independent insets inside a
+shared frame rather than one path on a unified canvas, so this reconstructs
+that structure directly instead of hand-merging coordinates. The org logo
+(`icon/placeholder-logo`) is a plain CSS construct in Figma itself (a
+purple square + a rotated white-bordered square) — reproduced the same way
+here, not as an SVG.
+
+## When to use
+
+- ✅ The primary app-shell sidebar navigation
+- ✅ When you need both an expanded (labeled) and collapsed (icon-only) rail
+
+## When NOT to use
+
+- ❌ A single reusable nav row outside this shell → use [`NavItem`](?path=/docs/atoms-navitem--docs) directly
+- ❌ A top tab bar → use [`Tab`](?path=/docs/atoms-tab--docs) / `SegmentedControl` instead
+
+## Design tokens used
+
+| Element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Section dividers (fixed/footer borders) | border-color | `--color-border-transparent` | `#0000000d` (5%) | Figma `border/transparent/0-default` |
+| Search field border | border-color | `--color-border-transparent-level-1` | `#0000001a` (10%) | Figma `border/transparent/1-level` |
+| Search field bg | background | `--color-action-outline` | `#ffffff` | Figma `action/outline/default` |
+| Search field shadow | box-shadow | `--shadow-button` | `0 2px 3px -1px #00000008` | Closest existing token to Figma's one-off `0 2px 1.5px rgba(0,0,0,0.03)` — reused rather than adding a near-duplicate |
+| Org logo bg | background | `--color-action-primary` | `#6760f9` | Figma `action/primary/default` |
+| Org logo border | border-color | `--color-border-transparent` | `#0000000d` (5%) | Figma `border/transparent/0-default` |
+| Org name / search label text | color | `--color-text` | `#040711` | Figma `text/base/default` |
+| Help / collapse-toggle icon | color | `--color-text-secondary` (help) / `--color-text` (toggle, chevron) | `#656975` / `#040711` | Figma per-icon instance color |
+| Keycap (⌘ / K) bg | background | `--color-action-transparent` | `#0000000d` (5%) | Figma `action/transparent/default` |
+| Keycap shadow | box-shadow | — | `0 1px 0 #0000001a` | Figma's own literal keycap bevel — no semantic token matches a one-off 1px shadow |
+| Notification badge | — | `<app-icon-badge type="primary">` | — | Reused from node `198:256` (see IconBadge docs) |
+| Row/section corner radius | border-radius | `--radius-default` | `8px` | Figma `border/radius/default` |
+| Section padding | padding | `calc(var(--spacing) * 3)` | `12px` | Figma `12px` |
+| Expanded width | width | — | `256px` | Figma `collapsed=no` frame |
+| Collapsed width | width | — | `56px` | Figma `collapsed=yes` frame |
+
+All `NavItem`-rendered rows (search excepted) inherit `NavItem`'s own token
+mapping — see its docs for the Default/Hover/Current color table. No new
+tokens were added for this component.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `collapsed` | `boolean` | `false` | Collapsed icon-only rail vs expanded layout. Two-way bindable via `[(collapsed)]` |
+| `orgName` | `string` | `'Acme Insurance'` | Organization/workspace name in the header |
+| `activeItem` | `string \| null` | `null` | id of the main nav row to render as `current`: `clients` / `tasks` / `dashboard` / `reports` / `forms` / `links` / `masterForms` / `taskHistory` / `analytics` / `workflows` / `settings` |
+| `notifCount` | `number` | `1` | Notification badge count (expanded) |
+| `showNotifBadge` | `boolean` | `true` | Show the notification indicator at all (Figma `showNotifBadge`) |
+
+## Outputs
+
+| Output | Payload | Fired when |
+|---|---|---|
+| `orgMenuClick` | `void` | The header org/workspace row is clicked |
+| `searchClick` | `void` | The search row is clicked |
+| `notificationsClick` | `void` | The notifications row is clicked |
+| `itemClick` | `string` (item id) | A main nav row is clicked |
+| `helpClick` | `void` | The footer help action is clicked |
+
+## Code example
+
+```html
+<app-nav-sidebar
+  orgName="Acme Insurance"
+  [activeItem]="currentRouteId"
+  [(collapsed)]="sidebarCollapsed"
+  (itemClick)="router.navigate([$event])"
+  (searchClick)="openCommandPalette()"
+  (notificationsClick)="openNotifications()"
+  (helpClick)="openHelp()"
+/>
+```
+
+## Accessibility
+
+- Renders a `<nav aria-label="Main">` landmark.
+- Every row is a real `<button>` — reachable and activatable with the
+  keyboard out of the box.
+- Icon-only (collapsed) rows currently rely on `NavItem`'s visible label
+  being hidden rather than removed from the accessibility tree — pair with
+  a tooltip or `aria-label` override at the call site if collapsed rows
+  ship to production before that's addressed.
+
+## Related components
+
+- [NavItem](?path=/docs/atoms-navitem--docs) — the row this component composes
+- [IconBadge](?path=/docs/atoms-iconbadge--docs) — the notification count pill

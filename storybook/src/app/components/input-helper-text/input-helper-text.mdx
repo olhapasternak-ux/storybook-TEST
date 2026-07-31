@@ -1,0 +1,71 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as InputHelperTextStories from './input-helper-text.stories';
+
+<Meta of={InputHelperTextStories} />
+
+# InputHelperText
+
+The helper/status text that sits below form inputs. Mirrors the Figma
+"Input/Helper Text" component (node `7628:5140`). Real variants: type
+(Default/Error) × size (S/M), plus an `icon` boolean. Static — no
+interactive states. All visuals use `@theme` design tokens.
+
+Figma also defines `Warning`/`Success` types — dropped here per team
+decision, not implemented. Only `default` and `error` ship.
+
+## Usage
+
+<Canvas of={InputHelperTextStories.Default} />
+<Controls of={InputHelperTextStories.Default} />
+
+## Types × sizes
+
+<Canvas of={InputHelperTextStories.AllVariants} />
+
+## Icon
+
+Off by default. Reproduced as a `currentColor` circle placeholder (both `default`/`error` are round icons in Figma) since the real asset is a temporary URL.
+
+<Canvas of={InputHelperTextStories.WithIcon} />
+
+## When to use
+
+- ✅ Below any form input to show guidance (`default`) or a validation error (`error`)
+- ✅ Pair with the input's own error border state (not part of this component)
+
+## Design tokens used
+
+| Type | Color | Value | Source |
+|---|---|---|---|
+| default | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` |
+| error | `--color-text-error` | `#cc311a` | Figma `text/error/default` |
+
+| Size | Font | Value | Source |
+|---|---|---|---|
+| S | `--text-body-sm` | 13/20 Inter Regular | Figma `body/S/regular` |
+| M | `--text-body-md` | 15/24 Inter Regular | Figma `body/M/regular` |
+
+All tokens already existed in `tokens.css` — no new tokens were added.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `type` | `'default' \| 'error'` | `'default'` | Semantic tone (Figma `type`) |
+| `size` | `'S' \| 'M'` | `'S'` | Figma `size` |
+| `icon` | `boolean` | `false` | Show the leading icon |
+
+Text goes in the default slot.
+
+## Code example
+
+```html
+<app-input-helper-text>Must be at least 8 characters</app-input-helper-text>
+<app-input-helper-text type="error" [icon]="true">Passwords don't match</app-input-helper-text>
+```
+
+## Accessibility
+
+- Purely visual — for error text tied to a specific input, wire it via
+  `aria-describedby` on the actual `<input>` at the call site, not color
+  alone.

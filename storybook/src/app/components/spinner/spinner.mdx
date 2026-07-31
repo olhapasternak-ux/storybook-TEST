@@ -1,0 +1,74 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SpinnerStories from './spinner.stories';
+
+<Meta of={SpinnerStories} />
+
+# Spinner
+
+The design-system loading indicator. Mirrors the Figma "Spinner" component
+(node `7463:49270`): a ring filled with a conic gradient that fades from
+transparent to solid `action/primary` as it sweeps clockwise, plus a small
+solid highlight dot at the leading edge. The whole assembly rotates
+continuously via CSS animation.
+
+## Usage
+
+<Canvas of={SpinnerStories.Default} />
+<Controls of={SpinnerStories.Default} />
+
+## Sizes
+
+Figma only defines a 48px instance; `size` (`16 | 20 | 24 | 32 | 40`) is
+AI-defined per the requested set — the ring's stroke-to-diameter ratio and
+the dot's position/size are proportions carried over from the 48px
+original, so every size stays visually consistent.
+
+<Canvas of={SpinnerStories.AllSizes} />
+
+## When to use
+
+- ✅ Inline loading state inside a button, field, or control (e.g. [Control](?path=/docs/atoms-inputcontrol--docs)'s own `loading` state)
+- ✅ A standalone loading indicator for an async region of a page
+
+## When NOT to use
+
+- ❌ Full-page/skeleton loading → prefer skeleton placeholders that mirror the eventual content's shape
+- ❌ Determinate progress (e.g. a known percentage) → a spinner communicates indeterminate "working", not measured progress
+
+## Design tokens used
+
+| Property | Token | Value | Source |
+|---|---|---|---|
+| Ring color (solid end) | `--color-action-primary` | `#6760f9` | Figma `action/primary/default` (gradient's solid stop) |
+| Ring color (transparent start) | `--color-action-primary` at alpha 0 | `rgba(103, 96, 249, 0)` | Figma gradient stop `rgba(103, 96, 249, 0)` — spelled out literally so the conic-gradient interpolates through the hue, not through gray |
+| Dot fill | `currentColor` (→ `--color-action-primary`) | `#6760f9` | Figma `fill #6760F9` on "Ellipse 8 (Stroke)" |
+| Ring stroke width | — | `size / 12` | Figma ratio: 4px stroke at 48px diameter |
+| Rotation | `animation-duration` | `1s linear infinite` | AI-defined — Figma is a static frame; speed follows common spinner conventions (~1 rotation/second) |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `16 \| 20 \| 24 \| 32 \| 40` | `24` | Diameter in pixels |
+
+## Code example
+
+```html
+<app-spinner></app-spinner>
+<app-spinner [size]="16"></app-spinner>
+<app-spinner [size]="40"></app-spinner>
+```
+
+## Accessibility
+
+- Host element is `role="status"` with `aria-label="Loading"` — announced to
+  screen readers without needing separate visually-hidden text.
+- The ring and dot are `aria-hidden` — purely decorative; the host's
+  `aria-label` carries the meaning.
+- `prefers-reduced-motion: reduce` slows the rotation to 2.5s instead of
+  stopping it outright — a stopped spinner reads as broken/stuck, not
+  "finished loading".
+
+## Related components
+
+- [Control](?path=/docs/atoms-inputcontrol--docs) — has its own trailing `loading` spinner today (a simpler two-tone CSS spin, predating this component)

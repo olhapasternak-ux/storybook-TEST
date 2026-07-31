@@ -1,0 +1,124 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TextLinkStories from './text-link.stories';
+
+<Meta of={TextLinkStories} />
+
+# TextLink
+
+The design-system inline text link. Mirrors the Figma "Text Link" component
+(node `7260:1648`). All 20 defined variants — Size (Small/Medium) × Color
+(Primary/Black) × State (Default/Hover/Focused/Active/Disabled) — are present
+in Figma and covered here. All visuals use `@theme` design tokens.
+
+## Usage
+
+<Canvas of={TextLinkStories.Default} />
+<Controls of={TextLinkStories.Default} />
+
+## Sizes
+
+Two sizes — `small` (13px) and `medium` (15px).
+
+<Canvas of={TextLinkStories.Sizes} />
+
+## Colors
+
+`primary` (brand purple) for links inside brand-colored contexts; `black`
+(near-black) for links inline with body copy.
+
+<Canvas of={TextLinkStories.Black} />
+
+## Icons
+
+Optional leading/trailing icon slots (Figma `iconStart` / `iconEnd`).
+
+<Canvas of={TextLinkStories.WithIcons} />
+
+## When to use
+
+- ✅ Inline navigation inside body text or a sentence
+- ✅ Secondary, low-emphasis navigation next to a primary action
+- ✅ `black` color when the link sits inside dark-on-light body copy and shouldn't compete visually with a nearby primary action
+
+## When NOT to use
+
+- ❌ Primary calls to action → use a Button
+- ❌ Destructive or irreversible actions → use a Button with `destructive`
+
+## States
+
+Real states from Figma: default / hover / focused / active / disabled ×
+size × color. Hover / focused / active are CSS interaction states (shown via
+the pseudo-states addon).
+
+<Canvas of={TextLinkStories.Hover} />
+<Canvas of={TextLinkStories.Focused} />
+<Canvas of={TextLinkStories.Disabled} />
+<Canvas of={TextLinkStories.AllStates} />
+
+Confirmed from Figma's per-instance code, not inferred: `black`'s Active
+keeps the Default color (unlike `primary`, which reuses Hover); the focus
+ring color doesn't switch between `primary`/`black`. Flagged, not fixed:
+Small+Primary+Focused uses Regular/400 where every other combination uses
+Medium/500 — looks like an unintentional Figma one-off.
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Primary default / focused | color | `--color-text-link` | `#6760f9` | Figma `text/link/default` |
+| Primary hover | color | `--color-text-link-hover` | `#533cee` | Figma `text/link/hover` |
+| Primary active | color | `--color-text-link-hover` | `#533cee` | Figma `text/link/hover` (Active reuses Hover) |
+| Primary disabled | color | `--color-text-link-disabled` | `#a9b3fe` | Figma `text/link/disabled` |
+| Black default / focused / active | color | `--color-action-secondary` | `#040711` | Figma `action/secondary/default` |
+| Black hover | color | `--color-action-secondary-hover` | `#484f5c` | Figma `action/secondary/hover` |
+| Black disabled | color | `--color-action-secondary-disabled` | `#9fa2ab` | Figma `action/secondary/disabled` |
+| Icon stroke color | border-color | `currentColor` | — | Figma: icon color always matches the paired text color |
+| Focus ring | box-shadow | `--color-action-primary-disabled` (ring) + `--color-surface` (halo) | `#a9b3fe` / `#fff` | Figma effect `Action/Focused` (same for both colors) |
+| Focus ring radius | border-radius | `--radius-xs` | `2px` | Figma `border/radius/extra-small` |
+| Icon box | width/height | `spacing*4` | `16px` | Figma icon container |
+| Icon stroke width | border-width | — | `1.2px` | Figma `icon/stroke-width/medium` (no existing token, hardcoded per existing `.btn__icon-ph` convention) |
+| Gap (icon ↔ label) | gap | `spacing` (Tailwind default) | `4px` | Figma auto-layout gap `1` |
+| Small typography | font | `text-body-sm-medium` | 13/20 Inter Medium | Figma `body/S/medium` |
+| Small + Primary + Focused typography (anomaly) | font-weight | `text-body-sm--font-weight` | 400 (Inter Regular) | Figma `body/S/regular` — flagged above |
+| Medium typography | font | `text-body-md-medium` | 15/21 Inter Medium | Figma `body/M/medium` |
+
+All tokens already existed in `tokens.css` (`--color-text-link*`,
+`--color-action-secondary*`, `--shadow-focus`'s components, `--radius-xs`,
+`--text-body-sm*`, `--text-body-md-medium`) — no new tokens were added for
+this component.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'small' \| 'medium'` | `'small'` | Text size (Figma `Size`) |
+| `color` | `'primary' \| 'black'` | `'primary'` | Color (Figma `Color`) |
+| `disabled` | `boolean` | `false` | Disables the link (Figma `State=Disabled`) |
+| `iconStart` | `boolean` | `false` | Show the leading icon (Figma `iconStart`) |
+| `iconEnd` | `boolean` | `false` | Show the trailing icon (Figma `iconEnd`) |
+| `href` | `string` | `'#'` | Link target |
+
+Label goes in the default slot.
+
+## Code example
+
+```html
+<app-text-link href="/pricing">Learn more</app-text-link>
+
+<app-text-link color="black" size="medium" [iconEnd]="true">
+  View details
+</app-text-link>
+
+<app-text-link [disabled]="true">Unavailable</app-text-link>
+```
+
+## Accessibility
+
+- Renders a native `<a>` — set a real `href` for actual navigation.
+- Disabled links get `aria-disabled="true"`, `tabindex="-1"`, `href` removed,
+  and a `(click)` guard that calls `preventDefault()` — since `<a>` has no
+  native `disabled` attribute like `<button>`.
+- Visible focus ring on keyboard focus via `:focus-visible`.
+- Underline is always on (not hover-only), so the link doesn't rely on color
+  alone to be recognizable as interactive.

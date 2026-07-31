@@ -1,0 +1,85 @@
+<div class="ds-table inline-flex flex-col rounded-default border border-border-transparent overflow-hidden bg-surface" role="table">
+  <!-- ── header row ─────────────────────────────────────────────────── -->
+  <div class="flex" role="row">
+    <app-table-header-cell
+      class="flex shrink-0 border-r border-border-transparent"
+      type="checkbox"
+      [checked]="allSelected()"
+      [indeterminate]="someSelected()"
+      (checkedChange)="toggleAll($event)"
+    />
+    <app-table-header-cell
+      class="flex shrink-0 w-[200px] border-r border-border-transparent"
+      [leftIcon]="false"
+      [sortable]="true"
+      [sort]="sortFor('name')"
+      (sortChange)="onSortChange('name', $event)"
+    >Assigned Agent</app-table-header-cell>
+    <app-table-header-cell
+      class="flex shrink-0 w-[200px] border-r border-border-transparent"
+      [leftIcon]="false"
+      [sortable]="true"
+      [sort]="sortFor('address')"
+      (sortChange)="onSortChange('address', $event)"
+    >Address</app-table-header-cell>
+    <app-table-header-cell
+      class="flex shrink-0 w-[200px] border-r border-border-transparent"
+      [leftIcon]="false"
+      [sortable]="true"
+      [sort]="sortFor('status')"
+      (sortChange)="onSortChange('status', $event)"
+    >Status</app-table-header-cell>
+    <app-table-header-cell
+      class="flex shrink-0 w-[104px]"
+      [leftIcon]="false"
+    >Active</app-table-header-cell>
+  </div>
+
+  <!-- ── body rows ──────────────────────────────────────────────────── -->
+  @for (row of displayRows(); track row.id) {
+    <!-- `group/row` → all cells tint together on row hover (rowHover on each cell) -->
+    <div class="flex group/row" role="row">
+      <app-table-cell-checkbox
+        class="flex shrink-0 border-r border-border-transparent"
+        [state]="isSelected(row.id) ? 'selected' : 'default'"
+        [rowHover]="true"
+        [checked]="isSelected(row.id)"
+        (checkedChange)="toggleRow(row.id, $event)"
+      />
+      <app-table-cell-text
+        class="flex shrink-0 w-[200px] border-r border-border-transparent"
+        [state]="isSelected(row.id) ? 'selected' : 'default'"
+        [rowHover]="true"
+        [showAvatar]="true"
+        [showLeftIcon]="false"
+        [showRightIcon]="false"
+        [showBadge]="false"
+        [label]="row.name"
+        [avatarInitials]="row.initials"
+      />
+      <app-table-cell-text
+        class="flex shrink-0 w-[200px] border-r border-border-transparent"
+        [state]="isSelected(row.id) ? 'selected' : 'default'"
+        [rowHover]="true"
+        [label]="row.address"
+        [showLeftIcon]="false"
+        [showRightIcon]="false"
+        [showBadge]="false"
+      />
+      <app-table-cell-status
+        class="flex shrink-0 w-[200px] border-r border-border-transparent"
+        [state]="isSelected(row.id) ? 'selected' : 'default'"
+        [rowHover]="true"
+      >
+        <app-tag [status]="row.status.color">{{ row.status.label }}</app-tag>
+      </app-table-cell-status>
+      <app-table-cell-toggle
+        class="flex shrink-0 w-[104px]"
+        [state]="isSelected(row.id) ? 'selected' : 'default'"
+        [rowHover]="true"
+        [checked]="row.active"
+        (checkedChange)="setActive(row.id, $event)"
+      />
+    </div>
+  }
+</div>

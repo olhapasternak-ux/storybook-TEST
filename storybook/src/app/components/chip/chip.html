@@ -1,0 +1,21 @@
+<span [class]="wrapperClasses()">
+  <button type="button" class="chip-body inline-flex items-center gap-1 p-0 border-none bg-transparent cursor-pointer disabled:cursor-not-allowed focus-visible:outline-none text-text disabled:text-text-disabled" [disabled]="disabled()">
+    @if (icon()) {
+      <span class="inline-flex items-center justify-center w-4 h-4" aria-hidden="true"><span class="w-[14px] h-[14px] border-[1.2px] border-text-secondary rounded-xs"></span></span>
+    }
+    <span [class]="labelClasses()"><ng-content /></span>
+  </button>
+  @if (dismissible()) {
+    <button
+      type="button"
+      [class]="closeButtonClasses()"
+      [disabled]="disabled()"
+      aria-label="Remove"
+      (click)="onCloseClick($event)"
+    >
+      <svg [class]="closeIconClasses()" viewBox="0 0 12 12" aria-hidden="true">
+        <path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+      </svg>
+    </button>
+  }
+</span>

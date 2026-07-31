@@ -1,0 +1,15 @@
+<a
+  [class]="classes()"
+  [href]="disabled() ? null : href()"
+  [attr.aria-disabled]="disabled() || null"
+  [attr.tabindex]="disabled() ? -1 : null"
+  (click)="onClick($event)"
+>
+  @if (iconStart()) {
+    <span class="inline-flex items-center justify-center text-current w-4 h-4" aria-hidden="true"><span class="w-[87.5%] h-[87.5%] border-[1.2px] border-current rounded-xs"></span></span>
+  }
+  <span><ng-content /></span>
+  @if (iconEnd()) {
+    <span class="inline-flex items-center justify-center text-current w-4 h-4" aria-hidden="true"><span class="w-[87.5%] h-[87.5%] border-[1.2px] border-current rounded-xs"></span></span>
+  }
+</a>

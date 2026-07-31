@@ -1,0 +1,94 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ModalHeaderStories from './modal-header.stories';
+
+<Meta of={ModalHeaderStories} />
+
+# ModalHeader
+
+The top section of a modal: an optional leading icon, the title, and a
+trailing close (×) button. Mirrors the Figma **`modal-section / title`**
+component (node `355:807`).
+
+Exposed as **ModalHeader** rather than "modal-section / title" because
+"section / title" is an internal Figma grouping name — a modal has exactly one
+header, not a "section title". The title reuses the
+[`ModalTitle`](?path=/docs/atoms-modaltitle--docs) atom (single-line, as Figma
+nests it).
+
+## Usage
+
+<Canvas of={ModalHeaderStories.Default} />
+<Controls of={ModalHeaderStories.Default} />
+
+## Header types
+
+- **title** (default) — the single-line title driven by `title`.
+- **stepper** — project center content to replace the title, e.g. an
+  [`Stepper`](?path=/docs/molecules-stepper--docs). Mirrors the Figma
+  "modal-section > title" instance that embeds a stepper; content projection
+  keeps this header decoupled from the stepper's data model.
+
+```html
+<app-modal-header>
+  <app-stepper [steps]="steps" [activeIndex]="0" />
+</app-modal-header>
+```
+
+<Canvas of={ModalHeaderStories.WithStepper} />
+
+## The `showIcon` hidden boolean
+
+`showIcon` is Figma's **hidden boolean** `Show icon` (default `false`) — the
+leading layer starts invisible, so it doesn't appear in the default Figma
+render. It reveals the design system's decorative placeholder square (Figma's
+oddly-named `chip input + label` layer, the same square [`Chip`](?path=/docs/atoms-chip--docs)
+uses), reused here 1:1.
+
+<Canvas of={ModalHeaderStories.WithIcon} />
+
+## States
+
+The close button has a real hover (a subtle `action-transparent` fill) and a
+focus ring — it is a native `<button>`, so these are real CSS states.
+
+<Canvas of={ModalHeaderStories.CloseHover} />
+
+## Close glyph
+
+The × is the project's canonical `ic/outline/x-close-small` path
+(`M2 2L10 10 …`), reused 1:1 from Chip / SearchInput rather than re-exported —
+keeping one source of truth for the glyph.
+
+## When to use
+
+- ✅ Top of any modal / dialog that needs a dismiss affordance.
+- ❌ For a subtitle under the title, put the secondary text on `ModalTitle`
+  (`secondaryText`) — this header nests the single-line title.
+
+## Design tokens used
+
+| Element | Property | Token | Value | Figma |
+|---|---|---|---|---|
+| Bar | background | `--color-surface` | `#ffffff` | `surface/base/0-default` |
+| Bar | border-bottom | `--color-border-transparent` | `rgba(0,0,0,0.05)` | `border/transparent/0-default` |
+| Bar | padding | `p-3` | `12px` | Figma `p-[12px]` |
+| Bar | gap | `gap-1` | `4px` | Figma `gap-[4px]` |
+| Close button | radius | `--radius-default` | `8px` | `border/radius/default` |
+| Close button hover | background | `--color-action-transparent` | `rgba(0,0,0,0.05)` | `action/transparent` |
+| Close glyph | color | `--color-text` | `#040711` | `text/base/default` |
+| Leading icon | border | `--color-text-secondary` | `#656975` | placeholder square |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `string` | `'Title'` | Title text (Figma nested "modal-title") |
+| `showIcon` | `boolean` | `false` | Show the leading icon (Figma hidden boolean "Show icon") |
+| `closed` | `EventEmitter<void>` | — | Emitted when the close (×) button is clicked |
+
+## Accessibility
+
+- The close button carries `aria-label="Close"`; the glyph is `aria-hidden`.
+- The leading placeholder icon is decorative (`aria-hidden`).
+- When composing the full modal, mark the title as the dialog label
+  (`aria-labelledby`).

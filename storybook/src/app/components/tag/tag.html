@@ -1,0 +1,14 @@
+<span [class]="classes()">
+  @if (icon()) {
+    <span class="inline-flex items-center justify-center text-current" [class.w-5]="size() !== 'small'" [class.h-5]="size() !== 'small'" [class.w-4]="size() === 'small'" [class.h-4]="size() === 'small'">
+      <span class="w-2 h-2 rounded-full bg-current" aria-hidden="true"></span>
+    </span>
+  }
+  <span class="text-button-inline capitalize whitespace-nowrap"><ng-content /></span>
+  @if (dropdown()) {
+    <span
+      class="inline-block w-5 h-5 relative before:content-[''] before:absolute before:inset-0 before:m-auto before:w-1.5 before:h-1.5 before:border-r-[1.2px] before:border-b-[1.2px] before:border-current before:-translate-y-0.5 before:rotate-45"
+      aria-hidden="true"
+    ></span>
+  }
+</span>

@@ -1,0 +1,83 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as IconBadgeStories from './icon-badge.stories';
+
+<Meta of={IconBadgeStories} />
+
+# IconBadge
+
+A small static badge, typically anchored to an icon (notification count, status
+dot). Mirrors the Figma "icon / badge" component (node `198:256`). All 10
+defined variants — type (primary/secondary/tertiary/error solid/error soft) ×
+size (content/dot) — are present in Figma and covered here. No interactive
+states. All visuals use `@theme` design tokens.
+
+## Usage
+
+<Canvas of={IconBadgeStories.Default} />
+<Controls of={IconBadgeStories.Default} />
+
+## Types
+
+<Canvas of={IconBadgeStories.AllVariants} />
+
+## When to use
+
+- ✅ Notification / unread count on an icon (`content` size)
+- ✅ Status indicator dot on an icon or avatar (`dot` size)
+- ✅ `error-solid` / `error-soft` for alert-style counts (soft = lower emphasis)
+
+## When NOT to use
+
+- ❌ Standalone status labels in a list or table → use a Chip/Tag component instead
+- ❌ Long text content — this is sized for 1–2 characters (`min-width: 16px`, `white-space: nowrap`)
+
+Confirmed from Figma's per-instance code: `tertiary`'s dot reuses the
+primary purple (+ a border ring) instead of the grey its content pill uses.
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Primary pill/dot | background | `--color-action-primary` | `#6760f9` | Figma `action/primary/default` |
+| Primary/tertiary/error-solid label | color | `--color-text-white` | `#ffffff` | Figma `text/base/white` |
+| Secondary pill | background | `--color-surface-level-3` | `#ebebed` | Figma `surface/base/3-level` |
+| Secondary/error-soft label | color | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` |
+| Secondary dot | background | `--color-action-transparent-hover` | `#0000001a` (10%) | Figma `action/transparent/hover` |
+| Tertiary pill | background | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` |
+| Tertiary dot | background | `--color-action-primary` | `#6760f9` | Figma `action/primary/default` (quirk above) |
+| Tertiary dot ring | box-shadow | `--color-border-transparent-level-1` | `#0000001a` (10%) | Figma `border/transparent/1-level` |
+| Error-solid pill/dot | background | `--color-action-error` | `#cc311a` | Figma `action/error/default` |
+| Error-soft pill | background | `--color-surface-error-level-1` | `#f8e4e2` | Figma `surface/error/1-level` |
+| Error-soft dot | background | `--color-action-error-disabled` | `#e7736a` | Figma `action/error/disabled` |
+| Pill radius | border-radius | `--radius-xs` | `2px` | Figma `border/radius/extra-small` |
+| Dot radius | border-radius | `--radius-lg` | `16px` | Figma `border/radius/large` (renders as a full circle at 8px) |
+| Label size/weight | font | — (literal `12px`/500) | `12px`, Inter Medium | Figma text style — **no matching `@theme` token** (closest is `--text-caption` at 13px); left as a literal value, same precedent as the existing `.btn__icon-ph` stroke-width |
+
+All color/radius tokens already existed in `tokens.css` — no new tokens were
+added for this component. The one literal (12px label size) has no semantic
+token to bind to; flagged above rather than silently mapped to a mismatched
+13px token.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `type` | `'primary' \| 'secondary' \| 'tertiary' \| 'error-solid' \| 'error-soft'` | `'primary'` | Visual style (Figma `type`) |
+| `size` | `'content' \| 'dot'` | `'content'` | `content` shows the label slot; `dot` renders a plain indicator dot |
+
+Label/count goes in the default slot; ignored when `size="dot"`.
+
+## Code example
+
+```html
+<app-icon-badge type="error-solid">3</app-icon-badge>
+
+<app-icon-badge type="secondary" size="dot"></app-icon-badge>
+```
+
+## Accessibility
+
+- Purely visual — if the badge conveys information not otherwise available
+  (e.g. an unread count), expose it to assistive tech via an `aria-label` on
+  the parent icon/button (e.g. `aria-label="Notifications (3 unread)"`)
+  rather than relying on the badge text alone.

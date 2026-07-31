@@ -1,0 +1,41 @@
+<div class="inline-flex items-center gap-2">
+  <div [class]="stepClasses()">
+    <!-- Circle indicator -->
+    <span [class]="circleClasses()" aria-hidden="true">
+      @if (isCompleted()) {
+        <!-- ic/outline/check-small (Figma node I723:9108;45:10466) -->
+        <svg class="w-2.5 h-2.5" viewBox="0 0 10.5 7.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0.75 3.75 3.75 6.75 9.75 0.75" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      } @else {
+        <span [class]="numberClasses()">{{ stepNumber() }}</span>
+      }
+    </span>
+
+    <!-- Label + optional info -->
+    <span class="inline-flex items-center gap-1">
+      @if (isLoading()) {
+        <span
+          class="text-body-md whitespace-nowrap animate-shimmer bg-clip-text text-transparent bg-[length:200%_100%] bg-[linear-gradient(90deg,var(--color-text)_0%,var(--color-text-disabled)_50%,var(--color-text)_100%)]"
+        >{{ label() }}</span>
+      } @else {
+        <span [class]="labelClasses()">{{ label() }}</span>
+      }
+      @if (info()) {
+        <!-- Same info glyph as InputLabel (ic/outline/attention-round) -->
+        <span class="inline-flex items-center justify-center shrink-0 size-5 text-text-secondary"
+              role="img" aria-label="More information">
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 11.3333V9C8 9 8 7.57789 8 6.66667M8 14.6667C9.84093 14.6667 11.5076 13.9205 12.714 12.714C13.9205 11.5076 14.6667 9.84093 14.6667 8C14.6667 6.15907 13.9205 4.4924 12.714 3.28595C11.5076 2.07953 9.84093 1.33333 8 1.33333C6.15907 1.33333 4.4924 2.07953 3.28595 3.28595C2.07953 4.4924 1.33333 6.15907 1.33333 8C1.33333 9.84093 2.07953 11.5076 3.28595 12.714C4.4924 13.9205 6.15907 14.6667 8 14.6667Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M8.01831 4.33333H8" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" />
+          </svg>
+        </span>
+      }
+    </span>
+  </div>
+
+  @if (connector()) {
+    <span [class]="connectorClasses()" aria-hidden="true"></span>
+  }
+</div>

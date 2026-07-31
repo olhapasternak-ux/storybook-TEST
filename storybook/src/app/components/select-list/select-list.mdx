@@ -1,0 +1,143 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SelectListStories from './select-list.stories';
+
+<Meta of={SelectListStories} />
+
+# SelectList
+
+The composed dropdown/menu shell — an optional search header, a scrollable
+list of rows, and an optional footer action. Mirrors the Figma "select-list /
+base" component (node `294:2409`). Rows are projected `<app-select-list-item>`
+content rather than a fixed `items` input, since row content (icons, secondary
+text, multi-select) varies too much per usage to flatten into one data shape.
+
+## Usage
+
+<Canvas of={SelectListStories.Default} />
+<Controls of={SelectListStories.Default} />
+
+## When to use
+
+- ✅ Dropdown/select menus, comboboxes, and listbox popovers
+- ✅ Context/action menus (right-click or "⋯" menus) — omit `search`, project plain rows
+- ✅ Any list that needs a search-to-filter header, matching Figma's own default state
+
+## When NOT to use
+
+- ❌ A single standalone action row → use [Button](?path=/docs/atoms-button--docs) `variant="transparent"` directly
+- ❌ Static, non-interactive lists with no selection or action → a plain list doesn't need this shell's chrome (border/shadow/footer)
+
+## States
+
+<Canvas of={SelectListStories.NoSearch} />
+<Canvas of={SelectListStories.NoFooter} />
+
+## Destructive footer action
+
+Node `7971:13939` is a real usage of this component as a context menu:
+three plain rows (Share Form / Duplicate As / Edit) and a **destructive**
+footer action ("Delete Form", red text) instead of the base component's
+default "+ Action". `footerAction="delete"` renders that variant — same
+`text/error/default` token Button's own `destructive` prop uses.
+
+<Canvas of={SelectListStories.ActionsMenuWithDestructiveAction} />
+
+## Grouped rows (subtitle)
+
+Node `8497:53426` groups rows with a section label. Project
+[SelectListSubtitle](?path=/docs/atoms-selectlistsubtitle--docs) alongside
+`<app-select-list-item>` rows — it's its own component (not a plain `<div>`)
+for the same reason `emptyMessage` is a first-class input: content projected
+into `<ng-content>` lives in the *consumer's* Angular style scope, so CSS
+defined here could never reach a plain projected element.
+
+<Canvas of={SelectListStories.WithSubtitle} />
+
+## Multi-select
+
+<Canvas of={SelectListStories.MultiSelectList} />
+
+## Empty state
+
+Centered text, 40px bottom padding — set via `emptyMessage`, not projected content.
+
+<Canvas of={SelectListStories.Empty} />
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Container background | background | `--color-surface` | `#ffffff` | Figma `surface/base/0-default` |
+| Container border | border | `--color-border-transparent` | `#0000000d` | Figma `border/transparent/0-default` |
+| Container corner | border-radius | `--radius-md` | `12px` | Figma `border/radius/medium` **(new — added for this component)** |
+| Container elevation | box-shadow | `--shadow-elevation-3` | `0 16px 32px -12px #00000033` | Figma effect `Surface/3-Elevation` |
+| Header/footer divider | border | `--color-border-transparent` | `#0000000d` | Figma `border/transparent/0-default`, stays neutral in every state — it does not tint on search focus |
+| Footer label / icon (default) | color | `--color-text` | `#040711` | Figma `text/base/default` |
+| Footer label / icon (delete) | color | `--color-text-error` | `#cc311a` | Figma `text/error/default` (confirmed via `get_variable_defs` on node `7971:13939`) |
+| Footer hover (default) | background | `--color-action-transparent` | `#0000000d` (5%) | Figma `action/transparent/default` |
+| Footer hover (delete) | background | `--color-action-transparent-hover` | `#0000001a` (10%) | Same quirk as Button's transparent+destructive hover |
+| Footer label typography | font | `text-button` | 15/24 Inter Medium | Figma `button/default` |
+| Empty state text | font | `--text-body-md` | 15/24 Inter Regular | Figma `body/M/regular` |
+| Row gap / padding | spacing | `--spacing` scale | 2 / 4 / 8px | Figma → Tailwind spacing |
+
+`--radius-md` (12px) did not exist in `@theme` before this component — added
+to `src/styles.css` from Figma's `border/radius/medium` (confirmed via
+`get_variable_defs` on both node `294:2409` and `7971:13939`).
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `search` | `boolean` | `true` | Show the search header |
+| `searchValue` | `string` | `''` | Search field value (two-way bindable via `[(searchValue)]`) |
+| `searchPlaceholder` | `string` | `'Search'` | Search field placeholder |
+| `footerAction` | `'none' \| 'add' \| 'delete'` | `'none'` | Footer action row — hidden, the default "+ Action", or a destructive "Delete"-style action |
+| `footerLabel` | `string` | `'Action'` | Footer action label text |
+| `emptyMessage` | `string \| null` | `null` | When set, replaces the projected rows with this centered message |
+
+Rows go in the default content slot — project `<app-select-list-item>` elements.
+For an empty state, set `emptyMessage` instead of projecting content: text
+projected via `<ng-content>` lives in the *consumer's* Angular style scope, so
+this component's own CSS can never reach it — `emptyMessage` renders inside
+SelectList's own template so its centered/spaced styling actually applies.
+
+**Outputs:** `footerActionClick`.
+
+## Code example
+
+```html
+<!-- Default dropdown: search + rows + "+ Action" footer -->
+<app-select-list footerAction="add" footerLabel="Add option">
+  <app-select-list-item>Design</app-select-list-item>
+  <app-select-list-item>Engineering</app-select-list-item>
+</app-select-list>
+
+<!-- Context menu: no search, destructive delete footer -->
+<app-select-list [search]="false" footerAction="delete" footerLabel="Delete Form"
+                  (footerActionClick)="onDelete()">
+  <app-select-list-item>Share Form</app-select-list-item>
+  <app-select-list-item>Duplicate As</app-select-list-item>
+  <app-select-list-item>Edit</app-select-list-item>
+</app-select-list>
+```
+
+## Accessibility
+
+- The main list carries `role="listbox"` only while it has real rows —
+  `<app-select-list-item>` always renders its own `role="option"` with correct
+  `aria-selected`/`aria-disabled`, and `option` requires a `listbox` (or
+  `group`) ancestor. The role is omitted when `emptyMessage` is shown instead
+  (a plain message, not an `option`) — applying it unconditionally produced a
+  Critical `aria-required-children` violation on the empty state, caught in
+  review.
+- The footer action is a real `<button>` element — keyboard-focusable, with the
+  DS-wide `--shadow-focus` ring on `:focus-visible`.
+- The destructive footer action changes only color, not semantics — pair
+  `footerActionClick` with a confirmation step before actually deleting anything.
+
+## Related components
+
+- [SelectListItem](?path=/docs/atoms-selectlistitem--docs) — the row type this component projects
+- [SelectListSubtitle](?path=/docs/atoms-selectlistsubtitle--docs) — a section-label row for grouping rows within the list
+- [Button](?path=/docs/atoms-button--docs) — `destructive` prop uses the same error token as this component's `footerAction="delete"`
+- [SearchInput](?path=/docs/atoms-searchinput--docs) — reused with `[bordered]="false"` for the header's search field; the field keeps its own focus ring, the header's divider stays neutral

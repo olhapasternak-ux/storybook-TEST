@@ -1,0 +1,4 @@
+<div [class]="cellClasses()" role="cell" [attr.aria-selected]="state() === 'selected' ? true : null">
+  <!-- on/off toggle (Atoms/Switch) -->
+  <app-switch [(checked)]="checked" [disabled]="disabled()" />
+</div>

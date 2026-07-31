@@ -1,0 +1,97 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ChipStories from './chip.stories';
+
+<Meta of={ChipStories} />
+
+# Chip
+
+A selectable/dismissable pill. Mirrors the Figma "Chip" component (node
+`680:7993`). Real variants: size (md/lg/xl) × type (Outline/Filed, spelled
+`filled` here) × variants (Default/Dismissable), each with Default/Hover/
+Focused/Disabled states. The dismiss (×) reuses Figma's separate "Chip x
+close" component (node `680:8346`), which has its own independent
+Default/Hover/Focused states.
+
+## Usage
+
+<Canvas of={ChipStories.Default} />
+<Controls of={ChipStories.Default} />
+
+## Variants
+
+<Canvas of={ChipStories.AllVariants} />
+
+Quirks confirmed from per-instance Figma code, not guessed: `filled` has
+no border except on Hover; `lg`/`xl` share the same padding/font (only
+the close button grows at `xl`, and its exact size there is an
+extrapolation — the MCP export was inconsistent for that one instance).
+
+## States
+
+<Canvas of={ChipStories.Hover} />
+<Canvas of={ChipStories.Focused} />
+<Canvas of={ChipStories.CloseButtonHover} />
+<Canvas of={ChipStories.CloseButtonFocused} />
+<Canvas of={ChipStories.Disabled} />
+<Canvas of={ChipStories.DisabledDismissible} />
+
+## Interaction — dismissing from a list
+
+<Canvas of={ChipStories.DismissibleList} />
+
+## Edge cases
+
+<Canvas of={ChipStories.LongLabel} />
+
+## Design tokens used
+
+| Property | Token | Value | Source |
+|---|---|---|---|
+| Outline bg (default) | `--color-surface` | `#ffffff` | Figma `surface/base/0-default` |
+| Outline/Filled bg (hover, default, disabled resp.) | `--color-surface-level-1` | `#f6f6f7` | Figma `surface/base/1-level` |
+| Border (default/hover) | `--color-border-level-1` | `#d6d8db` | Figma `border/solid-default/1-level` |
+| Focus ring | `--shadow-focus` | `0 0 0 2px #fff, 0 0 0 4px #a9b3fe` | Figma `action/focused` effect; existing tokens.css |
+| Hover shadow (outline only) | `--shadow-button` | `0 2px 3px -1px #00000008` | Figma `Action/Button` effect |
+| Label text (default/hover/focused) | `--color-text` | `#040711` | Figma `text/base/default` |
+| Label text (disabled) | `--color-text-disabled` | `#9fa2ab` | Figma `text/base/disabled` |
+| Icon placeholder border | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` |
+| Close button hover bg | `--color-surface-level-3` | `#ebebed` | Figma `surface/base/3-level` |
+| Close button focus border | `--color-border-primary` | `#6760f9` | Figma `border/solid-primary/0-default` |
+| Radius (size=md, outline) | literal `12px` | `12px` | Figma exact value — no matching token in the 2/6/8/16px scale |
+| Radius (size=lg/xl, outline) | `--radius-lg` | `16px` | Figma exact value, matches existing token |
+| Radius (type=filled, any size) | `--radius-default` | `8px` | Figma exact value, matches existing token |
+| Label typography (md) | `--text-body-sm-medium` | 13/20 Inter Medium | Figma `body/S/medium` |
+| Label typography (lg/xl) | `--text-body-md-medium` | 15/21 Inter Medium | Figma `body/M/medium` |
+
+All tokens already existed in `styles.css` — no new tokens were added; the
+`12px` md-outline radius is the one literal value with no matching token.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'md' \| 'lg' \| 'xl'` | `'md'` | Figma `size` |
+| `type` | `'outline' \| 'filled'` | `'outline'` | Outline = bordered white, Filled = grey fill (Figma "Filed") |
+| `dismissible` | `boolean` | `false` | Shows the trailing remove (×) button (Figma `variants=Dismissable`) |
+| `disabled` | `boolean` | `false` | Disables both the body and close buttons |
+| `icon` | `boolean` | `false` | Shows the leading decorative placeholder square (Figma "chip input + label") — no interactive checked state exists for it |
+
+Label goes in the default slot. Listen for `(dismissed)` to remove the chip
+from your own list — the component has no internal removal state.
+
+## Code example
+
+```html
+<app-chip>Design</app-chip>
+<app-chip type="filled" size="lg">Engineering</app-chip>
+<app-chip [dismissible]="true" (dismissed)="onRemove('Design')">Design</app-chip>
+```
+
+## Accessibility
+
+- Two native `<button>`s (body + close), never nested — close has `aria-label="Remove"`.
+- Focus ring visible on keyboard nav; `disabled` is a real attribute on both buttons.
+
+## Related components
+
+- [Tag](/story/atoms-tag--default) — static status label, no dismiss affordance; use Chip when it's selectable/removable.

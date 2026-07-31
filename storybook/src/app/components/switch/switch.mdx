@@ -1,0 +1,85 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SwitchStories from './switch.stories';
+
+<Meta of={SwitchStories} />
+
+# Switch
+
+Toggles a single setting on or off, applying the change immediately. Mirrors the
+Figma "Switch" component (node `101:245`). All visuals use `@theme` design tokens —
+no hard-coded values.
+
+## Usage
+
+<Canvas of={SwitchStories.Default} />
+<Controls of={SwitchStories.Default} />
+
+## When to use
+
+- ✅ An instant-apply on/off setting (e.g. "Enable notifications")
+- ✅ Binary state where the effect is immediate, no Save needed
+
+## When NOT to use
+
+- ❌ Selecting/deselecting an item as part of a form to submit → use a **Checkbox**
+- ❌ One choice from several options → use **Radio**
+- ❌ Requires an intermediate/mixed state → use a **Checkbox** (indeterminate)
+
+## States
+
+Real states defined in Figma: Default / Hover / Focus / Disabled × On/Off.
+Hover and Focus are CSS interaction states (shown via the pseudo-states addon).
+Figma defines **no Pressed and no Error** state, so neither was invented.
+
+<Canvas of={SwitchStories.On} />
+<Canvas of={SwitchStories.Focused} />
+<Canvas of={SwitchStories.AllStates} />
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Track off (default) | background | `--color-action-transparent-hover` | `#0000001a` | Figma `action/transparent/hover` |
+| Track off hover | box-shadow (inset border) | `--color-border-transparent` | `#0000000d` | Figma `border/transparent/0-default` |
+| Track off disabled | background | `--color-action-transparent` | `#0000000d` | Figma `action/transparent/default` |
+| Track on (default) | background | `--color-action-primary` | `#6760f9` | Figma `action/primary/default` |
+| Track on hover | background | `--color-action-primary-hover` | `#533cee` | Figma `action/primary/hover` |
+| Track on disabled | background | `--color-action-primary-disabled` | `#a9b3fe` | Figma `action/primary/disabled` |
+| Focus (any) | box-shadow | `--shadow-focus` | `0 0 0 2px #fff, 0 0 0 4px #a9b3fe` | Figma effect `Action/Focused` |
+| Thumb | background | `--color-surface` | `#ffffff` | Figma `surface/base/0-default` |
+| Thumb | box-shadow | `--shadow-elevation-1` | `0 2px 4px #0000001a, 0 4px 8px #0000000d` | Figma effect `Surface/1-Elevation` |
+| Track corner | border-radius | `--radius-lg` | `16px` | Figma `border/radius/large` **(new token)** |
+| Hit area | width/height | `spacing*9 / *6` | `36 / 24px` | Figma → Tailwind spacing |
+| Track | width/height | `spacing*7 / *4` | `28 / 16px` | Figma → Tailwind spacing |
+| Thumb / travel | size / translateX | `spacing*3` | `12px` | Figma → Tailwind spacing |
+| Label | typography | `text-body-md` | 15/24 Inter | Existing `@theme` (body/M) |
+
+All colors and shadows come from real Figma variables (per-variant `get_variable_defs`
++ `get_design_context`), mapped to `@theme` tokens. `--radius-lg` was newly added to
+`@theme` from Figma `border/radius/large`. No AI-defined colors.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `checked` | `boolean` (model) | `false` | On/off state. Two-way bindable via `[(checked)]` |
+| `disabled` | `boolean` | `false` | Disables interaction |
+| `name` | `string` | `''` | Form control name |
+| `value` | `string` | — | Value submitted when on |
+
+## Code example
+
+```html
+<app-switch [(checked)]="notificationsEnabled">Enable notifications</app-switch>
+
+<app-switch [disabled]="true" [checked]="true">Locked setting</app-switch>
+```
+
+## Accessibility
+
+- Built on a native `<input type="checkbox">` with `role="switch"`, so assistive tech
+  announces it as a switch that is "on" or "off"; Space toggles it.
+- Visible focus ring on keyboard focus via `--shadow-focus` (`:focus-visible`).
+- Uses the native `disabled` attribute, so disabled switches are skipped in tab order.
+- The projected content is wrapped in the `<label>`, giving the whole row a click
+  target and an accessible name.

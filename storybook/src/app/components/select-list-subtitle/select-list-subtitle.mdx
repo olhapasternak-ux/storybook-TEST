@@ -1,0 +1,68 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SelectListSubtitleStories from './select-list-subtitle.stories';
+
+<Meta of={SelectListSubtitleStories} />
+
+# SelectListSubtitle
+
+A small section-label row for grouping rows inside [SelectList](?path=/docs/molecules-selectlist--docs)'s
+main list — e.g. splitting "Recent" from "All options". Mirrors the Figma
+"select-actions > subtitle" layer (node `8497:53487`, seen inside "select-list /
+base" node `8497:53426`).
+
+## Usage
+
+<Canvas of={SelectListSubtitleStories.Default} />
+
+Project it directly alongside `<app-select-list-item>` rows inside
+`<app-select-list>` — it's a real component (not a plain `<div>`) so its
+styling applies correctly wherever it's projected, unlike ad-hoc markup.
+
+## When to use
+
+- ✅ Splitting a `SelectList`'s rows into labeled clusters (e.g. "Subtitle" separating two groups, per Figma)
+
+## When NOT to use
+
+- ❌ As a clickable/selectable row → use [SelectListItem](?path=/docs/atoms-selectlistitem--docs) instead; this is a non-interactive label
+- ❌ As the list's own empty-state message → use `SelectList`'s `emptyMessage` input instead
+
+## Design tokens used
+
+| Property | Token | Value | Source |
+|---|---|---|---|
+| Text color | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` |
+| Typography | `--text-body-md-medium` | 15/21 Inter Medium | Figma `body/M/medium` |
+| Padding (top) | `--spacing * 2` | 8px | Figma spacing token `2` |
+| Padding (sides) | `--spacing * 2` | 8px | Figma spacing token `2` |
+| Padding (bottom) | `--spacing` | 4px | Figma spacing token `1` |
+
+All tokens already existed — no new tokens were added.
+
+## Props
+
+None — this component only projects text content via the default slot.
+
+## Code example
+
+```html
+<app-select-list [footerAction]="'add'">
+  <app-select-list-item>Design</app-select-list-item>
+  <app-select-list-item>Engineering</app-select-list-item>
+  <app-select-list-subtitle>Subtitle</app-select-list-subtitle>
+  <app-select-list-item>Product</app-select-list-item>
+  <app-select-list-item>Marketing</app-select-list-item>
+</app-select-list>
+```
+
+## Accessibility
+
+- Plain, non-interactive text — not a heading or ARIA `group` label; it's a
+  visual grouping cue only, matching Figma's own design (no grouping
+  semantics defined there either).
+- Text doesn't wrap (matches Figma) — keep subtitles short.
+
+## Related components
+
+- [SelectList](?path=/docs/molecules-selectlist--docs) — the list this subtitle groups rows within
+- [SelectListItem](?path=/docs/atoms-selectlistitem--docs) — the selectable row type it separates

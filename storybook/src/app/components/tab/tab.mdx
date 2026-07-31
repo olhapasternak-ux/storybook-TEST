@@ -1,0 +1,132 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TabStories from './tab.stories';
+
+<Meta of={TabStories} />
+
+# Tab
+
+The design-system tab / segmented-control item. Mirrors the Figma "Tab"
+component (node `427:3691`). All 20 defined variants — type
+(Outline/Secondary/tertiary/Selector) × state (Default/Hover/Focused/Selected/
+Disabled) — are present in Figma and covered here, along with all three
+booleans (`leftIcon`, `showLabel`, `counter`). All visuals use `@theme`
+design tokens.
+
+## Usage
+
+<Canvas of={TabStories.Default} />
+<Controls of={TabStories.Default} />
+
+## Types
+
+Four visual styles: `outline` (bordered, most common), `secondary` (flat,
+no border), `tertiary` (ghost — no background until interacted with), and
+`selector` (bigger touch target, radio/checkbox-style use).
+
+<Canvas of={TabStories.AllStates} />
+
+## Booleans (leftIcon / showLabel / counter)
+
+Matches Figma's `leftIcon`, `name`, and `counter` boolean properties exactly.
+
+<Canvas of={TabStories.AllBooleansGrid} />
+
+## Counter
+
+`secondary`/`tertiary` reuse [`IconBadge`](?path=/docs/atoms-iconbadge--docs)
+(node `198:256`) directly. `outline`/`selector` use Figma's separate
+"BadgeCount" (node `433:6506`), kept as a private `.badge-count` fragment
+until a second consumer needs it as its own component.
+
+## When to use
+
+- ✅ `outline` / `secondary` — default tab bars, filter chips
+- ✅ `tertiary` — low-emphasis tab lists where the container itself already reads as a group (e.g. nested inside a bordered card)
+- ✅ `selector` — a bigger tappable choice list (radio-like), not a dense tab bar
+
+## When NOT to use
+
+- ❌ Mutually exclusive page navigation with more than ~6 items → consider a dropdown instead
+- ❌ As a substitute for a real `<button>` outside a tab/segmented-control context
+
+## States
+
+Real states from Figma: default / hover / focused / selected / disabled ×
+type. Hover / focused are CSS interaction states (pseudo-states addon);
+selected / disabled are real props (persistent, not transient — same
+reasoning as `Checkbox`'s `checked`).
+
+<Canvas of={TabStories.Hover} />
+<Canvas of={TabStories.Focused} />
+<Canvas of={TabStories.Selected} />
+<Canvas of={TabStories.Disabled} />
+
+Quirks confirmed from Tab's per-instance Figma code, not guessed: Selected
+turns purple only on `secondary` (other types stay black); Hover turns
+black only on `tertiary` (others stay grey); Selected has no border/ring
+at all on `tertiary`.
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Outline default bg | background | `--color-surface` | `#ffffff` | Figma `surface/base/0-default` |
+| Outline default border | border | `--color-border-level-1` | `#d6d8db` | Figma `border/solid-default/1-level` |
+| Outline/Selector hover bg | background | `--color-surface-level-1` | `#f6f6f7` | Figma `surface/base/1-level` |
+| Secondary/Tertiary hover bg | background | `--color-surface-level-2` | `#f2f2f2` | Figma `surface/base/2-level` |
+| Outline selected bg | background | `--color-surface-primary-level-2` | `#e2e7fe` | Figma `surface/primary/2-level` |
+| Secondary/Selector selected bg | background | `--color-surface-primary-level-1` | `#eff2fe` | Figma `surface/primary/1-default` |
+| Selected border (Outline/Selector) | border | `--color-border-primary` | `#6760f9` | Figma `border/solid-primary/0-default` |
+| Disabled border (Outline/Selector) | border | `--color-border` | `#f2f2f2` | Figma `border/solid-default/0-default` |
+| Default/Hover label+icon | color | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` |
+| Focused/Selected label+icon (except Secondary) | color | `--color-text` | `#040711` | Figma `text/base/default` |
+| Selected label+icon (Secondary only) | color | `--color-text-link-hover` | `#533cee` | Figma `text/link/hover` / `action/primary/hover` (quirk above) |
+| Disabled label+icon | color | `--color-text-disabled` | `#9fa2ab` | Figma `text/base/disabled` |
+| Focus ring | box-shadow | `--shadow-focus` | `0 0 0 2px #fff, 0 0 0 4px #a9b3fe` | Figma effect `Action/Focused` |
+| Corner radius | border-radius | `--radius-default` | `8px` | Figma `border/radius/default` |
+| Icon corner (placeholder glyph) | border-radius | `--radius-xs` | `2px` | Figma `border/radius/extra-small` |
+| Label typography | font | `--text-body-md-medium` | 15/21 Inter Medium | Figma `body/M/medium` |
+| BadgeCount "Default" bg | background | `--color-action-transparent` | `#0000000d` (5%) | Figma `action/transparent/default` |
+| BadgeCount "Solid" bg | background | `--color-surface-primary-level-2` | `#e2e7fe` | Figma `surface/primary/2-level` |
+| BadgeCount "Solid" text | color | `--color-text-link` | `#6760f9` | Figma `text/link/default` |
+| BadgeCount typography | font | `--text-caption-medium` | 13/20 Inter Medium | Figma `caption/medium` |
+| Secondary/Tertiary counter | — | `<app-icon-badge>` | — | Reused from node `198:256` (see IconBadge docs) |
+
+All tokens already existed in `tokens.css` — no new tokens were added for
+this component.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `type` | `'outline' \| 'secondary' \| 'tertiary' \| 'selector'` | `'outline'` | Visual style (Figma `type`) |
+| `selected` | `boolean` | `false` | Persistent selected state (Figma `state=Selected`) |
+| `disabled` | `boolean` | `false` | Disables the tab (Figma `state=Disabled`) |
+| `leftIcon` | `boolean` | `true` | Show the leading icon (Figma `leftIcon`) |
+| `showLabel` | `boolean` | `true` | Show the label text (Figma `name`) |
+| `label` | `string` | `'Name'` | Label text (Figma `text`) |
+| `counter` | `boolean` | `true` | Show the counter/badge (Figma `counter`) |
+| `count` | `string \| number` | `1` | Counter value |
+
+## Code example
+
+```html
+<app-tab type="outline" [selected]="activeTab === 'overview'" (click)="activeTab = 'overview'">
+  Overview
+</app-tab>
+
+<app-tab type="secondary" [counter]="true" [count]="unreadCount">
+  Inbox
+</app-tab>
+
+<app-tab type="selector" [leftIcon]="false">Plan A</app-tab>
+```
+
+## Accessibility
+
+- Renders a native `<button role="tab">` with `aria-selected` bound to
+  `selected` — pair with a `role="tablist"` container and manage
+  `aria-controls`/panel wiring at the call site.
+- Uses the native `disabled` attribute, so disabled tabs are skipped in tab
+  order and can't be activated.
+- Visible focus ring on keyboard focus via `--shadow-focus` (`:focus-visible`).

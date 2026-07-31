@@ -1,0 +1,128 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TextAreaInputStories from './text-area-input.stories';
+
+<Meta of={TextAreaInputStories} />
+
+# TextAreaInput
+
+A multi-line form field. Mirrors the Figma "TextAreaInput" component
+(node `7658:5131`): [`InputLabel`](?path=/docs/atoms-inputlabel--docs) +
+a multi-line textarea (a `Control` instance, top-aligned and
+flexible-height) + a support row with a character counter.
+
+Figma only exposes `label`/`count` as top-level toggles; everything else
+forwards to `InputLabel` or the native `<textarea>`, same generalization
+as [`FieldInput`](?path=/docs/molecules-fieldinput--docs)/[`TokenInput`](?path=/docs/molecules-tokeninput--docs).
+`showHelperText` (reusing [`InputHelperText`](?path=/docs/atoms-inputhelpertext--docs))
+isn't in Figma — added so the support row can carry a validation message
+alongside the counter (helper text left, counter right). The
+bottom-right resize glyph (`ic/outline/Resize`, node `7646:15495`) is
+Figma's real SVG, layered over the textarea's own native
+`resize: vertical` handle.
+
+## Usage
+
+<Canvas of={TextAreaInputStories.Default} />
+<Controls of={TextAreaInputStories.Default} />
+
+## Label variants
+
+<Canvas of={TextAreaInputStories.Required} />
+<Canvas of={TextAreaInputStories.WithTag} />
+
+## States
+
+<Canvas of={TextAreaInputStories.Focus} />
+<Canvas of={TextAreaInputStories.ErrorState} />
+<Canvas of={TextAreaInputStories.Disabled} />
+
+## Counter and helper text
+
+<Canvas of={TextAreaInputStories.NoCounter} />
+<Canvas of={TextAreaInputStories.NoLimit} />
+<Canvas of={TextAreaInputStories.WithHelperText} />
+
+## All variants
+
+<Canvas of={TextAreaInputStories.AllVariants} />
+
+## Edge cases
+
+<Canvas of={TextAreaInputStories.AtLimit} />
+<Canvas of={TextAreaInputStories.LongContent} />
+
+## When to use
+
+- ✅ Any multi-line text entry — descriptions, comments, freeform notes
+- ✅ `maxLength` synced with a visible counter when there's a real backend limit
+
+## When NOT to use
+
+- ❌ Single-line entry → use [`FieldInput`](?path=/docs/molecules-fieldinput--docs) or bare [`InputControl`](?path=/docs/atoms-inputcontrol--docs)
+- ❌ An unbounded list of discrete values → use [`TokenInput`](?path=/docs/molecules-tokeninput--docs)
+
+## Design tokens used
+
+No new tokens — the textarea reuses `Control`'s own tokens exactly:
+
+| Property | Token | Value | Source |
+|---|---|---|---|
+| Background | `--color-action-outline` | `#ffffff` | Figma `action/outline/default`, same as Control |
+| Border | `--color-border-transparent-level-1` | `#0000001a` (10%) | Figma `border/transparent/1-level`, same as Control |
+| Hover border | `--color-border-level-1` | `#d6d8db` | Same as Control's own Hover |
+| Focus border | `--color-border-primary` | `#6760f9` | Same as Control's own Focus |
+| Error border | `--color-text-error` | `#cc311a` | Same binding as Control's own Error |
+| Disabled background | `--color-surface-level-1` | `#f6f6f7` | Same as Control's own Disabled |
+| Shadow | `--shadow-button` | `0 2px 3px -1px #00000008` | Figma effect `Action/Button`, same as Control |
+| Radius | `--radius-default` | `8px` | Figma `border/radius/default`, same as Control |
+| Padding | `--spacing` × 2 / × 3 | `8px / 12px` | Figma exact value, same as Control's own Default |
+| Resize glyph color | `--color-text-disabled` | `#9fa2ab` | Figma's own stroke color on `ic/outline/Resize` — matches this token's value exactly, though it isn't a disabled-state glyph |
+| Counter text | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` |
+| Counter font | `--text-body-sm` | 13/20 Inter Regular | Figma `body/S/regular` |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `showLabel` | `boolean` | `true` | Show the label row (Figma `label`) |
+| `showCount` | `boolean` | `true` | Show the character-count row (Figma `count`) |
+| `showHelperText` | `boolean` | `false` | Show helper text, sharing the support row with the counter (not a Figma property) |
+| `labelText` | `string` | `'Label'` | Label text |
+| `required` | `boolean` | `false` | Red required asterisk |
+| `optional` | `boolean` | `false` | "(Optional)" hint |
+| `tooltip` | `boolean` | `false` | Info tooltip icon |
+| `tag` | `boolean` | `false` | Trailing Tag badge |
+| `tagLabel` | `string` | `'Tag_name'` | Tag text |
+| `tagStatus` | `TagStatus` | `'yellow'` | Tag color |
+| `value` | `string` (model) | `''` | Field value, two-way bindable via `[(value)]` |
+| `placeholder` | `string` | `'Enter a description...'` | Placeholder text |
+| `disabled` | `boolean` | `false` | Disables the field |
+| `error` | `boolean` | `false` | Error border on the field |
+| `maxLength` | `number \| null` | `200` | Character limit shown in the counter; `null` removes the native `maxlength` and shows a plain running count |
+| `rows` | `number` | `3` | Visible text rows before the native vertical resize handle takes over |
+| `helperCaption` | `string` | `'Helper text'` | Helper text content, when `showHelperText` is true |
+| `helperType` | `'default' \| 'error'` | `'default'` | Helper text tone |
+| `helperSize` | `'S' \| 'M'` | `'S'` | Helper text size |
+| `helperIcon` | `boolean` | `false` | Helper text's leading icon |
+
+## Code example
+
+```html
+<app-text-area-input
+  labelText="Description"
+  [(value)]="description"
+  [maxLength]="500"
+  [error]="hasError"
+></app-text-area-input>
+```
+
+## Accessibility
+
+- Real native `<textarea>` — keyboard/IME/focus/disabled/resize all native.
+- Doesn't wire label `for`/`id` or `aria-describedby` automatically — add at the call site if needed.
+
+## Related components
+
+- [InputLabel](?path=/docs/atoms-inputlabel--docs) — the label row alone
+- [FieldInput](?path=/docs/molecules-fieldinput--docs) — the single-line equivalent
+- [TokenInput](?path=/docs/molecules-tokeninput--docs) — the unbounded multi-value equivalent

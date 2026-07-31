@@ -1,0 +1,67 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ModalFooterStories from './modal-footer.stories';
+
+<Meta of={ModalFooterStories} />
+
+# ModalFooter
+
+The bottom action bar of a modal. Mirrors the Figma **`modal-section /
+actions`** component (node `355:804`).
+
+Exposed as **ModalFooter** rather than "modal-section / actions" because
+"section / actions" is an internal Figma grouping name. Right-aligned by
+default: a secondary `outline` button + a primary `filled` button — both reuse
+the existing [`Button`](?path=/docs/atoms-button--docs) atom.
+
+## Usage
+
+<Canvas of={ModalFooterStories.Default} />
+<Controls of={ModalFooterStories.Default} />
+
+## The `leftAction` hidden boolean
+
+`leftAction` is Figma's **hidden boolean** `left-action` (default `false`) —
+the layer starts invisible. It reveals a far-left `outline` button, separated
+from the primary actions on the right (typically a "Back"/"Cancel" affordance).
+
+<Canvas of={ModalFooterStories.WithLeftAction} />
+
+## Realistic labels
+
+The labels are configurable — the Figma defaults are all literally "Action".
+
+<Canvas of={ModalFooterStories.RealisticLabels} />
+
+## When to use
+
+- ✅ Bottom of any modal / dialog with confirm / cancel actions.
+- ✅ Turn on `leftAction` for a wizard "Back" button opposite the primary CTA.
+
+## Design tokens used
+
+| Element | Property | Token | Value | Figma |
+|---|---|---|---|---|
+| Bar | background | `--color-surface` | `#ffffff` | `surface/base/0-default` |
+| Bar | border-top | `--color-border-transparent` | `rgba(0,0,0,0.05)` | `border/transparent/0-default` |
+| Bar | padding | `p-3` | `12px` | Figma `p-[12px]` |
+| Bar | gap | `gap-2` | `8px` | Figma `gap-[8px]` |
+| Buttons | — | — | — | reused `Button` (filled / outline) |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `leftAction` | `boolean` | `false` | Show the far-left button (Figma hidden boolean "left-action") |
+| `leftActionLabel` | `string` | `'Action'` | Far-left button label |
+| `secondaryLabel` | `string` | `'Action'` | Secondary (outline) button label |
+| `primaryLabel` | `string` | `'Action'` | Primary (filled) button label |
+| `leftActionClick` | `EventEmitter<void>` | — | Far-left button activated |
+| `secondaryClick` | `EventEmitter<void>` | — | Secondary button activated |
+| `primaryClick` | `EventEmitter<void>` | — | Primary button activated |
+
+## Accessibility
+
+- Buttons are real `Button` atoms (native `<button>`), keyboard-operable with
+  visible focus rings.
+- Order in the DOM is left-action → secondary → primary; adjust the labels so
+  the reading order matches the visual/intended action priority.

@@ -1,0 +1,29 @@
+<button
+  type="button"
+  [class]="containerClasses()"
+  role="tab"
+  [attr.aria-selected]="selected()"
+  [disabled]="disabled()"
+  (click)="onClick($event)"
+>
+  @if (leftIcon()) {
+    <span [class]="iconClasses()" aria-hidden="true"><span class="w-[70%] h-[70%] border-[1.5px] border-current rounded-xs"></span></span>
+  }
+  @if (showLabel()) {
+    <span class="px-1 whitespace-nowrap font-medium text-[length:var(--tab-label-size,var(--text-body-md-medium))] leading-[var(--tab-label-line-height,var(--text-body-md-medium--line-height))]">{{ label() }}</span>
+  }
+  @if (counter()) {
+    <span class="inline-flex items-center p-0.5">
+      @if (type() === 'secondary' || type() === 'tertiary') {
+        <app-icon-badge
+          [type]="selected() ? 'primary' : 'secondary'"
+          [disabled]="disabled()"
+        >{{ count() }}</app-icon-badge>
+      } @else {
+        <!-- Figma "BadgeCount" (node 433:6506) — only consumer is Tab today,
+             kept as a private fragment here rather than a separate component. -->
+        <span [class]="badgeCountClasses()">{{ count() }}</span>
+      }
+    </span>
+  }
+</button>

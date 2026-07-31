@@ -1,0 +1,124 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as NavItemStories from './nav-item.stories';
+
+<Meta of={NavItemStories} />
+
+# NavItem
+
+A single sidebar navigation row: icon + label, used inside
+[`NavSidebar`](?path=/docs/organisms-navsidebar--docs). Mirrors the Figma
+"nav-item" component (node `355:1140`). Real states: Default / Hover /
+Current. Hover is a CSS `:hover` interaction state; Current is a persistent
+prop (the active/current page), same reasoning as Tab's `selected`.
+
+## Usage
+
+<Canvas of={NavItemStories.Default} />
+<Controls of={NavItemStories.Default} />
+
+## Real icons
+
+Figma's own `leftIcon`/`rightIcon` slots are generic placeholder squares
+(node `6:606` is a plain rectangle, not a swapped-instance extraction bug —
+this is a deliberately abstract base component). Project a real glyph with
+an `icon`/`rightIcon` attribute; the placeholder only shows when nothing is
+projected.
+
+<Canvas of={NavItemStories.WithRealIcon} />
+<Canvas of={NavItemStories.WithRightIcon} />
+
+## When to use
+
+- ✅ Rows inside a sidebar/drawer navigation list
+- ✅ Wrap it in your own routing logic (`routerLink`, `(click)`) at the call site
+
+## When NOT to use
+
+- ❌ A top tab bar or segmented control → use [`Tab`](?path=/docs/atoms-tab--docs) instead
+- ❌ A dropdown/menu row → use [`SelectListItem`](?path=/docs/atoms-selectlistitem--docs) instead
+
+## States
+
+<Canvas of={NavItemStories.Hover} />
+<Canvas of={NavItemStories.Current} />
+
+Figma-confirmed quirk (from per-instance generated code for nodes
+`355:1141`/`1146`/`1151`, not the aggregate token list): Hover and Current
+both flip the icon + label to black (`text/base/default`) instead of
+Default's grey (`text/base/secondary`) — but the *right* icon stays grey in
+every state. Background is what actually tells the two apart: Hover uses a
+darker 10% black scrim, Current a lighter 5% black scrim, even though
+Current is the persistent/"selected" one.
+
+## Booleans (leftIcon / label)
+
+<Canvas of={NavItemStories.WithoutIcon} />
+<Canvas of={NavItemStories.IconOnly} />
+
+`IconOnly` (`showLabel=false`) is how `NavSidebar` renders each row in its
+collapsed rail.
+
+## Edge case
+
+<Canvas of={NavItemStories.LongLabel} />
+
+## All states
+
+<Canvas of={NavItemStories.AllStates} />
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Default bg | background | — | `transparent` | Figma `action/transparent/default` (0% black) |
+| Hover bg | background | `--color-action-transparent-hover` | `#0000001a` (10%) | Figma `action/transparent/hover` |
+| Current bg | background | `--color-action-transparent` | `#0000000d` (5%) | Figma `action/transparent/default` |
+| Default icon + label | color | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` |
+| Hover/Current icon + label | color | `--color-text` | `#040711` | Figma `text/base/default` |
+| Right icon (all states) | color | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` (quirk — doesn't flip with Hover/Current) |
+| Corner radius | border-radius | `--radius-default` | `8px` | Figma `border/radius/default` |
+| Icon placeholder radius | border-radius | `--radius-xs` | `2px` | Figma `border/radius/extra-small` |
+| Row/icon padding, gap | padding / gap | `--spacing` × N | `4px` unit | Figma `4px` base grid |
+| Label typography | font-size / weight | `--text-body-md-medium` | 15px / 500 | Figma `button/default` |
+| Label line-height | line-height | `calc(var(--spacing) * 6)` | `24px` | Figma leading (existing `--text-body-md-medium--line-height` token is 21px, doesn't match here — expressed via the spacing scale instead of a new token) |
+| Focus ring | box-shadow | `--shadow-focus` | `0 0 0 2px #fff, 0 0 0 4px #a9b3fe` | AI-defined — Figma has no explicit focus variant for nav-item; a visible focus ring is a hard accessibility requirement |
+
+All color/radius/spacing tokens already existed in `styles.css` — no new
+tokens were added for this component.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | `'Nav item'` | Label text |
+| `showLabel` | `boolean` | `true` | Show the label text (Figma `label`) |
+| `leftIcon` | `boolean` | `true` | Show the leading icon slot (Figma `leftIcon`) |
+| `rightIcon` | `boolean` | `false` | Show the trailing icon slot (Figma `rightIcon`) |
+| `current` | `boolean` | `false` | Persistent active/current-page state (Figma `state=Current`) |
+
+## Code example
+
+```html
+<app-nav-item label="Clients" [current]="activeRoute === 'clients'">
+  <svg icon viewBox="0 0 20 20">...</svg>
+</app-nav-item>
+
+<!-- Collapsed sidebar row: icon only -->
+<app-nav-item label="Clients" [showLabel]="false">
+  <svg icon viewBox="0 0 20 20">...</svg>
+</app-nav-item>
+```
+
+## Accessibility
+
+- Renders a native `<button>`, so it's keyboard-reachable and activatable
+  with Enter/Space out of the box.
+- `aria-current="page"` is set automatically when `current` is `true`.
+- Visible focus ring on keyboard focus via `--shadow-focus` (`:focus-visible`).
+- Icon slots are `aria-hidden` — pair the row with visible label text (or an
+  `aria-label` at the call site for `showLabel=false` collapsed rows).
+
+## Related components
+
+- [NavSidebar](?path=/docs/organisms-navsidebar--docs) — composes a list of `NavItem` rows into the full sidebar
+- [Tab](?path=/docs/atoms-tab--docs) — the equivalent row for a top tab bar / segmented control

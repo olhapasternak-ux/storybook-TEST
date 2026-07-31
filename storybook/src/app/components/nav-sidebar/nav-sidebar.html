@@ -1,0 +1,107 @@
+<nav
+  class="nav-sidebar flex flex-col h-full transition-[width] duration-150"
+  [class.w-64]="!collapsed()"
+  [class.w-14]="collapsed()"
+  aria-label="Main"
+>
+  <!-- nav-section / head -->
+  <div
+    class="flex items-center h-14 p-3 shrink-0"
+    [class.justify-between]="!collapsed()"
+    [class.justify-center]="collapsed()"
+    [class.gap-2]="collapsed()"
+  >
+    <button type="button" class="flex items-center gap-0.5 min-w-0 p-1 border-none rounded-default bg-transparent cursor-pointer transition-colors duration-[120ms] hover:bg-action-transparent-hover" (click)="orgMenuClick.emit()">
+      <span class="inline-flex items-center justify-center shrink-0 w-5 h-5 rounded-xs border border-border-transparent bg-action-primary" aria-hidden="true">
+        <span class="w-[55%] h-[55%] border-[1.5px] border-text-white rounded-xs rotate-45"></span>
+      </span>
+      @if (!collapsed()) {
+        <span class="min-w-0 px-1 text-body-md-medium leading-6 text-text whitespace-nowrap overflow-hidden text-ellipsis">{{ orgName() }}</span>
+        <app-nav-icon class="shrink-0 text-text" [vectors]="icons['chevronDown']" [size]="20" />
+      }
+    </button>
+    @if (!collapsed()) {
+      <button
+        type="button"
+        class="inline-flex items-center justify-center shrink-0 h-5 p-0.5 border-none rounded-sm bg-transparent text-text cursor-pointer transition-colors duration-[120ms] hover:bg-action-transparent-hover"
+        (click)="toggleCollapsed()"
+        aria-label="Collapse sidebar"
+      >
+        <app-nav-icon [vectors]="icons['leftBar']" [size]="16" />
+      </button>
+    }
+  </div>
+
+  <!-- nav-section / fixed -->
+  <div class="flex flex-col gap-1 p-3 border-b border-border-transparent shrink-0">
+    @if (collapsed()) {
+      <button
+        type="button"
+        class="inline-flex items-center justify-center w-full h-auto p-1 border-none rounded-default bg-transparent text-text cursor-pointer transition-colors duration-[120ms] hover:bg-action-transparent-hover"
+        (click)="toggleCollapsed()"
+        aria-label="Expand sidebar"
+      >
+        <app-nav-icon [vectors]="icons['leftBar']" [size]="20" />
+      </button>
+    }
+
+    <button
+      type="button"
+      class="flex items-center gap-1 w-full p-1 border border-border-transparent-level-1 rounded-default bg-action-outline shadow-button text-text-secondary cursor-pointer transition-colors duration-[120ms] hover:bg-action-outline-hover"
+      [class.justify-center]="collapsed()"
+      (click)="searchClick.emit()"
+    >
+      <app-nav-icon [vectors]="icons['search']" [size]="20" />
+      @if (!collapsed()) {
+        <span class="flex-1 min-w-0 px-1 text-left text-body-md-medium text-text">Search</span>
+        <span class="flex items-center gap-0.5 shrink-0" aria-hidden="true">
+          <span class="inline-flex items-center justify-center min-w-5 h-5 px-[3px] rounded-xs bg-action-transparent text-text-secondary text-body-sm-medium shadow-[0_1px_0_0_var(--color-black-10)]">⌘</span>
+          <span class="inline-flex items-center justify-center min-w-5 h-5 px-[3px] rounded-xs bg-action-transparent text-text-secondary text-body-sm-medium shadow-[0_1px_0_0_var(--color-black-10)]">K</span>
+        </span>
+      }
+    </button>
+
+    <div class="relative">
+      <app-nav-item
+        label="Notifications"
+        [showLabel]="!collapsed()"
+        [rightIcon]="!collapsed() && showNotifBadge()"
+        (click)="notificationsClick.emit()"
+      >
+        <app-nav-icon icon [vectors]="icons['bell']" [size]="20" />
+        @if (!collapsed() && showNotifBadge()) {
+          <app-icon-badge rightIcon type="primary">{{ notifCount() }}</app-icon-badge>
+        }
+      </app-nav-item>
+      @if (collapsed() && showNotifBadge()) {
+        <app-icon-badge class="absolute top-0.5 right-0.5 pointer-events-none" type="primary" size="dot" />
+      }
+    </div>
+  </div>
+
+  <!-- nav-section (main list) -->
+  <div class="flex flex-col gap-2 p-3 flex-1 min-h-0 overflow-y-auto">
+    @for (item of navItems; track item.id) {
+      <app-nav-item
+        [label]="item.label"
+        [showLabel]="!collapsed()"
+        [current]="activeItem() === item.id"
+        (click)="itemClick.emit(item.id)"
+      >
+        <app-nav-icon icon [vectors]="icons[item.icon]" [size]="20" />
+      </app-nav-item>
+    }
+  </div>
+
+  <!-- nav-section / footer -->
+  <div class="flex p-3 border-t border-border-transparent shrink-0">
+    <button
+      type="button"
+      class="inline-flex items-center justify-center p-1 border-none rounded-default bg-transparent text-text-secondary cursor-pointer transition-colors duration-[120ms] hover:bg-action-transparent-hover"
+      (click)="helpClick.emit()"
+      aria-label="Help"
+    >
+      <app-nav-icon [vectors]="icons['help']" [size]="20" />
+    </button>
+  </div>
+</nav>

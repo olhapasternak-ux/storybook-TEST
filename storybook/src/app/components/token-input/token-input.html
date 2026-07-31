@@ -1,0 +1,40 @@
+<div class="flex flex-col items-stretch gap-0.5 w-full">
+  @if (showLabel()) {
+    <app-input-label
+      [required]="required()"
+      [optional]="optional()"
+      [tooltip]="tooltip()"
+      [tag]="tag()"
+      [tagLabel]="tagLabel()"
+      [tagStatus]="tagStatus()"
+    >{{ labelText() }}</app-input-label>
+  }
+  <div
+    class="flex flex-wrap items-center gap-1 w-full box-border p-2 border rounded-default shadow-button transition-colors duration-[120ms] focus-within:border-border-primary"
+    [class.border-border-level-1]="disabled()"
+    [class.border-text-error]="error() && !disabled()"
+    [class.border-border-transparent-level-1]="!error() && !disabled()"
+    [class.bg-surface-level-1]="disabled()"
+    [class.bg-action-outline]="!disabled()"
+    [class.cursor-not-allowed]="disabled()"
+  >
+    @for (token of tokens(); track $index) {
+      <app-chip size="md" type="outline" [dismissible]="true" [disabled]="disabled()" (dismissed)="removeToken($index)">{{ token }}</app-chip>
+    }
+    <input
+      class="flex-[1_0_60px] min-w-[60px] border-none outline-none bg-transparent text-body-md text-text placeholder:text-text-secondary disabled:cursor-not-allowed"
+      [id]="inputId"
+      type="text"
+      [placeholder]="tokens().length ? '' : placeholder()"
+      [disabled]="disabled()"
+      [value]="draft()"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+    />
+  </div>
+  @if (showHelperText()) {
+    <div class="flex items-center w-full">
+      <app-input-helper-text [type]="helperType()" [size]="helperSize()" [icon]="helperIcon()">{{ helperCaption() }}</app-input-helper-text>
+    </div>
+  }
+</div>

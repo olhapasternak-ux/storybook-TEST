@@ -1,0 +1,142 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TableHeaderCellStories from './table-header-cell.stories';
+
+<Meta of={TableHeaderCellStories} />
+
+# TableHeaderCell
+
+One column-header cell for the data table. Mirrors the Figma "table-head"
+component set (node `2891:12889`): `type` (default / action / checkbox) ×
+`State` (Default / Hover).
+
+- **default** — leading icon slot (`leftIcon`, Figma's "chip input + label"
+  placeholder box, _not_ a checkbox), projected label, and the sort control.
+- **action** — a 40×40 cell with a transparent icon button; Figma's default
+  glyph is `ic/outline/add-plus`.
+- **checkbox** — a 40×40 cell holding the real
+  [`Checkbox`](?path=/docs/atoms-checkbox--docs) for select-all, reused
+  instead of Figma's static placeholder square.
+
+Extensions beyond the Figma set: `tone=white` (for tables on tinted
+backgrounds), `align` (right for numeric columns), a tri-state `sort`
+(`none` → `asc` → `desc`) rendered with Figma's exact arrow vector, and an
+`info` tooltip trigger reusing InputLabel's real info glyph.
+
+## Usage
+
+<Canvas of={TableHeaderCellStories.Default} />
+<Controls of={TableHeaderCellStories.Default} />
+
+## States
+
+<Canvas of={TableHeaderCellStories.Hover} />
+<Canvas of={TableHeaderCellStories.Disabled} />
+
+## Sort
+
+<Canvas of={TableHeaderCellStories.SortNone} />
+<Canvas of={TableHeaderCellStories.SortAscending} />
+<Canvas of={TableHeaderCellStories.SortDescending} />
+
+## Types
+
+<Canvas of={TableHeaderCellStories.ActionHeader} />
+<Canvas of={TableHeaderCellStories.CheckboxHeader} />
+<Canvas of={TableHeaderCellStories.CheckboxHeaderIndeterminate} />
+
+## Tone & alignment
+
+<Canvas of={TableHeaderCellStories.WhiteTone} />
+<Canvas of={TableHeaderCellStories.AlignRight} />
+
+## Slots
+
+<Canvas of={TableHeaderCellStories.WithInfo} />
+<Canvas of={TableHeaderCellStories.NoLeftIcon} />
+
+## All variants
+
+<Canvas of={TableHeaderCellStories.AllVariants} />
+
+## Edge cases
+
+<Canvas of={TableHeaderCellStories.LongLabel} />
+
+## When to use
+
+- ✅ Any column header in the data table — text columns (`default`), the
+  select-all column (`checkbox`), an actions/add column (`action`)
+- ✅ `sortable` for sortable columns; `align="right"` for numeric columns
+
+## When NOT to use
+
+- ❌ Data rows → use `TableCell` (separate component)
+- ❌ A standalone checkbox → use [`Checkbox`](?path=/docs/atoms-checkbox--docs) directly
+
+## Design tokens used
+
+| Element / state | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Grey tone | background | `--color-surface-level-1` | `#f6f6f7` | Figma `surface/base/1-level` |
+| Grey tone, Hover | background | `--color-surface-level-2` | `#f2f2f2` | Figma `surface/base/2-level` (default/Hover variant) |
+| White tone | background | `--color-surface` | `#ffffff` | Figma `surface/base/0` (new tone) |
+| White tone, Hover | background | `--color-surface-level-1` | `#f6f6f7` | DS-consistent one-step darken (no Figma white variant yet) |
+| Divider | border-bottom | `--color-border-transparent` | `#0000000d` (5%) | Figma `border/transparent/0-default` |
+| Label / icon | color | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` |
+| Active sort / action icon | color | `--color-text` | `#040711` | Figma `text/base/default` (action variant, active sort) |
+| Action button hover | background | `--color-action-transparent-hover` | `#0000001a` (10%) | Figma `action/transparent/hover` |
+| Disabled label | color | `--color-text-disabled` | `#9fa2ab` | Figma `text/base/disabled` |
+| Label typography | font | `--text-body-sm-medium` | 13/20 Inter Medium | Figma `body/S/medium` |
+| Action button radius | border-radius | `--radius-sm` | `6px` | Figma `border/radius/small` |
+| Icon-slot / checkbox radius | border-radius | `--radius-xs` | `2px` | Figma `border/radius/extra-small` |
+| Sort arrow | vector | Figma SVG `ic/arrows/down-small`, 1:1 | `viewBox 0 0 9.5 9.5` | Figma asset (not a CSS approximation) |
+| Add (+) icon | vector | Figma SVG `ic/outline/add-plus`, 1:1 | `viewBox 0 0 10.8333 10.8333` | Figma asset |
+| Info icon | vector | Figma SVG `ic/info`, 1:1 | `viewBox 0 0 16 16` | Figma asset (reused from InputLabel) |
+
+All tokens already existed in `styles.css` — no new tokens were added.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `type` | `'default' \| 'action' \| 'checkbox'` | `'default'` | Cell kind (Figma `type`) |
+| `tone` | `'grey' \| 'white'` | `'grey'` | Surface tone |
+| `align` | `'left' \| 'center' \| 'right'` | `'left'` | Content alignment (default type) |
+| `leftIcon` | `boolean` | `true` | Leading icon slot (Figma `showLeftIcon`) |
+| `label` | `boolean` | `true` | Show the projected label (Figma `label`) |
+| `sortable` | `boolean` | `false` | Enable the sort control (makes the cell interactive) |
+| `sort` | `'none' \| 'asc' \| 'desc'` (model) | `'none'` | Sort state, two-way bindable via `[(sort)]` |
+| `info` | `boolean` | `false` | Show the info/tooltip trigger |
+| `checked` | `boolean` (model) | `false` | Select-all checked (checkbox type) |
+| `indeterminate` | `boolean` (model) | `false` | Select-all mixed (checkbox type) |
+| `disabled` | `boolean` | `false` | Disable the cell/control |
+| `action` | `output<void>` | — | Emitted when the action-type button is pressed |
+
+Label goes in the default slot.
+
+## Code example
+
+```html
+<!-- select-all header -->
+<app-table-header-cell type="checkbox" [(checked)]="allSelected" />
+
+<!-- sortable text column -->
+<app-table-header-cell [sortable]="true" [(sort)]="nameSort" [leftIcon]="false">Name</app-table-header-cell>
+
+<!-- numeric column, right-aligned, with a tooltip -->
+<app-table-header-cell [sortable]="true" align="right" [info]="true" [leftIcon]="false">Amount</app-table-header-cell>
+
+<!-- actions / add column -->
+<app-table-header-cell type="action" (action)="addColumn()" />
+```
+
+## Accessibility
+
+- `role="columnheader"` with `aria-sort` (`ascending`/`descending`/`none`) wired on sortable headers.
+- Sortable cell activates via Enter/Space and exposes a visible focus ring; the action button is a real `<button>`.
+- Pair with `role="row"`/`role="rowgroup"` (or native `<thead><tr>`) at the table level.
+
+## Related components
+
+- [Checkbox](?path=/docs/atoms-checkbox--docs) — reused directly for the `checkbox` type
+- `TableCell` — the data-row counterpart (next in the table build)

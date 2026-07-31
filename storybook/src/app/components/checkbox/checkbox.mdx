@@ -1,0 +1,98 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as CheckboxStories from './checkbox.stories';
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+Lets the user toggle an option on/off, or represent a **mixed** (indeterminate)
+state for a group of sub-options. Mirrors the Figma "checkbox" component
+(node `276:25`). All visuals use `@theme` design tokens — no hard-coded values.
+
+## Usage
+
+<Canvas of={CheckboxStories.Default} />
+<Controls of={CheckboxStories.Default} />
+
+## When to use
+
+- ✅ Independent on/off options where several can be selected at once
+- ✅ A single opt-in/agree toggle (e.g. "I accept the terms")
+- ✅ A "select all" parent that shows **indeterminate** when only some children are checked
+
+## When NOT to use
+
+- ❌ One choice from a mutually exclusive set → use **Radio**
+- ❌ Instant-apply on/off setting → use a **Switch**
+
+## States
+
+Real states defined in Figma: Default / Hover / Focus / Pressed / Disabled ×
+unchecked / checked / indeterminate. Hover, Focus and Pressed are CSS interaction
+states (shown via the pseudo-states addon). There is **no Error state** — it is not
+defined in Figma and was intentionally not invented.
+
+<Canvas of={CheckboxStories.Indeterminate} />
+<Canvas of={CheckboxStories.Focused} />
+<Canvas of={CheckboxStories.AllStates} />
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Unchecked (default) | background | `--color-action-transparent-hover` | `#0000001a` | Figma `action/transparent/hover` |
+| Unchecked hover | border | `--color-border-transparent-level-2` | `#00000033` | Figma `border/transparent/2-level` |
+| Unchecked pressed | border | `--color-border-strong` | `#00000066` | Figma `border/transparent/3-border-strong` |
+| Unchecked disabled | background | `--color-action-transparent` | `#0000000d` | Figma `action/transparent/default` |
+| Checked / indeterminate | background | `--color-action-primary` | `#6760f9` | Figma `action/primary/default` |
+| Checked / indeterminate hover | background | `--color-action-primary-hover` | `#533cee` | Figma `action/primary/hover` |
+| Checked / indeterminate pressed | background | `--color-action-primary-press` | `#4630d0` | Figma `action/primary/press` |
+| Disabled checked | background | `--color-action-transparent-hover` | `#0000001a` | Figma `action/transparent/hover` |
+| Disabled indeterminate | background | `--color-action-transparent` | `#0000000d` | Figma `border/transparent/0-default` |
+| Focus (any) | box-shadow | `--shadow-focus` | `0 0 0 2px #fff, 0 0 0 4px #a9b3fe` | Figma effect `Action/Focused` |
+| Check / minus icon | color | `--color-text-white` | `#ffffff` | Figma `text/base/white` |
+| Box corner | border-radius | `--radius-xs` | `2px` | Figma `border/radius/extra small` |
+| Hit area | width/height | `calc(var(--spacing) * 6)` | `24px` | Figma (24×24) → Tailwind spacing |
+| Box | width/height | `calc(var(--spacing) * 4)` | `16px` | Figma → Tailwind spacing |
+| Check icon | width/height | `calc(var(--spacing) * 3)` | `12px` | Figma → Tailwind spacing |
+| Icon stroke | stroke-width | `1.5px` | `1.5` | Figma `icon/stroke-width/default` |
+| Label | typography | `text-body-md` | 15/24 Inter | Existing `@theme` (body/M) |
+
+All colors, the focus shadow and the radius come from real Figma variables (via
+per-variant `get_variable_defs` + `get_design_context`), mapped to `@theme` tokens.
+`--radius-xs` was newly added to `@theme` from Figma `border/radius/extra small`.
+No AI-defined colors.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `checked` | `boolean` (model) | `false` | Checked state. Two-way bindable via `[(checked)]` |
+| `indeterminate` | `boolean` (model) | `false` | Mixed/partial state. Two-way bindable |
+| `disabled` | `boolean` | `false` | Disables interaction |
+| `name` | `string` | `''` | Form control name |
+| `value` | `string` | — | Value submitted when checked |
+
+## Code example
+
+```html
+<app-checkbox [(checked)]="acceptedTerms">I accept the terms</app-checkbox>
+
+<!-- "Select all" with a mixed state -->
+<app-checkbox [(checked)]="allSelected" [(indeterminate)]="someSelected">
+  Select all
+</app-checkbox>
+
+<app-checkbox [disabled]="true" [checked]="true">Locked option</app-checkbox>
+```
+
+## Accessibility
+
+- Built on a native `<input type="checkbox">` — Space toggles, and screen readers
+  announce checked / unchecked / mixed automatically.
+- The indeterminate state is set via the DOM `indeterminate` property, so assistive
+  tech announces "mixed" (not just unchecked).
+- Visible focus ring on keyboard focus via `--shadow-focus` (`:focus-visible`).
+- Uses the native `disabled` attribute, so disabled boxes are skipped in tab order.
+- The projected content is wrapped in the `<label>`, so the whole row is clickable
+  and provides the accessible name.

@@ -1,0 +1,101 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as AvatarStories from './avatar.stories';
+
+<Meta of={AvatarStories} />
+
+# Avatar
+
+A user/entity avatar. Mirrors the Figma "Avatar" component set (node
+`2862:11065`): **Size** (`xs` → `2xl`) × **Variant** (`image` / `initials` /
+`placeholder`) × **Shape** (`round` / `square`), plus the boolean **`showBadge`**.
+All visuals use `@theme` design tokens.
+
+## Usage
+
+<Canvas of={AvatarStories.Default} />
+<Controls of={AvatarStories.Default} />
+
+## Variants
+
+- **image** — a photo filling the box (thin `border-level-1` ring), clipped to the shape.
+- **initials** — up to two letters on a `surface-level-2` fill, sized per the Figma type scale, upper-cased.
+- **placeholder** — the real `ic/outline/upload-picture` glyph on a `surface-level-2` fill (empty/"add photo" state a prototype can't show).
+
+<Canvas of={AvatarStories.AllVariants} />
+
+## Sizes
+
+Six sizes: `xs` 24 · `sm` 32 · `md` 40 · `lg` 48 · `xl` 56 · `2xl` 64. Initials
+typography and the placeholder icon scale with the box; the badge dot stays 8px.
+
+<Canvas of={AvatarStories.AllSizes} />
+
+## Badge
+
+`showBadge` overlays a presence dot in the bottom-right corner. It **reuses the
+existing [`IconBadge`](?path=/docs/atoms-iconbadge--docs)** (`size="dot"`,
+`type="primary"`) wrapped in a 1px white ring so it reads against a photo — the
+badge is not re-implemented here.
+
+<Canvas of={AvatarStories.WithBadge} />
+
+## When to use
+
+- ✅ Representing a person or entity (lists, comments, headers, assignees)
+- ✅ `initials`/`placeholder` as graceful fallbacks when there's no photo yet
+- ✅ `showBadge` to signal presence/status on the avatar
+
+## When NOT to use
+
+- ❌ A decorative icon or logo → use [`IconBadge`](?path=/docs/atoms-iconbadge--docs) / [`Logo`](?path=/docs/atoms-logo--docs)
+- ❌ A status pill with a count/label → use [`IconBadge`](?path=/docs/atoms-iconbadge--docs) at `size="content"`
+
+## Design tokens used
+
+| Element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Initials / placeholder fill | background | `--color-surface-level-2` | `#f2f2f2` | Figma `surface/base/2-level-2` |
+| Image ring | border | `--color-border-level-1` | `#d6d8db` | Figma `border/solid-default/1-level-2` |
+| Initials text | color | `--color-text-disabled` | `#9fa2ab` | Figma `text/base/disabled-2` |
+| Placeholder icon | color | `--color-text-disabled` | `#9fa2ab` | Figma icon stroke `#9FA2AB` |
+| Badge dot | background | `--color-action-primary` | `#6760f9` | Figma `action/primary/default` (via IconBadge) |
+| Badge ring | background | `--color-surface` | `#ffffff` | Figma badge `border` = `text/base/white` |
+| Initials — xs | font | `--text-caption-medium` | 13/20 Inter Medium | Figma `caption/medium` |
+| Initials — sm / md | font | `--text-body-md-medium` | 15/21 Inter Medium | Figma `body/M/medium` |
+| Initials — lg / xl | font | `--text-body-lg-medium` | 18/24 Inter Medium | Figma `body/L/medium` |
+| Initials — 2xl | font | `--text-h3` | 22/27 Inter SemiBold, −1 | Figma `heading/H3` |
+| Square radius — md / lg | border-radius | `--radius-default` | `8px` | Figma `border/radius/default` |
+| Square radius — xl / 2xl | border-radius | `--radius-md` | `12px` | Figma `border/radius/medium` |
+| Square radius — xs / sm | border-radius | `rounded-[4px]` | `4px` | Figma `border/radius/small` (no matching project token; scale is 2/6/8/12/16) |
+| Round radius | border-radius | `rounded-full` | `9999px` | Figma `Radii/radius-round` |
+
+Two small deviations from Figma, both deliberate: initials are upper-cased at
+every size (Figma marks only `xs` uppercase / `2xl` capitalize); `showBadge`
+defaults to `false` (Figma's variant grid shows it on) since a presence dot is
+an opt-in overlay.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'md'` | Box size (Figma `Size`) |
+| `variant` | `'image' \| 'initials' \| 'placeholder'` | `'image'` | Content type (Figma `Variant`) |
+| `shape` | `'round' \| 'square'` | `'round'` | Round (`⚫️`) or square (`⬛️`) (Figma `Shape`) |
+| `showBadge` | `boolean` | `false` | Presence dot in the corner (Figma `showBadge`) |
+| `src` | `string` | — | Image URL (`variant="image"`) |
+| `alt` | `string` | `''` | Image alt text (`variant="image"`) |
+| `initials` | `string` | `'AB'` | Initials (`variant="initials"`) — upper-cased in the UI |
+
+## Code example
+
+```html
+<app-avatar variant="image" size="md" shape="round" [src]="user.photo" [alt]="user.name" [showBadge]="true" />
+<app-avatar variant="initials" size="lg" initials="AB" />
+<app-avatar variant="placeholder" size="sm" shape="square" />
+```
+
+## Accessibility
+
+- Pass a meaningful `alt` for `image` avatars; leave it empty (`alt=""`) when the avatar is purely decorative next to a visible name.
+- The `initials` text is real, readable text; the `placeholder` glyph is `aria-hidden` decoration.
+- The badge dot is decorative — convey status in text elsewhere, not by colour alone.

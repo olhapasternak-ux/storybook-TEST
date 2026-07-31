@@ -1,0 +1,120 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as FieldInputStories from './field-input.stories';
+
+<Meta of={FieldInputStories} />
+
+# FieldInput
+
+A full form field. Mirrors the Figma "FieldInput" component (node
+`7643:18873`), composing [`InputLabel`](?path=/docs/atoms-inputlabel--docs)
++ [`InputControl`](?path=/docs/atoms-inputcontrol--docs) +
+[`InputHelperText`](?path=/docs/atoms-inputhelpertext--docs) directly —
+no visual logic of its own beyond the column layout.
+
+Figma only exposes `label`/`helperText` as top-level toggles; every other
+prop forwards straight through to the matching child, generalizing past
+Figma's fixed demo content (same reasoning as `SegmentedControl`
+generalizing `Tab`'s fixed `count` demo).
+
+## Usage
+
+<Canvas of={FieldInputStories.Default} />
+<Controls of={FieldInputStories.Default} />
+
+## Label variants
+
+<Canvas of={FieldInputStories.Required} />
+<Canvas of={FieldInputStories.Optional} />
+<Canvas of={FieldInputStories.WithTooltip} />
+<Canvas of={FieldInputStories.WithTag} />
+<Canvas of={FieldInputStories.FullLabel} />
+
+## States
+
+<Canvas of={FieldInputStories.ErrorState} />
+<Canvas of={FieldInputStories.Disabled} />
+
+## Slots
+
+<Canvas of={FieldInputStories.Clearable} />
+<Canvas of={FieldInputStories.WithHelperIcon} />
+
+## All variants
+
+<Canvas of={FieldInputStories.AllVariants} />
+
+## Edge cases
+
+<Canvas of={FieldInputStories.ControlOnly} />
+<Canvas of={FieldInputStories.LongLabelAndHelperText} />
+
+## When to use
+
+- ✅ Any labeled single-line text field where you'd otherwise hand-assemble `InputLabel` + `InputControl` + `InputHelperText`
+- ✅ `error` synced with `helperType="error"` for a matching red message
+
+## When NOT to use
+
+- ❌ A bare input with no label/helper text → use [`InputControl`](?path=/docs/atoms-inputcontrol--docs) directly instead of forcing this wrapper
+- ❌ Multi-line entry, tag/chip entry → `InputControl`'s own constraints apply here too
+
+## Design tokens used
+
+No new tokens — the only value introduced here is the column gap:
+
+| Property | Token | Value | Source |
+|---|---|---|---|
+| Row gap | `--spacing` × 0.5 | `2px` | Figma exact value (node `7643:18873`) |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `showLabel` | `boolean` | `true` | Show the label row (Figma `label`) |
+| `showHelperText` | `boolean` | `true` | Show the helper text row (Figma `helperText`) |
+| `labelText` | `string` | `'Label'` | Label text |
+| `required` | `boolean` | `false` | Red required asterisk |
+| `optional` | `boolean` | `false` | "(Optional)" hint |
+| `tooltip` | `boolean` | `false` | Info tooltip icon |
+| `tag` | `boolean` | `false` | Trailing Tag badge |
+| `tagLabel` | `string` | `'Tag_name'` | Tag text |
+| `tagStatus` | `TagStatus` | `'yellow'` | Tag color |
+| `size` | `'default' \| 'medium' \| 'small'` | `'default'` | Control size ([40]/[32]/[24] — Figma calls the last one "inline") |
+| `disabled` | `boolean` | `false` | Disables the control |
+| `error` | `boolean` | `false` | Error border/background on the control |
+| `prefixIcon` | `boolean` | `false` | Leading icon slot |
+| `image` | `boolean` | `false` | Leading avatar slot |
+| `suffixIcon` | `boolean` | `false` | Trailing icon slot |
+| `clearable` | `boolean` | `false` | Clear ("×") button once there's a value |
+| `loading` | `boolean` | `false` | Trailing loading spinner |
+| `placeholder` | `string` | `'Input'` | Placeholder text |
+| `value` | `string` (model) | `''` | Field value, two-way bindable via `[(value)]` |
+| `helperCaption` | `string` | `'Helper text'` | Helper text content |
+| `helperType` | `'default' \| 'error'` | `'default'` | Helper text tone |
+| `helperSize` | `'S' \| 'M'` | `'S'` | Helper text size |
+| `helperIcon` | `boolean` | `false` | Helper text's leading icon |
+
+## Code example
+
+```html
+<app-field-input
+  labelText="Email"
+  [required]="true"
+  placeholder="you@example.com"
+  [(value)]="email"
+  [error]="hasError"
+  [helperType]="hasError ? 'error' : 'default'"
+  [helperCaption]="hasError ? 'Enter a valid email' : 'We\'ll never share your email.'"
+></app-field-input>
+```
+
+## Accessibility
+
+- Inherits `InputControl`'s real native `<input>` — keyboard/IME/focus/disabled all native.
+- Doesn't wire label `for`/`id` or `aria-describedby` automatically — add at the call site if needed.
+
+## Related components
+
+- [InputLabel](?path=/docs/atoms-inputlabel--docs) — the label row alone
+- [InputControl](?path=/docs/atoms-inputcontrol--docs) — the input box alone
+- [InputHelperText](?path=/docs/atoms-inputhelpertext--docs) — the helper text alone

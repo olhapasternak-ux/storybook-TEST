@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__b7f14dc4-5992-42d2-b5b8-c28bfad541a5__whoami",
+      "mcp__b7f14dc4-5992-42d2-b5b8-c28bfad541a5__get_libraries",
+      "mcp__b7f14dc4-5992-42d2-b5b8-c28bfad541a5__search_design_system",
+      "mcp__b7f14dc4-5992-42d2-b5b8-c28bfad541a5__get_variable_defs",
+      "mcp__b7f14dc4-5992-42d2-b5b8-c28bfad541a5__get_metadata"
+    ]
+  }
+}

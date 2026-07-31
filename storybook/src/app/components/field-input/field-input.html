@@ -1,0 +1,29 @@
+<div class="flex flex-col items-stretch gap-0.5 w-full">
+  @if (showLabel()) {
+    <app-input-label
+      [required]="required()"
+      [optional]="optional()"
+      [tooltip]="tooltip()"
+      [tag]="tag()"
+      [tagLabel]="tagLabel()"
+      [tagStatus]="tagStatus()"
+    >{{ labelText() }}</app-input-label>
+  }
+  <app-control
+    [size]="size()"
+    [disabled]="disabled()"
+    [error]="error()"
+    [prefixIcon]="prefixIcon()"
+    [image]="image()"
+    [suffixIcon]="suffixIcon()"
+    [clearable]="clearable()"
+    [loading]="loading()"
+    [placeholder]="placeholder()"
+    [(value)]="value"
+  />
+  @if (showHelperText()) {
+    <div class="flex items-center w-full">
+      <app-input-helper-text [type]="helperType()" [size]="helperSize()" [icon]="helperIcon()">{{ helperCaption() }}</app-input-helper-text>
+    </div>
+  }
+</div>

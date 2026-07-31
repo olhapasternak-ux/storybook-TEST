@@ -1,0 +1,91 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TagStories from './tag.stories';
+
+<Meta of={TagStories} />
+
+# Tag
+
+A static status/label chip. Mirrors the Figma "Tag" component (node
+`726:9268`). Real variants: status (8 values) × type (Weak/Solid) × size
+(Default/small), plus `icon`/`dropdown` booleans. Static — no interactive
+states, matching Figma (a Tag is a label, not a control). All visuals use
+`@theme` design tokens.
+
+Team decisions, not fidelity gaps: Figma's "ai" status (gradient text,
+gold border) is dropped; the icon is the same status dot at both sizes
+(Figma swaps to a different glyph at `small`, unified here).
+
+## Usage
+
+<Canvas of={TagStories.Default} />
+<Controls of={TagStories.Default} />
+
+## Statuses × types × sizes
+
+<Canvas of={TagStories.AllVariants} />
+
+`white` has no Solid variant in Figma — `type="solid"` falls back to Weak.
+Solid `yellow`/`gray`/`light-gray` use non-`-default` shades per Figma's
+own per-instance code (see Source column below).
+
+## When to use
+
+- ✅ Status labels (e.g. plan tier, record state) — `weak` for low emphasis, `solid` for higher emphasis
+- ✅ Selected-filter chips with a dropdown affordance (`dropdown`)
+
+## When NOT to use
+
+- ❌ Removable multi-select chips (e.g. a tags input) → use [`TokenInput`](?path=/docs/molecules-tokeninput--docs) instead — Tag itself has no built-in remove/close affordance
+
+## Design tokens used
+
+| Status | Weak bg | Weak text | Solid bg | Source |
+|---|---|---|---|---|
+| blue | `--color-surface-accent-level-1` `#cefafe` | `--color-text-accent` `#007595` | `--color-action-accent` `#007595` | Figma `surface/accent/1-level`, `text/accent/default`, `action/accent/default` |
+| purple | `--color-surface-primary-level-2` `#e2e7fe` | `--color-text-link` `#6760f9` | `--color-action-primary` `#6760f9` | Figma `surface/primary/2-level`, `text/link/default`, `action/primary/default` |
+| yellow | `--color-surface-warning-level-1` `#fbf4cb` | `--color-text-warning` `#a85701` | `--color-action-warning-hover` `#cd7a00` | Figma `surface/warning/1-level`, `text/warning/default`, `action/warning/hover` (quirk above) |
+| green | `--color-surface-success-level-1` `#e4fbe8` | `--color-text-success` `#3c7f3f` | `--color-action-success` `#3c7f3f` | Figma `surface/success/1-level`, `text/success/default`, `action/success/default` |
+| red | `--color-surface-error-level-1` `#f8e4e2` | `--color-text-error` `#cc311a` | `--color-action-error` `#cc311a` | Figma `surface/error/1-level`, `text/error/default`, `action/error/default` |
+| gray | `--color-surface-level-3` `#ebebed` | `--color-text-secondary` `#656975` | `--color-action-secondary-hover` `#484f5c` | Figma `surface/base/3-level`, `text/base/secondary`, `action/secondary/hover` (quirk above) |
+| light-gray | `--color-surface-level-1` `#f6f6f7` | `--color-text` `#040711` | `--color-action-secondary-disabled` `#9fa2ab` | Figma `surface/base/1-level`, `text/base/default`, `action/secondary/disabled` (quirk above) |
+| white | `--color-surface` `#ffffff` | `--color-text` `#040711` | — (no Solid) | Figma `surface/base/0-default`, `text/base/default` |
+
+| Other property | Token | Value | Source |
+|---|---|---|---|
+| Weak border (all except white) | `--color-border-transparent` | `#0000000d` (5%) | Figma `border/transparent/0-default` |
+| Weak border (white only) | `--color-border-transparent-level-1` | `#0000001a` (10%) | Figma `border/transparent/1-level` — a deliberately stronger border since white-on-white needs a visible edge |
+| Solid border (all Solid statuses) | `--color-border-transparent-level-1` | `#0000001a` (10%) | Figma `border/transparent/1-level` |
+| Solid text | `--color-text-white` | `#ffffff` | Figma `text/base/white` |
+| Default size radius | `--radius-default` | `8px` | Figma `border/radius/default` |
+| Small size radius | `--radius-sm` | `6px` | Figma `border/radius/small` (Figma's "1_5") |
+| Label typography | `--text-button-inline` | 13/20 Inter Medium | Figma `button/inline` |
+
+All tokens already existed in `tokens.css` — no new tokens were added.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `status` | `'blue' \| 'purple' \| 'yellow' \| 'green' \| 'red' \| 'gray' \| 'light-gray' \| 'white'` | `'blue'` | Semantic color (Figma `status`) |
+| `type` | `'weak' \| 'solid'` | `'weak'` | Weak = tinted bg, Solid = filled bg + white text. No Solid for `white`. |
+| `size` | `'default' \| 'small'` | `'default'` | Figma `size` |
+| `icon` | `boolean` | `true` | Show the leading status dot (same dot at both sizes) |
+| `dropdown` | `boolean` | `false` | Show the trailing dropdown chevron |
+
+Label goes in the default slot.
+
+## Code example
+
+```html
+<app-tag status="green">Active</app-tag>
+<app-tag status="red" type="solid">Overdue</app-tag>
+<app-tag status="purple" size="small" [dropdown]="true">Filter</app-tag>
+```
+
+## Accessibility
+
+- Purely visual — if the tag conveys status information not otherwise
+  available, don't rely on color alone; pair with the label text (already
+  the default) rather than an icon-only tag.
+- `dropdown` only renders a visual chevron — wire real `aria-expanded`/
+  `aria-haspopup` at the call site if the tag becomes a dropdown trigger.

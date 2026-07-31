@@ -1,0 +1,56 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ModalTitleStories from './modal-title.stories';
+
+<Meta of={ModalTitleStories} />
+
+# ModalTitle
+
+The title text block that sits inside a modal header. Mirrors the Figma
+`modal-title` component set (node `1086:12879`).
+
+Figma modelled the two states as a variant literally named **"Property 1"**
+(`Default` / `with secondary text`) — an un-renamed default. It is exposed
+here (and renamed in Figma) as a plain boolean **`secondaryText`**.
+
+## Usage
+
+<Canvas of={ModalTitleStories.Default} />
+<Controls of={ModalTitleStories.Default} />
+
+## Variants
+
+- **Default** (`secondaryText = false`) — a single medium title line.
+- **With secondary text** (`secondaryText = true`) — the title plus a smaller
+  secondary line below it.
+
+<Canvas of={ModalTitleStories.AllVariants} />
+
+## When to use
+
+- ✅ As the title slot of [`ModalHeader`](?path=/docs/molecules-modalheader--docs).
+- ✅ Standalone, when you need a title + optional subtitle pair with the modal
+  type scale.
+
+## Design tokens used
+
+| Element | Property | Token | Value | Figma |
+|---|---|---|---|---|
+| Title | typography | `--text-body-md-medium` | 15/21 Inter Medium | `body/M/medium` |
+| Title | color | `--color-text` | `#040711` | `text/base/default` |
+| Secondary | typography | `--text-body-sm` | 13/20 Inter Regular | `body/S/regular` |
+| Secondary | color | `--color-text-secondary` | `#656975` | `text/base/secondary` |
+| Block | padding-block | `py-1` | `4px` | Figma `py-[4px]` |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `string` | `'Title'` | Primary title text (Figma "Title") |
+| `secondary` | `string` | `'Title'` | Secondary line text (Figma "Secondary") |
+| `secondaryText` | `boolean` | `false` | Show the secondary line (Figma variant "with secondary text") |
+
+## Accessibility
+
+- Renders plain paragraphs; the meaning lives in the text. When used as a
+  dialog title, associate it with the dialog via `aria-labelledby` at the
+  modal composition level.

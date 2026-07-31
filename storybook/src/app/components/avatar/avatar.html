@@ -1,0 +1,29 @@
+<div [class]="containerClasses()">
+  @switch (variant()) {
+    @case ('image') {
+      <img [src]="src()" [alt]="alt()" [class]="imageClasses()" />
+    }
+    @case ('initials') {
+      <span [class]="textClasses()">{{ initials() }}</span>
+    }
+    @case ('placeholder') {
+      <!-- ic/outline/upload-picture (Figma node 1810:3931 + 1810:3928), paths 1:1 -->
+      <span [class]="iconClasses()" aria-hidden="true">
+        <svg class="size-full" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+             xmlns="http://www.w3.org/2000/svg">
+          <path transform="translate(2.25 2.25)"
+                d="M0.750004 15.25L6.09655 10.349C6.46945 10.0071 7.03895 9.99765 7.42305 10.3269L10.485 12.9181L13.3031 10.1C13.7185 9.6846 14.3763 9.63784 14.8464 9.9904L18.75 12.9181M16.25 6.52435V0.75M18.75 3.25L16.25 0.75L13.75 3.25M18.75 9.75V16.95C18.75 17.3918 18.2463 17.75 17.625 17.75H1.875C1.25368 17.75 0.750004 17.3918 0.750004 16.95V2.55C0.750004 2.10817 1.25368 1.75 1.875 1.75H9.75" />
+          <path d="M8.02 8.45H8.0" stroke-width="2.5" />
+        </svg>
+      </span>
+    }
+  }
+
+  @if (showBadge()) {
+    <!-- Presence dot — the existing IconBadge, ringed in white so it reads on a photo -->
+    <span class="absolute bottom-0 right-0 inline-flex rounded-full bg-surface p-px">
+      <app-icon-badge class="inline-flex" size="dot" type="primary" />
+    </span>
+  }
+</div>

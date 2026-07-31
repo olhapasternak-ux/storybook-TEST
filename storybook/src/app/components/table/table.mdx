@@ -1,0 +1,90 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as TableStories from './table.stories';
+
+<Meta of={TableStories} />
+
+# Table
+
+A simple data table assembled **entirely from the design-system's cells** —
+one column per cell type we have. Mirrors the Figma example (node
+`8588:76876`) with dummy content.
+
+| Column | Header | Cell component |
+|---|---|---|
+| (select) | `checkbox` type | [`TableCellCheckbox`](?path=/docs/atoms-tablecellcheckbox--docs) |
+| Assigned Agent | sortable | [`TableCellText`](?path=/docs/atoms-tablecelltext--docs) (`showAvatar`) |
+| Address | sortable | [`TableCellText`](?path=/docs/atoms-tablecelltext--docs) |
+| Status | sortable | [`TableCellStatus`](?path=/docs/atoms-tablecellstatus--docs) |
+| Active | — | [`TableCellToggle`](?path=/docs/atoms-tablecelltoggle--docs) |
+
+The status tags use the shared [`Tag`](?path=/docs/atoms-tag--docs) atom
+(`blue` = "New", `green` = "Bound"), and the column headers are
+[`TableHeaderCell`](?path=/docs/atoms-tableheadercell--docs).
+
+## Layout
+
+It is **row-based in the DOM** (a flex row per record) rather than following
+Figma's column grouping — so row hover, selection and horizontal scroll all
+behave naturally. **Vertical** column dividers are a `border-r` on each cell
+host; **horizontal** row dividers are the cells' own `border-b`. Fixed column
+widths (40 / 200 / 200 / 200 / 104) keep header and body perfectly aligned.
+
+## Interactions
+
+- **Row hover** — hovering anywhere in a body row tints the **whole row**
+  (all cells), not just the cell under the pointer. The row is a `group/row`
+  and every cell sets `rowHover`, so its hover switches from its own `:hover`
+  to `group-hover/row`. A **selected** row stays purple on hover (the hover
+  tint applies only to non-selected rows).
+- **Select** — the header checkbox selects/clears all rows, showing an
+  indeterminate middle state when only some are selected. A selected row tints
+  purple (`state="selected"` on every cell).
+- **Toggle** — the *Active* switches flip live (updating an internal working
+  copy, never the `rows` input).
+- **Sort** — the three text columns sort with a single active column; click a
+  header to cycle `none → asc → desc → none`.
+
+## Usage
+
+<Canvas of={TableStories.Default} />
+
+## Few rows
+
+<Canvas of={TableStories.FewRows} />
+
+## Empty
+
+<Canvas of={TableStories.Empty} />
+
+## Data
+
+Pass rows via the `rows` input (`TableRow[]`):
+
+```ts
+interface TableRow {
+  id: string;
+  name: string;
+  initials: string;
+  address: string;
+  status: { label: string; color: TagStatus }; // 'blue' = New, 'green' = Bound
+  active: boolean;
+}
+```
+
+```html
+<app-table [rows]="rows" />
+```
+
+## Notes
+
+- This is a **concrete example table** (a fixed set of columns) rather than a
+  fully generic column engine — the goal is to show the cell family composing
+  into a real table. A data-driven `columns` config can be layered on top later.
+- Header leading icons from the Figma mock (person / location / check) are
+  omitted: those glyph instances aren't individually addressable in Figma and
+  `TableHeaderCell` has no icon slot yet — the headers use label + sort only.
+
+## Related components
+
+- `TableHeaderCell` and the `TableCell*` family — the parts this table composes
+- `SelectList` — the other multi-row molecule in the system

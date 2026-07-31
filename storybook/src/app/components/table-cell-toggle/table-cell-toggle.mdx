@@ -1,0 +1,91 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TableCellToggleStories from './table-cell-toggle.stories';
+
+<Meta of={TableCellToggleStories} />
+
+# TableCellToggle
+
+The on/off toggle cell for a data row. Mirrors the Figma
+"table-cell / toggle" set (node `2871:12278`): a single
+[`Switch`](?path=/docs/atoms-switch--docs) in the shared cell frame.
+
+One of several **per-content-type cell components**; it reuses the same frame
+(background per state, bottom divider, square corners) as `TableCellTags` /
+`TableCellStatus` / `TableCellCheckbox`. **Simpler** than the tag/status
+cells: Figma defines only `State` = Default / Selected / Hover — there is
+**no** "Inline editing" Type and **no** editing overlay. Hover is a live
+`:hover` (grey tint); `selected` is the persistent purple-tint row-selected
+surface. Content is **left-aligned** by default, overridable via `align`.
+
+The Figma renders show the switch On in every state, but `checked` is an
+independent two-way model here so on/off can be shown against any cell state.
+
+## Usage
+
+<Canvas of={TableCellToggleStories.Default} />
+<Controls of={TableCellToggleStories.Default} />
+
+## States
+
+<Canvas of={TableCellToggleStories.Selected} />
+<Canvas of={TableCellToggleStories.Hover} />
+<Canvas of={TableCellToggleStories.Off} />
+
+## All variants
+
+<Canvas of={TableCellToggleStories.AllVariants} />
+
+## When to use
+
+- ✅ A data-row cell that toggles a per-row boolean setting (active, notifications, …)
+
+## When NOT to use
+
+- ❌ Row selection → use `TableCellCheckbox`
+- ❌ Column headers → use `TableHeaderCell`
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Default | background | `--color-surface` | `#ffffff` | Figma `surface/base/0-default` |
+| Hover | background | `--color-surface-level-05` | `#fbfbfb` | Figma `surface/base/0,5-level` |
+| Selected | background | `--color-surface-primary-level-1` | `#eff2fe` | Figma `surface/primary/1-default` |
+| Row divider | border-bottom | `--color-border-transparent` | `#0000000d` (5%) | Figma `border/transparent/0-default` |
+| Cell corner radius | border-radius | — (none) | `0` | Squared per design team so cells tile |
+| Height / padding / gap | size | `h-12` / `p-3` / `gap-2` | 48 / 12 / 8px | Figma frame |
+| Switch (on) | fill | `--color-action-primary` | `#6760f9` | Figma `action/primary/default` (via `Switch`) |
+
+All tokens already existed in `styles.css` — no new tokens were added.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `state` | `'default' \| 'selected'` | `'default'` | Persistent state (Figma `State`; Hover is a live `:hover`) |
+| `checked` | `boolean` | `false` | On/off state of the inner switch (two-way) |
+| `disabled` | `boolean` | `false` | Disables the inner switch |
+| `align` | `'left' \| 'center' \| 'right'` | `'left'` | Content alignment |
+
+## Code example
+
+```html
+<!-- toggle cell -->
+<app-table-cell-toggle [(checked)]="row.active" />
+
+<!-- selected row, switch on -->
+<app-table-cell-toggle state="selected" [checked]="true" />
+```
+
+## Accessibility
+
+- `role="cell"` with `aria-selected` on selected cells; the inner `Switch`
+  is a native `<input type="checkbox" role="switch">` (labelled, focusable).
+  Pair with `role="row"`/`role="rowgroup"` (or native `<td>`/`<tr>`) at the
+  table level.
+
+## Related components
+
+- `TableCellCheckbox` — the row-select sibling with the same frame
+- `TableCellTags` / `TableCellStatus` — the tag-content siblings
+- [Switch](?path=/docs/atoms-switch--docs) — the control rendered inside this cell

@@ -1,0 +1,23 @@
+<span class="group relative inline-flex">
+  <ng-content />
+  <span role="tooltip" [class]="bubbleClasses()">
+    @if (secondaryText()) {
+      <span class="text-body-sm text-text-white-secondary whitespace-nowrap">{{ secondaryText() }}</span>
+    }
+    <span class="flex items-center gap-1">
+      <span class="text-body-sm-medium text-text-white whitespace-nowrap">{{ text() }}</span>
+      @if (icon()) {
+        <span class="inline-flex shrink-0 items-center justify-center size-4 text-text-white" aria-hidden="true">
+          <svg class="size-[11.67px]" viewBox="0 0 11.6667 11.6667" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9.83333 6.5V9.41667C9.83333 10.3832 9.04983 11.1667 8.08333 11.1667H2.25C1.2835 11.1667 0.5 10.3832 0.5 9.41667V3.58333C0.5 2.61684 1.2835 1.83333 2.25 1.83333H5.16667M5.83333 5.83333L11.1667 0.5M7.83333 0.5H11.1667V3.83333"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      }
+    </span>
+  </span>
+</span>

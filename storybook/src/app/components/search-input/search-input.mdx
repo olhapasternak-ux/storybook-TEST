@@ -1,0 +1,88 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SearchInputStories from './search-input.stories';
+
+<Meta of={SearchInputStories} />
+
+# SearchInput
+
+A text field with a fixed leading search icon and a clear button once
+there's a value. Mirrors the Figma "Search" component (node `7644:19330`):
+states Default/Hover/Focus/"State4" (Figma's own label for the
+filled+clearable state).
+
+Container tokens match [`InputControl`](?path=/docs/atoms-inputcontrol--docs)'s
+`medium` size exactly (32px height, same padding), but this isn't a reused
+`<app-control>` instance — Control's `prefixIcon` only renders a generic
+placeholder square, while Search always shows the real search glyph
+(`ic/outline/search`, pulled 1:1 from Figma). The clear button reuses the
+same `ic/outline/x-close-small` glyph as Control's own clear button.
+
+## Usage
+
+<Canvas of={SearchInputStories.Default} />
+<Controls of={SearchInputStories.Default} />
+
+## States
+
+<Canvas of={SearchInputStories.Hover} />
+<Canvas of={SearchInputStories.Focus} />
+<Canvas of={SearchInputStories.Filled} />
+<Canvas of={SearchInputStories.Disabled} />
+<Canvas of={SearchInputStories.AllStates} />
+
+## Slots
+
+<Canvas of={SearchInputStories.NotClearable} />
+
+## When to use
+
+- ✅ Any standalone search field — filtering a list, searching a page
+
+## When NOT to use
+
+- ❌ A general labeled text field → use [`FieldInput`](?path=/docs/molecules-fieldinput--docs) or bare [`InputControl`](?path=/docs/atoms-inputcontrol--docs)
+
+## Design tokens used
+
+| Property | Token | Value | Source |
+|---|---|---|---|
+| Background | `--color-action-outline` | `#ffffff` | Figma `action/outline/default`, same as Control |
+| Border | `--color-border-transparent-level-1` | `#0000001a` (10%) | Figma `border/transparent/1-level`, same as Control |
+| Hover border | `--color-border-level-1` | `#d6d8db` | Figma `border/solid-default/1-level` |
+| Focus border | `--color-border-primary` | `#6760f9` | Figma `border/solid-primary/0-default` |
+| Disabled background | `--color-surface-level-1` | `#f6f6f7` | Figma `surface/base/1-level` |
+| Shadow | `--shadow-button` | `0 2px 3px -1px #00000008` | Figma effect `Action/Button` |
+| Radius | `--radius-default` | `8px` | Figma `border/radius/default` |
+| Padding | `--spacing` / `10px` | `4px / 10px` | Figma exact value, same as Control's `medium` |
+| Search icon color | `--color-text-disabled` | `#9fa2ab` | Figma's own stroke color — fixed across every state, confirmed by decoding each state's SVG export |
+| Clear icon color | `--color-text` | `#040711` | Figma `text/base/default`, same as Control's clear button |
+| Value/placeholder text | `--color-text` / `--color-text-secondary` | `#040711` / `#656975` | Figma `text/base/default` / `text/base/secondary` |
+| Typography | `--text-body-md` | 15/24 Inter Regular | Figma `body/M/regular` |
+
+All tokens already existed in `tokens.css` — no new tokens were added.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string` (model) | `''` | Field value, two-way bindable via `[(value)]` |
+| `placeholder` | `string` | `'Search'` | Placeholder text |
+| `disabled` | `boolean` | `false` | Disables the field |
+| `clearable` | `boolean` | `true` | Show a clear button once there's a value (Figma "State4") |
+| `bordered` | `boolean` | `true` | Show the field's own border/shadow/background. Set `false` when a parent container provides its own chrome and focus treatment (e.g. [SelectList](?path=/docs/molecules-selectlist--docs)'s header) — AI-defined for that reuse case, not from Figma |
+
+## Code example
+
+```html
+<app-search-input [(value)]="query" placeholder="Search projects"></app-search-input>
+```
+
+## Accessibility
+
+- Real native `<input type="search">` — keyboard/IME/focus/disabled all native.
+- Clear button is a real `<button aria-label="Clear">`, absent from the DOM when empty.
+- Native WebKit search decorations (its own cancel button) are hidden — this component draws its own clear button instead.
+
+## Related components
+
+- [InputControl](?path=/docs/atoms-inputcontrol--docs) — the general-purpose text field this reuses tokens from

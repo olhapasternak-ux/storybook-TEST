@@ -1,0 +1,160 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TooltipStories from './tooltip.stories';
+
+<Meta of={TooltipStories} />
+
+# Tooltip
+
+A short dark hint anchored to an element. Mirrors the Figma "Tooltip"
+component set, variant **`Arrow=None`** (node `661:6548`). This design
+system uses the **arrow-less** variant only — there is deliberately **no
+pointer / caret triangle**.
+
+The bubble appears on **hover** and on **keyboard focus** of the trigger,
+and hides again when the pointer leaves / focus moves away.
+
+## Usage
+
+<Canvas of={TooltipStories.Default} />
+<Controls of={TooltipStories.Default} />
+
+Wrap the trigger element with `<app-tooltip>` and set the hint via `text`:
+
+```html
+<app-tooltip text="tooltip text" placement="top">
+  <button>Trigger</button>
+</app-tooltip>
+```
+
+## Placement — where the tooltip appears
+
+The `placement` input controls which **side** of the trigger the bubble
+opens on, and how it **aligns** along that side. There is no arrow, so
+placement is purely about which side has room.
+
+**Rule of thumb: open the tooltip toward the free space** — pick the side
+away from the nearest viewport edge so the bubble never clips.
+
+| Where the trigger sits | Recommended placement |
+|---|---|
+| Near the **top** of the screen | `bottom` — opens **below** |
+| Near the **bottom** of the screen | `top` — opens **above** |
+| Near the **left** edge | `right` — opens **to the right** |
+| Near the **right** edge | `left` — opens **to the left** |
+| Comfortably in the middle | `top` (default) — opens **above** |
+
+### The four sides
+
+<Canvas of={TooltipStories.Placements} />
+
+- **`top`** — above the trigger (default).
+- **`bottom`** — below the trigger.
+- **`left`** — to the left of the trigger.
+- **`right`** — to the right of the trigger.
+
+### Alignment along a side (all 12 anchor points)
+
+Each side also takes a `-start` / (center) / `-end` suffix. This shifts the
+bubble along the side so it does not overflow when the trigger is close to a
+corner:
+
+- `top` / `bottom` → `-start` aligns the bubble's **left** edge to the
+  trigger, `-end` aligns its **right** edge, no suffix **centers** it.
+- `left` / `right` → `-start` aligns the **top** edge, `-end` the
+  **bottom** edge, no suffix **centers** it.
+
+<Canvas of={TooltipStories.AllPlacements} />
+
+So the full set is: `top`, `top-start`, `top-end`, `bottom`,
+`bottom-start`, `bottom-end`, `left`, `left-start`, `left-end`, `right`,
+`right-start`, `right-end`.
+
+> **Auto-positioning note.** This component renders the side you ask for; it
+> does not measure the viewport and flip automatically. When you place a
+> tooltip near an edge, choose the placement that opens into free space
+> (see the table above), or compute it from the trigger's position in the
+> consuming view.
+
+## Content variants
+
+A tooltip can carry an optional muted second line and an optional trailing
+icon (Figma "secondary text" and "ic/arrows/open-in").
+
+<Canvas of={TooltipStories.WithSecondaryText} />
+<Canvas of={TooltipStories.WithIcon} />
+<Canvas of={TooltipStories.Full} />
+
+## Interaction
+
+<Canvas of={TooltipStories.Interactive} />
+
+Reveal is driven purely by CSS (`group-hover` + `group-focus-within`) — no
+JS state. The bubble is `pointer-events-none`, so it never steals hover
+from the trigger.
+
+## Edge cases
+
+<Canvas of={TooltipStories.LongText} />
+
+The bubble uses `w-max` + `whitespace-nowrap`, so text stays on a single
+line and the box grows to fit. For genuinely long copy, keep tooltips short
+— a tooltip is a hint, not a paragraph.
+
+## Design tokens used
+
+| Property | Token | Value | Source |
+|---|---|---|---|
+| Background | `--color-action-secondary` | `#040711` | Figma `action/secondary/default` |
+| Main text | `--color-text-white` | `#ffffff` | Figma `text/base/white` |
+| Secondary text | `--color-text-white-secondary` | `rgba(255,255,255,0.8)` | Figma `text/base/white_secondary` |
+| Radius | `--radius-xs` | `2px` | Figma `border/radius/extra small` |
+| Shadow | `--shadow-elevation-1` | `0 2px 4px #0000001a, 0 4px 8px #0000000d` | Figma `Surface/1-Elevation` |
+| Main typography | `--text-body-sm-medium` | 13/20 Inter Medium | Figma `body/S/medium` |
+| Secondary typography | `--text-body-sm` | 13/20 Inter Regular | Figma `body/S/regular` |
+| Padding | `px-2` / `py-1` | `8px` / `4px` | Figma auto-layout |
+| Gap (text↔icon) | `gap-1` | `4px` | Figma auto-layout |
+
+All tokens already existed in `styles.css` — no new tokens were added.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `text` | `string` | `''` | Main hint line (Figma "tooltip text") |
+| `secondaryText` | `string` | `''` | Optional muted line above the main line |
+| `icon` | `boolean` | `false` | Show the trailing open-in icon |
+| `placement` | `TooltipPlacement` | `'top'` | Side + alignment the bubble opens on |
+| `visible` | `boolean` | `false` | Pin the bubble open (ignores hover/focus) |
+
+The trigger goes in the default slot (content projection).
+
+## Code example
+
+```html
+<!-- Simple hint above a button -->
+<app-tooltip text="Delete permanently" placement="top">
+  <button>Delete</button>
+</app-tooltip>
+
+<!-- Trigger near the top of the screen → open below -->
+<app-tooltip text="Account settings" placement="bottom">
+  <button>Settings</button>
+</app-tooltip>
+
+<!-- Trigger near the right edge → open to the left, with an icon -->
+<app-tooltip text="Open in new tab" [icon]="true" placement="left">
+  <button>Share</button>
+</app-tooltip>
+```
+
+## Accessibility
+
+- The bubble carries `role="tooltip"`.
+- Reveal works on **keyboard focus** of the trigger, not only hover.
+- The bubble is `pointer-events-none` and non-interactive; put actionable
+  affordances in the trigger, not in the tooltip.
+
+## Related components
+
+- [Input Label](/story/atoms-input-label--default) — its info icon is a
+  common tooltip trigger.

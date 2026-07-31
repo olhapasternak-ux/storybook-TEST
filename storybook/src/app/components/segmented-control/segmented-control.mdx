@@ -1,0 +1,91 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SegmentedControlStories from './segmented-control.stories';
+
+<Meta of={SegmentedControlStories} />
+
+# SegmentedControl
+
+A row of equal-width segments, one selected at a time. Mirrors the Figma
+"Segmented Control" component (node `7406:36633`). Figma demos it with a
+fixed `count` (2/3/4 pre-baked instances) — this component generalizes to
+**any number** of `items` instead of capping at 4. All visuals use `@theme`
+design tokens.
+
+Reuses [`Tab`](?path=/docs/atoms-tab--docs) (`type="tertiary"`, node
+`427:3691`) directly for every segment — matches Figma's own composition.
+This component only owns the row wrapper and the size=S/M height override.
+
+## Usage
+
+<Canvas of={SegmentedControlStories.Default} />
+<Controls of={SegmentedControlStories.Default} />
+
+## Item counts
+
+Figma pre-bakes 2/3/4-segment examples; this component isn't capped.
+
+<Canvas of={SegmentedControlStories.AllVariants} />
+
+## Sizes
+
+`sm` overrides Tab's height/label size to Figma's S variant via Tab's own
+CSS custom properties (`--tab-height`, `--tab-label-size`) — not `::ng-deep`.
+
+<Canvas of={SegmentedControlStories.Small} />
+
+## Icons
+
+`showIcons` forwards to each segment's Tab `leftIcon` — not a Figma "Segmented Control" property, added as a convenience.
+
+<Canvas of={SegmentedControlStories.WithIcons} />
+
+## When to use
+
+- ✅ Switching between 2–5 closely-related views of the same content (e.g. "Table / Board")
+- ✅ A compact alternative to a Tab bar when the choices are mutually exclusive and equally weighted
+
+## When NOT to use
+
+- ❌ More than ~5 options → falls back to a dropdown or a scrollable Tab bar instead
+- ❌ Independent (non-exclusive) toggles → use separate buttons or checkboxes
+
+## Design tokens used
+
+| Property | Token | Value | Source |
+|---|---|---|---|
+| Row background | `--color-action-transparent` | `#0000000d` (5% black) | Figma `action/transparent/default` |
+| Row padding | `var(--spacing)` | `4px` | Figma padding |
+| Row radius | `--radius-default` | `8px` | Figma `border/radius/default` |
+| Selected segment bg/text/hover/focus | — | — | Entirely from `<app-tab type="tertiary">` — see [Tab's token report](?path=/docs/atoms-tab--docs) |
+| Size=S label | `--text-body-sm-medium` | 13/20 Inter Medium | Figma `body/S/medium` |
+| Size=M label | `--text-body-md-medium` (Tab's own default) | 15/21 Inter Medium | Figma `body/M/medium` |
+
+No new tokens were added — this component is almost entirely a thin wrapper
+around the already-token-mapped Tab component.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `string[]` | `[]` | Segment labels |
+| `selectedIndex` | `number` (model) | `0` | Selected segment index, two-way bindable |
+| `size` | `'md' \| 'sm'` | `'md'` | Row height/typography (Figma `size` M/S) |
+| `showIcons` | `boolean` | `false` | Show a leading icon on every segment (forwards to Tab's `leftIcon`; not a Figma property) |
+
+## Code example
+
+```html
+<app-segmented-control
+  [items]="['Table', 'Board']"
+  [(selectedIndex)]="activeView"
+></app-segmented-control>
+
+<app-segmented-control [items]="['Day', 'Week', 'Month']" size="sm"></app-segmented-control>
+```
+
+## Accessibility
+
+- Wraps segments in `role="tablist"`; each segment is Tab's own
+  `role="tab"` button with `aria-selected` already wired.
+- Keyboard/focus behavior (visible focus ring, disabled skip) is inherited
+  entirely from Tab — nothing extra to configure here.

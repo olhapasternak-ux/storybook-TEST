@@ -1,0 +1,78 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as InputLabelStories from './input-label.stories';
+
+<Meta of={InputLabelStories} />
+
+# InputLabel
+
+The label row that sits above form inputs. Mirrors the Figma "Input/Label"
+component (node `7641:4631`): label text + required asterisk + "(Optional)"
+hint + info tooltip icon + a trailing Tag badge. Static — no interactive
+states. All visuals use `@theme` design tokens.
+
+Reuses [`Tag`](?path=/docs/atoms-tag--docs) directly for the trailing
+badge (`status=yellow`, `size=small`) — no color/badge logic duplicated here.
+
+## Usage
+
+<Canvas of={InputLabelStories.Default} />
+<Controls of={InputLabelStories.Default} />
+
+## Parts
+
+<Canvas of={InputLabelStories.AllParts} />
+
+`required` and `optional` are independent booleans — the `Full` story shows both on just to demonstrate every part, not as a usage recommendation.
+
+## When to use
+
+- ✅ Above any form input (text, select, textarea, etc.) that needs a label
+- ✅ `tag` for a small contextual badge next to the label (e.g. "New", "Beta")
+
+## Design tokens used
+
+| Element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Label text | color | `--color-text` | `#040711` | Figma `text/base/default` |
+| Label text | font | `--text-body-sm-medium` | 13/20 Inter Medium | Figma `body/S/medium` |
+| Required asterisk | color | `--color-text-error` @ 70% opacity | `#cc311a` | Figma `text/error/default` (the 70% opacity is Figma's own — the only part rendered translucent) |
+| "(Optional)" hint | color | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` |
+| Asterisk / Optional font | font | `--text-body-sm` | 13/20 Inter Regular | Figma `body/S/regular` |
+| Gap between parts | gap | `var(--spacing)` | `4px` | Figma auto-layout gap |
+| Tooltip icon | vector | Figma SVG export, pulled 1:1 (`ic/outline/info`, node `7641:4628`) | `viewBox 0 0 16 16` | Figma's own SVG asset — not a CSS approximation |
+| Tooltip icon color | color | `--color-text-secondary` | `#656975` | Figma binds the icon's stroke to `var(--stroke-0, #656975)` in its own SVG export, which matches this token exactly |
+| Tag badge | — | `<app-tag status="yellow" size="small">` | — | Reused from node `726:9268` (see Tag docs); `size="small"` confirmed from the instance's zero vertical padding |
+
+All tokens already existed in `tokens.css` — no new tokens were added.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `required` | `boolean` | `false` | Show the red required asterisk (Figma `required`) |
+| `optional` | `boolean` | `false` | Show the "(Optional)" hint (Figma `optional`) |
+| `tooltip` | `boolean` | `false` | Show the info tooltip icon (Figma `tooltip`) |
+| `tag` | `boolean` | `false` | Show the trailing Tag badge (Figma `tag`) |
+| `tagLabel` | `string` | `'Tag_name'` | Tag label text, when `tag` is shown |
+| `tagStatus` | `TagStatus` | `'yellow'` | Tag status/color, when `tag` is shown |
+
+Label text goes in the default slot.
+
+## Code example
+
+```html
+<app-input-label [required]="true">Email</app-input-label>
+
+<app-input-label [optional]="true" [tooltip]="true">Company name</app-input-label>
+
+<app-input-label [tag]="true" tagLabel="New" tagStatus="green">API key</app-input-label>
+```
+
+## Accessibility
+
+- The tooltip icon has `role="img"` + `aria-label="More information"` as a
+  baseline; if it becomes an interactive popover trigger at the call site,
+  wire real `aria-describedby`/focus behavior there.
+- The required asterisk is `aria-hidden` — mark the actual form control
+  `required`/`aria-required`, not just the label, so assistive tech gets
+  the real signal.

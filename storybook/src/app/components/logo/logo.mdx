@@ -1,0 +1,104 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as LogoStories from './logo.stories';
+
+<Meta of={LogoStories} />
+
+# Logo
+
+The product brand marks. Mirrors the Figma "Logos" section (node `3736:1771`):
+three families — **xilo** (node `364:1854`), **qms** (node `3736:806`), **ai**
+(node `2028:12958`) — each in a `color` × `type` grid.
+
+## Usage
+
+<Canvas of={LogoStories.Default} />
+<Controls of={LogoStories.Default} />
+
+## Why `texture` is the one raster export
+
+Every flat color (`white`/`black`/`purple`/`light-purple`) renders from
+Figma's own real vector SVG exports — either a single already-flattened
+SVG (badge shape + wordmark baked into one file by Figma itself) or two
+real vectors composed via flexbox (`horizontal`/`vertical`) or absolute
+positioning (`badge`'s base + wordmark overlay, at a Figma-exact inset).
+
+An earlier version rendered *every* color, including flat ones, as a
+flattened PNG (`get_screenshot`) for uniformity. That was wrong: at
+Figma's native size (as small as 24×18px) the raster export looked soft at
+any real display size, and carried a faint rectangular haze around the
+glyph — reproduced even with `contentsOnly: true`, and even on `purple`
+(a flat color with zero gradient/blend layers in Figma's own source),
+confirming it was an artifact of the tiny raster export itself, not a real
+design element. Real vectors fix both problems: infinitely crisp, clean
+edges, no haze.
+
+`texture` stays a flattened raster export — it's a procedural conic/mesh-
+gradient effect built from dozens of individually rotated, skewed, and
+masked gradient layers per glyph in Figma's own source. Reconstructing
+that by hand across every brand/type/size combination would be extremely
+fragile and would drift from the source over time.
+
+## xilo
+
+<Canvas of={LogoStories.XiloAllVariants} />
+
+## qms
+
+`qms` has no `vertical` type, and `light-purple` only exists as a `badge`.
+
+<Canvas of={LogoStories.QmsAllVariants} />
+
+## ai
+
+`ai` has no `vertical` type either, but adds a `size` axis (`s` / `xs`) —
+`horizontal` only exists at `s`.
+
+<Canvas of={LogoStories.AiAllVariants} />
+
+## When to use
+
+- ✅ Displaying a product's brand mark — nav bars, splash/empty states, marketing surfaces
+- ✅ `badge` for compact spaces (app switchers, favicons-adjacent UI); `horizontal`/`vertical` for fuller lockups
+
+## When NOT to use
+
+- ❌ As a clickable icon button → wrap it in your own interactive element; `Logo` itself has no interaction
+- ❌ At a large scaled-up size for the `texture` color specifically → it's still a small raster export (max ~76×24px); flat colors are real vectors and scale cleanly
+
+## Design tokens used
+
+None — these are static brand assets, not token-driven visuals. Flat-color
+vectors and `texture` rasters alike have their color baked in at export
+time, not recolorable via CSS.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `brand` | `'xilo' \| 'qms' \| 'ai'` | `'xilo'` | Product brand |
+| `type` | `'horizontal' \| 'vertical' \| 'badge'` | `'badge'` | Layout — `vertical` only exists for `xilo` |
+| `color` | `'texture' \| 'white' \| 'black' \| 'purple' \| 'light-purple'` | `'black'` | Fill color/treatment — `light-purple` only exists for `qms`/`ai` badges |
+| `size` | `'s' \| 'xs'` | `'s'` | Only meaningful for `brand="ai"` — ignored for `xilo`/`qms` |
+
+Not every combination exists — see each brand's section above for its valid
+set. Requesting an undefined combination (e.g. `xilo` + `light-purple`)
+404s the underlying image; there's no runtime validation, same as this
+design system's other components that document valid ranges rather than
+type-enforce every cross-prop constraint.
+
+## Code example
+
+```html
+<app-logo brand="xilo" type="horizontal" color="black"></app-logo>
+<app-logo brand="qms" type="badge" color="light-purple"></app-logo>
+<app-logo brand="ai" type="badge" color="texture" size="xs"></app-logo>
+```
+
+## Accessibility
+
+- Renders a real `<img>` with `alt="{brand} logo"` — announced to screen readers as an image, not decoration.
+- No interaction, focus, or ARIA state — it's a static image.
+
+## Related components
+
+None — Logo is a standalone brand asset, not composed from other design-system components.

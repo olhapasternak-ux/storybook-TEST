@@ -1,0 +1,25 @@
+<label class="inline-flex items-center gap-2" [class.cursor-not-allowed]="disabled()" [class.cursor-pointer]="!disabled()">
+  <span class="relative grid place-items-center w-9 h-6 flex-none">
+    <input
+      type="checkbox"
+      role="switch"
+      class="switch__input peer absolute inset-0 m-0 opacity-0 cursor-inherit"
+      [id]="inputId"
+      [attr.name]="name() || null"
+      [attr.value]="value() ?? null"
+      [checked]="checked()"
+      [disabled]="disabled()"
+      (change)="onChange($event)"
+    />
+    <span
+      class="flex items-center w-7 h-4 p-0.5 rounded-lg bg-action-transparent-hover transition-colors duration-[120ms] pointer-events-none peer-checked:bg-action-primary peer-hover:shadow-[inset_0_0_0_1px_var(--color-border-transparent)] peer-checked:peer-hover:bg-action-primary-hover peer-focus-visible:shadow-focus peer-disabled:bg-action-transparent peer-disabled:shadow-none peer-checked:peer-disabled:bg-action-primary-disabled"
+      aria-hidden="true"
+    >
+      <span
+        class="w-3 h-3 rounded-full bg-surface shadow-elevation-1 transition-transform duration-[120ms]"
+        [class.translate-x-3]="checked()"
+      ></span>
+    </span>
+  </span>
+  <span class="text-body-md text-text"><ng-content /></span>
+</label>

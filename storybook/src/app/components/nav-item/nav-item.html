@@ -1,0 +1,27 @@
+<button
+  type="button"
+  class="nav-item flex items-center gap-1 p-1 border-none rounded-default cursor-pointer transition-colors duration-[120ms] hover:bg-action-transparent-hover hover:text-text focus-visible:outline-none focus-visible:shadow-focus"
+  [class.w-full]="showLabel()"
+  [class.w-fit]="!showLabel()"
+  [class.justify-center]="!showLabel()"
+  [class.bg-action-transparent]="current()"
+  [class.bg-transparent]="!current()"
+  [class.text-text]="current()"
+  [class.text-text-secondary]="!current()"
+  [attr.aria-current]="current() ? 'page' : null"
+>
+  @if (leftIcon()) {
+    <span class="nav-item__icon group/icon inline-flex items-center justify-center shrink-0 w-5 h-5 p-0.5 box-content rounded-xs text-inherit" aria-hidden="true">
+      <ng-content select="[icon]" />
+      <span class="group-has-[[icon]]/icon:hidden w-[70%] h-[70%] border-[1.5px] border-current rounded-xs"></span>
+    </span>
+  }
+  @if (showLabel()) {
+    <span class="flex-1 min-w-0 px-1 [overflow-wrap:break-word] text-left capitalize text-body-md-medium leading-6">{{ label() }}</span>
+  }
+  @if (rightIcon()) {
+    <span class="inline-flex items-center justify-center shrink-0 w-6 h-6 text-text-secondary" aria-hidden="true">
+      <ng-content select="[rightIcon]" />
+    </span>
+  }
+</button>

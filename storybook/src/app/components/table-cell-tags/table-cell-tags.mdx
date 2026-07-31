@@ -1,0 +1,111 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TableCellTagsStories from './table-cell-tags.stories';
+
+<Meta of={TableCellTagsStories} />
+
+# TableCellTags
+
+The tag-content cell for a data row. Mirrors the Figma "table-cell / tag"
+set (node `2871:12306`): a row of neutral [`Tag`](?path=/docs/atoms-tag--docs)
+chips (`status="gray"`, `icon=false`) + overflow. `State` = Default /
+Selected / Hover / Editing, `Type` = Regular / Inline editing.
+
+This is the first of several **per-content-type cell components** (`tag`,
+`text + icons + badge`, `avatar`, `checkbox`, `toggle`, `button`, …); each
+owns its content and shares the same cell frame (state / size / border /
+empty). **Square by design** (no corner radius) so cells tile cleanly in a
+table.
+
+`Regular` vs `Inline editing` look identical at rest. Only an `editable`
+(Inline editing) cell shows the **rounded dark-grey inset overlay** — on
+**hover** (a "you can edit this" hint) and persistently in the `editing`
+state; a Regular cell's hover is just the grey tint, no overlay. The cell
+itself is square — the rounding lives on that inset overlay. `align`
+(left/center/right) is an extension beyond the tag set for numeric columns,
+consistent with `TableHeaderCell`.
+
+## Usage
+
+<Canvas of={TableCellTagsStories.Default} />
+<Controls of={TableCellTagsStories.Default} />
+
+## States
+
+<Canvas of={TableCellTagsStories.Selected} />
+<Canvas of={TableCellTagsStories.Hover} />
+<Canvas of={TableCellTagsStories.EditableHover} />
+<Canvas of={TableCellTagsStories.Editing} />
+
+## Empty
+
+<Canvas of={TableCellTagsStories.Empty} />
+
+## All variants
+
+<Canvas of={TableCellTagsStories.AllVariants} />
+
+## When to use
+
+- ✅ A data-row cell whose value is a set of tags/labels
+- ✅ `editable` for inline-editable columns; `state="selected"` for selected rows; `empty` when there's no value
+
+## When NOT to use
+
+- ❌ Column headers → use `TableHeaderCell`
+- ❌ Non-tag content → use the matching per-type cell (text, avatar, checkbox, …)
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Default | background | `--color-surface` | `#ffffff` | Figma `surface/base/0-default` |
+| Hover / Editing | background | `--color-surface-level-05` | `#fbfbfb` | Figma `surface/base/0,5-level` |
+| Selected | background | `--color-surface-primary-level-1` | `#eff2fe` | Figma `surface/primary/1-default` |
+| Inline overlay (hover/editing) | background | `--color-action-transparent` | `#0000000d` (5%) | Figma `action/transparent/default` (node 2908:29280) |
+| Row divider | border-bottom | `--color-border-transparent` | `#0000000d` (5%) | Figma `border/transparent/0-default` |
+| Cell corner radius | border-radius | — (none) | `0` | Cell is squared per design team so cells tile in a grid |
+| Inline overlay radius | border-radius | `--radius-default` | `8px` | Figma `border/radius/default` — rounding lives on the overlay, not the cell |
+| Height / padding / gap | size | `h-12` / `p-3` / `gap-2` | 48 / 12 / 8px | Figma frame (`2`=8, `3`=12; `gap-2` = 8px between tags) |
+| Empty placeholder (`-`) | color | `--color-text-disabled` | `#9fa2ab` | Figma `text/base/disabled` |
+| Tag chip | background | `--color-surface-level-3` | `#ebebed` | Figma `surface/base/3-level` (via `Tag status="gray"`) |
+
+All tokens already existed in `styles.css` — no new tokens were added.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `state` | `'default' \| 'selected' \| 'editing'` | `'default'` | Persistent state (Figma `State`; Hover is a live `:hover`) |
+| `editable` | `boolean` | `false` | Figma Type = `Inline editing` — enables the editing state/overlay |
+| `align` | `'left' \| 'center' \| 'right'` | `'left'` | Content alignment (extension for numeric columns) |
+| `empty` | `boolean` | `false` | Empty state — renders a `-` placeholder in disabled colour instead of content (Figma `table-cell / empty`) |
+
+Tag chips go in the default slot. An optional edit control for the editing
+overlay can be projected via `[cellAction]`.
+
+## Code example
+
+```html
+<!-- tag cell -->
+<app-table-cell-tags>
+  <app-tag status="gray" [icon]="false">Design</app-tag>
+  <app-tag status="gray" [icon]="false">+1</app-tag>
+</app-table-cell-tags>
+
+<!-- inline-editable, selected row -->
+<app-table-cell-tags state="selected" [editable]="true">
+  <app-tag status="gray" [icon]="false">Design</app-tag>
+</app-table-cell-tags>
+
+<!-- empty -->
+<app-table-cell-tags [empty]="true" />
+```
+
+## Accessibility
+
+- `role="cell"` with `aria-selected` on selected cells; pair with `role="row"`/`role="rowgroup"` (or native `<td>`/`<tr>`) at the table level.
+
+## Related components
+
+- `TableHeaderCell` — the column-header counterpart
+- [Tag](?path=/docs/atoms-tag--docs) — the chip rendered inside this cell

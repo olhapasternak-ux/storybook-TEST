@@ -1,0 +1,8 @@
+<div [class]="cellClasses()" role="cell" [attr.aria-selected]="state() === 'selected' ? true : null">
+  <!-- row-select checkbox (Atoms/Checkbox) -->
+  <app-checkbox
+    [(checked)]="checked"
+    [(indeterminate)]="indeterminate"
+    [disabled]="disabled()"
+  />
+</div>

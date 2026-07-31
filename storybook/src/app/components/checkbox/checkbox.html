@@ -1,0 +1,47 @@
+<label
+  class="checkbox inline-flex items-center [gap:var(--checkbox-label-gap,calc(var(--spacing)*2))]"
+  [class.cursor-not-allowed]="disabled()"
+  [class.cursor-pointer]="!disabled()"
+>
+  <span class="relative grid place-items-center w-6 h-6 flex-none">
+    <input
+      type="checkbox"
+      class="checkbox__input peer absolute inset-0 m-0 opacity-0 cursor-inherit"
+      [id]="inputId"
+      [attr.name]="name() || null"
+      [attr.value]="value() ?? null"
+      [checked]="checked()"
+      [indeterminate]="indeterminate()"
+      [disabled]="disabled()"
+      (change)="onChange($event)"
+    />
+    <span
+      class="grid place-items-center w-4 h-4 rounded-xs border border-transparent bg-action-transparent-hover text-text-white transition-colors duration-[120ms] pointer-events-none
+             peer-hover:border-border-transparent-level-2 peer-active:border-border-strong
+             peer-checked:bg-action-primary peer-checked:border-transparent peer-indeterminate:bg-action-primary peer-indeterminate:border-transparent
+             peer-checked:peer-hover:bg-action-primary-hover peer-indeterminate:peer-hover:bg-action-primary-hover
+             peer-checked:peer-active:bg-action-primary-press peer-indeterminate:peer-active:bg-action-primary-press
+             peer-focus-visible:shadow-focus
+             peer-disabled:border-transparent peer-disabled:bg-action-transparent
+             peer-disabled:peer-hover:border-transparent peer-disabled:peer-hover:bg-action-transparent peer-disabled:peer-active:border-transparent peer-disabled:peer-active:bg-action-transparent
+             peer-checked:peer-disabled:bg-action-transparent-hover peer-indeterminate:peer-disabled:bg-action-transparent"
+      aria-hidden="true"
+    >
+      <svg
+        class="col-start-1 row-start-1 w-3 h-3 transition-opacity"
+        [class.opacity-100]="checked() && !indeterminate()"
+        [class.opacity-0]="!checked() || indeterminate()"
+        viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M2 6.4 4.7 9.1 10 3.2" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span
+        class="col-start-1 row-start-1 w-2.5 h-[1.5px] rounded-[1px] bg-current transition-opacity"
+        [class.opacity-100]="indeterminate()"
+        [class.opacity-0]="!indeterminate()"
+      ></span>
+    </span>
+  </span>
+  <span class="text-body-md text-text"><ng-content /></span>
+</label>

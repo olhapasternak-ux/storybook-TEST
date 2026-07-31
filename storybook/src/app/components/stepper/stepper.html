@@ -1,0 +1,13 @@
+<div class="inline-flex items-center gap-2" role="list">
+  @for (step of resolved(); track $index) {
+    <app-step-header
+      role="listitem"
+      [attr.aria-current]="step.variant === 'current' ? 'step' : null"
+      [variant]="step.variant"
+      [label]="step.label"
+      [stepNumber]="step.stepNumber"
+      [info]="step.info"
+      [connector]="step.connector"
+    />
+  }
+</div>

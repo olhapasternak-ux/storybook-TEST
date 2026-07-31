@@ -1,0 +1,126 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ControlStories from './control.stories';
+
+<Meta of={ControlStories} />
+
+# Control
+
+The design-system text-input box. Mirrors the Figma "Control" component
+(node `7628:4731`): size ([40] default/[32] medium/[24] "inline", renamed
+`small` here for consistency with the rest of the system) × state
+(Default/Hover/Focus/Error/Disabled), plus prefix/image/suffix/remove/
+spinner slots. Wraps a real native `<input>` — Hover/Focus are real CSS
+interaction states (`:hover`, `:focus-within`), not a static caret mockup.
+All visuals use `@theme` design tokens.
+
+## Usage
+
+<Canvas of={ControlStories.Default} />
+<Controls of={ControlStories.Default} />
+
+## Sizes
+
+<Canvas of={ControlStories.Sizes} />
+
+## States
+
+<Canvas of={ControlStories.Hover} />
+<Canvas of={ControlStories.Focus} />
+<Canvas of={ControlStories.ErrorState} />
+<Canvas of={ControlStories.Disabled} />
+<Canvas of={ControlStories.AllStates} />
+
+## Slots
+
+`prefixIcon` / `image` (leading, mutually exclusive in practice), `suffixIcon`
+(trailing), `clearable` (a "×" button, shown once there's a value), `loading`
+(trailing spinner).
+
+<Canvas of={ControlStories.AllSlots} />
+
+The clear button is the real × glyph (`ic/outline/x-close-small`), confirmed
+against [node `8452:55207`](https://www.figma.com/design/n45zMbickyQKI6P8dlpd8M/XILO-2.0---Design-System?node-id=8452-55207) —
+not the generic placeholder square the variant-set export renders for this slot.
+
+## When to use
+
+- ✅ Any single-line text entry — pair with [`InputLabel`](?path=/docs/atoms-inputlabel--docs) above and [`InputHelperText`](?path=/docs/atoms-inputhelpertext--docs) below to compose a full field
+- ✅ `image` for a leading avatar (e.g. a user-search field)
+- ✅ `error` synced with the field's own validation state — pair with an `InputHelperText type="error"` below it
+
+## When NOT to use
+
+- ❌ Multi-line entry → use [`TextAreaInput`](?path=/docs/molecules-textareainput--docs) instead
+- ❌ An unbounded list of discrete values → use [`TokenInput`](?path=/docs/molecules-tokeninput--docs) instead
+
+## Design tokens used
+
+| State | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Default | background | `--color-action-outline` | `#ffffff` | Figma `action/outline/default` |
+| Default | border | `--color-border-transparent-level-1` | `#0000001a` (10%) | Figma `border/transparent/1-level` |
+| Hover | border | `--color-border-level-1` | `#d6d8db` | Figma `border/solid-default/1-level` |
+| Focus | background | `--color-action-outline-disabled` | `#ffffff` | Figma `action/outline/disabled` — same white as Default, but Figma binds Focus to this specific token |
+| Focus | border | `--color-border-primary` | `#6760f9` | Figma `border/solid-primary/0-default` |
+| Error | border | `--color-text-error` | `#cc311a` | Figma `text/error/default` — no dedicated border-error token exists; Figma binds Error's border directly to this text token |
+| Error | background | `--color-action-outline-disabled` | `#ffffff` | Figma `action/outline/disabled` |
+| Disabled | background | `--color-surface-level-1` | `#f6f6f7` | Figma `surface/base/1-level` |
+| Disabled | border | `--color-border-level-1` | `#d6d8db` | Figma `border/solid-default/1-level` — same grey as Hover's border |
+| Shadow (every state) | box-shadow | `--shadow-button` | `0 2px 3px -1px #00000008` | Figma effect `Action/Button` — reused as-is, exact existing token match |
+| Value text | color | `--color-text` | `#040711` | Figma `text/base/default` |
+| Placeholder text | color | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` |
+| Clear (×) icon stroke | color | `--color-text` | `#040711` | Figma `text/base/default`, confirmed via instance node `8452:55207` |
+| [40]/[32] typography | font | `--text-body-md` | 15/24 Inter Regular | Figma `body/M/regular` |
+| [24] typography | font | `--text-body-sm` | 13/20 Inter Regular | Figma `body/S/regular` |
+| [40] radius | border-radius | `--radius-default` | `8px` | Figma `border/radius/default` (also used by [32]) |
+| [24] radius | border-radius | `--radius-sm` | `6px` | Figma literal `6px`, matches this token's value |
+| Avatar corner | border-radius | literal `4px` | `4px` | Figma labels this "border/radius/small" too, but at a **different value** (4px) than the 6px `--radius-sm` used for the clear button/[24] radius under the same label — left as a literal rather than misapplying `--radius-sm` |
+| [32] padding | padding | literal `10px` horizontal | `10px` | Figma literal value — not on the 4px spacing scale, left un-tokenized |
+
+All tokens except the two explicitly-flagged literals already existed in
+`tokens.css` — no new tokens were added.
+
+The `loading` spinner is a real [Spinner](?path=/docs/atoms-spinner--docs)
+instance now, not a token-driven visual of Control's own — see Spinner's
+own "Design tokens used" table for its ring/dot colors. `spinnerSize()`
+maps Control's size to the closest Spinner size: `default`(40)→20,
+`medium`(32)→16 (both exact matches to the sizes this component used
+before), `small`(24)→16 (Spinner's smallest — it doesn't offer a 12px
+size, which is what this component's own placeholder used at that size).
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'default' \| 'medium' \| 'small'` | `'default'` | Figma `size` ([40]/[32]/[24] — Figma calls the last one "inline") |
+| `disabled` | `boolean` | `false` | Disables the control |
+| `error` | `boolean` | `false` | Error state |
+| `prefixIcon` | `boolean` | `false` | Show the leading icon |
+| `image` | `boolean` | `false` | Show the leading avatar |
+| `suffixIcon` | `boolean` | `false` | Show the trailing icon |
+| `clearable` | `boolean` | `false` | Show a clear button once there's a value |
+| `loading` | `boolean` | `false` | Show the trailing spinner |
+| `placeholder` | `string` | `'Input'` | Placeholder text |
+| `value` | `string` (model) | `''` | Field value, two-way bindable via `[(value)]` |
+
+## Code example
+
+```html
+<app-control placeholder="Email" [(value)]="email"></app-control>
+
+<app-control size="medium" [prefixIcon]="true" [clearable]="true" [(value)]="search"></app-control>
+
+<app-control [error]="hasError" [(value)]="username"></app-control>
+```
+
+## Accessibility
+
+- Real native `<input>` — keyboard/IME/autofill/focus/disabled all native.
+- Clear button is a real `<button aria-label="Clear">`, absent from the DOM when empty (never steals tab order).
+- Pair with `InputLabel` via a real `<label for>`/`id` at the call site.
+
+## Related components
+
+- [Spinner](?path=/docs/atoms-spinner--docs) — renders the `loading` state's trailing spinner
+- [InputLabel](?path=/docs/atoms-inputlabel--docs) / [InputHelperText](?path=/docs/atoms-inputhelpertext--docs) — compose above/below this component for a full field
+- [FieldInput](?path=/docs/molecules-fieldinput--docs) — the molecule that already wires Control together with those two

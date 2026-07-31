@@ -1,0 +1,72 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as PageLayoutStories from './page-layout.stories';
+
+<Meta of={PageLayoutStories} />
+
+# PageLayout
+
+The **app shell** used across XILO pages. Mirrors the Figma "Default" page
+frame (Clients — Part 2, node `3576:97032`): the
+[`NavSidebar`](?path=/docs/organisms-navsidebar--docs) on the left (256px
+expanded / 56px collapsed, full height) and a white, rounded, bordered
+**content card** on the right that fills the remaining space.
+
+The content card is intentionally **empty** — it's the slot every page fills
+via `<ng-content>`. It's inset 4px on the top / right / bottom and sits flush
+against the sidebar on the left, so it reads as a floating panel with a subtle
+5%-black border.
+
+## Default (empty)
+
+<Canvas of={PageLayoutStories.Default} />
+<Controls of={PageLayoutStories.Default} />
+
+## Active nav item
+
+<Canvas of={PageLayoutStories.WithActiveItem} />
+
+## Collapsed sidebar
+
+<Canvas of={PageLayoutStories.CollapsedSidebar} />
+
+## With page content
+
+Anything projected into `<app-page-layout>` lands in the content card.
+
+<Canvas of={PageLayoutStories.WithContent} />
+
+## Design tokens used
+
+| Element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Page background (behind the card) | background | `--color-surface-level-1` | `#f6f6f7` | same grey as the sidebar rail |
+| Content card | background | `--color-surface` | `#ffffff` | Figma `surface/base/0-default` |
+| Content card | border | `--color-border-transparent` | `#0000000d` (5%) | Figma `border/transparent/0-default` |
+| Content card | border-radius | `--radius-default` | `8px` | Figma `border/radius/default` |
+| Content wrapper | padding | `pr-1` / `py-1` | 4px | Figma "content wrapper" |
+| Sidebar rail | background | `--color-surface-level-1` | `#f6f6f7` | Figma nav-sidebar fill (the DS sidebar paints none itself) |
+| Sidebar | width | `w-64` / `w-14` | 256 / 56px | `NavSidebar` |
+
+All tokens already existed in `styles.css` — no new tokens were added.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `collapsed` | `boolean` | `false` | Sidebar collapsed (icon rail) vs expanded — two-way; the sidebar's toggle flips it |
+| `activeItem` | `string \| null` | `null` | id of the sidebar row rendered as `current` |
+| `orgName` | `string` | `'Acme Insurance'` | Organization/workspace name in the sidebar header |
+
+Page content projects into the default slot.
+
+## Code example
+
+```html
+<app-page-layout activeItem="clients">
+  <!-- page content -->
+</app-page-layout>
+```
+
+## Related components
+
+- [NavSidebar](?path=/docs/organisms-navsidebar--docs) — the left rail this shell composes

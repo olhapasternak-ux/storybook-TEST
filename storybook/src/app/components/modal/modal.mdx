@@ -1,0 +1,63 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as ModalStories from './modal.stories';
+
+<Meta of={ModalStories} />
+
+# Modal
+
+The dialog **window shell** — an elevated rounded card that stacks a header, a
+scrollable body, and a footer. Mirrors the Figma modal frames (e.g. the "Add
+Attachments" / "New Item" example, node `2734:91950`).
+
+Modal is an **organism**: it owns only the container chrome and three named
+slots. Project the design-system parts into them:
+
+- `modalHeader` → [`ModalHeader`](?path=/docs/molecules-modalheader--docs)
+- `modalBody` → any content (the body region adds `p-3` padding and scrolls)
+- `modalFooter` → [`ModalFooter`](?path=/docs/molecules-modalfooter--docs)
+
+```html
+<app-modal>
+  <app-modal-header modalHeader title="New Item" (closed)="close()" />
+  <div modalBody class="flex flex-col gap-4">…fields…</div>
+  <app-modal-footer modalFooter secondaryLabel="Cancel" primaryLabel="Save" />
+</app-modal>
+```
+
+## Example — New Item form
+
+Rebuilds the Figma "New Item" modal from the atoms: a plain header, five
+[`FieldInput`](?path=/docs/molecules-fieldinput--docs)s (Name is required), and
+a footer with Cancel / Create Item.
+
+<Canvas of={ModalStories.NewItem} />
+
+## Minimal — confirmation dialog
+
+<Canvas of={ModalStories.Minimal} />
+
+## Wizard — stepper header
+
+Uses the stepper header type (a projected `Stepper`) plus a `leftAction`
+"Back" button in the footer.
+
+<Canvas of={ModalStories.WithStepperHeader} />
+
+## Design tokens used
+
+| Element | Property | Token | Value | Figma |
+|---|---|---|---|---|
+| Card | background | `--color-surface` | `#ffffff` | `surface/base/0-default` |
+| Card | border | `--color-border-transparent` | `rgba(0,0,0,0.05)` | `border/transparent/0-default` |
+| Card | radius | `--radius-md` | `12px` | `border/radius/medium` |
+| Card | shadow | `--shadow-elevation-3` | `0 16px 32px -12px rgba(0,0,0,0.2)` | `Surface/3-Elevation` |
+| Body | padding | `p-3` | `12px` | Figma "Main content" `p-[12px]` |
+| Body (example) | gap | `gap-4` | `16px` | Figma "Main content" `gap-[16px]` |
+
+## Accessibility
+
+- This shell renders a plain card. When wiring it into a real overlay, add
+  `role="dialog"` / `aria-modal="true"`, label it via the header title
+  (`aria-labelledby`), trap focus, and close on `Esc` at the overlay level.
+- The body region is scrollable (`overflow-y-auto`) so long forms stay within
+  the viewport while header and footer remain pinned.

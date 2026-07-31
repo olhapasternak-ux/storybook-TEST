@@ -1,0 +1,108 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as StepHeaderStories from './step-header.stories';
+
+<Meta of={StepHeaderStories} />
+
+# StepHeader
+
+A single step in a stepper. Mirrors the Figma "step-header" component set
+(node `724:2562`): `variant` = not started / Loading / current / Completed.
+Hover exists only on the interactive variants (current / completed) — Figma
+has no hover for not-started/loading. All visuals use `@theme` design tokens.
+
+## Usage
+
+<Canvas of={StepHeaderStories.Default} />
+<Controls of={StepHeaderStories.Default} />
+
+## Variants
+
+- **not-started** — grey outlined circle with a grey number, grey label.
+- **loading** — the greyed not-started circle plus a shimmering label
+  placeholder (Figma "Text Shimmer Effect"); a state a prototype can't show.
+- **current** — brand-outlined circle with a brand number, dark medium label.
+- **completed** — brand-filled circle with a white check glyph, dark medium label.
+
+<Canvas of={StepHeaderStories.AllVariants} />
+
+## Composed stepper
+
+`connector` (Figma `stepDivider`) draws the trailing line — turn it off on
+the last step. Steps read left→right: completed → current → upcoming.
+
+<Canvas of={StepHeaderStories.FullStepper} />
+
+## States
+
+Hover is a CSS interaction (shown via the pseudo-states addon), meaningful
+only on current/completed. It adds a subtle `surface-level-1` highlight
+behind the circle+label (not the connector). `variant` itself is a
+persistent prop, same reasoning as `Tab`/`Checkbox`.
+
+<Canvas of={StepHeaderStories.CurrentHover} />
+<Canvas of={StepHeaderStories.CompletedHover} />
+
+## When to use
+
+- ✅ Multi-step flows (wizards, onboarding, import/publish pipelines)
+- ✅ When steps are navigable and you want to signal progress + position
+
+## When NOT to use
+
+- ❌ A single yes/no or non-sequential choice → use [`Tab`](?path=/docs/atoms-tab--docs) or [`Radio`](?path=/docs/atoms-radio--docs)
+- ❌ Pure loading of a whole view → use [`Spinner`](?path=/docs/atoms-spinner--docs); the `loading` variant here is only the per-step placeholder
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Completed circle fill | background | `--color-action-primary` | `#6760f9` | Figma `border/solid-primary/0-default` |
+| Completed check glyph | color | `--color-text-white` | `#ffffff` | Figma `ic/outline/check-small` stroke |
+| Current circle border | border | `--color-border-primary` | `#6760f9` | Figma `border/solid-primary/0-default` |
+| Not-started / loading circle border | border | `--color-border-level-1` | `#d6d8db` | Figma `border/solid-default/1-level-2` |
+| Current number | color | `--color-text-link` | `#6760f9` | Figma `text/link/default-2` |
+| Not-started / loading number | color | `--color-text-disabled` | `#9fa2ab` | Figma `text/base/disabled-2` |
+| Current / completed label | color | `--color-text` | `#040711` | Figma `text/base/default-2` |
+| Not-started label | color | `--color-text-secondary` | `#656975` | Figma `text/base/secondary-2` |
+| Loading label shimmer | gradient | `--color-text` → `--color-text-disabled` | `#040711`↔`#9fa2ab` | Figma `text/base/default-2` + `disabled-2` |
+| Hover highlight (current/completed) | background | `--color-surface-level-1` | `#f6f6f7` | Figma `surface/base/1-level-2` |
+| Connector — not-started / loading | background | `--color-surface-level-3` | `#ebebed` | Figma `surface/base/3-level-2` |
+| Connector — current / completed | background | `--color-action-primary-disabled` | `#a9b3fe` | Figma `action/primary/disabled-2` |
+| Hover corner radius | border-radius | `--radius-xs` | `2px` | Figma `border/radius/extra-small` |
+| Number typography (not-started) | font | `--text-caption` | 13/20 Inter Regular | Figma `caption/regular` |
+| Number typography (current) | font | `--text-caption-medium` | 13/20 Inter Medium | Figma `caption/medium` |
+| Label typography | font | `--text-body-md` (+`font-medium`) | 15/24 Inter | Figma `body/M/regular` + `p-default/medium` |
+| Shimmer animation | animation | `--animate-shimmer` | `shimmer 1.6s linear infinite` | AI-defined (Figma shimmer has no exported token) |
+
+All colour/typography/radius tokens already existed in `styles.css`. One new
+token was added: `--animate-shimmer` (+ a `@keyframes shimmer`) for the
+loading variant, since Figma's shimmer effect exports no motion token.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `'not-started' \| 'loading' \| 'current' \| 'completed'` | `'not-started'` | Step state (Figma `variant`) |
+| `label` | `string` | `'Select pages'` | Label text (Figma `text`) |
+| `stepNumber` | `string \| number` | `1` | Number in the circle (ignored when `completed`) |
+| `info` | `boolean` | `false` | Show the trailing info icon (Figma `info`) |
+| `connector` | `boolean` | `true` | Draw the trailing connector line (Figma `stepDivider`) |
+
+## Code example
+
+```html
+<div style="display:inline-flex; align-items:center; gap:8px;">
+  <app-step-header variant="completed" label="Select pages" [stepNumber]="1" />
+  <app-step-header variant="current"   label="Configure"    [stepNumber]="2" />
+  <app-step-header variant="not-started" label="Publish"    [stepNumber]="3" [connector]="false" />
+</div>
+```
+
+## Accessibility
+
+- The circle, connector, and glyphs are `aria-hidden` decoration; the label
+  text carries the meaning. Wrap a stepper in an ordered structure (e.g.
+  `<ol>`) and mark the active step with `aria-current="step"` at the call site.
+- The `info` icon exposes `role="img"` with an `aria-label`.
+- Colour is never the only signal — number, check glyph, and label weight all
+  distinguish the states for non-colour users.

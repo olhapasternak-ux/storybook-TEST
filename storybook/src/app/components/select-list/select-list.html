@@ -1,0 +1,55 @@
+<div class="flex flex-col items-stretch w-[400px] max-w-[400px] min-w-64 bg-surface border border-border-transparent rounded-md shadow-elevation-3 overflow-hidden">
+  @if (search()) {
+    <div class="flex items-center gap-0.5 p-1 bg-surface border-b border-border-transparent">
+      <app-search-input
+        class="flex-1 min-w-0"
+        [bordered]="false"
+        [(value)]="searchValue"
+        [placeholder]="searchPlaceholder()"
+      />
+    </div>
+  }
+
+  <div class="flex flex-col items-stretch gap-0.5 p-1 bg-surface max-h-80 overflow-y-auto" [attr.role]="emptyMessage() ? null : 'listbox'">
+    @if (emptyMessage()) {
+      <div class="px-2 pt-2 pb-10 text-center text-body-md text-text-secondary">{{ emptyMessage() }}</div>
+    } @else {
+      <ng-content />
+    }
+  </div>
+
+  @if (footerAction() !== 'none') {
+    <div class="p-1 bg-surface border-t border-border-transparent">
+      <button
+        type="button"
+        [class]="footerActionClasses()"
+        (click)="footerActionClick.emit()"
+      >
+        <span class="inline-flex items-center justify-center shrink-0 w-6 h-6" aria-hidden="true">
+          @if (footerAction() === 'delete') {
+            <svg class="w-[62%] h-[62%]" viewBox="0 0 17.5 20.5" fill="none">
+              <path
+                d="M0.75 3.75H16.75M5.75 0.75H11.75M2.75 6.75H14.75V18.25C14.75 19.0785 14.0785 19.75 13.25 19.75H4.25C3.42155 19.75 2.75 19.0785 2.75 18.25V6.75Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          } @else {
+            <svg class="w-[62%] h-[62%]" viewBox="0 0 15.5 15.5" fill="none">
+              <path
+                d="M7.75 0.75L7.80913 14.75M0.75 7.75H14.75"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          }
+        </span>
+        <span class="px-1.5 capitalize whitespace-nowrap text-button">{{ footerLabel() }}</span>
+      </button>
+    </div>
+  }
+</div>

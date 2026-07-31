@@ -1,0 +1,39 @@
+<div class="flex flex-col items-stretch gap-0.5 w-full">
+  @if (showLabel()) {
+    <app-input-label
+      [required]="required()"
+      [optional]="optional()"
+      [tooltip]="tooltip()"
+      [tag]="tag()"
+      [tagLabel]="tagLabel()"
+      [tagStatus]="tagStatus()"
+    >{{ labelText() }}</app-input-label>
+  }
+  <div class="relative w-full">
+    <textarea
+      class="text-area-input__field block box-border w-full py-2 px-3 rounded-default border bg-action-outline shadow-button resize-y font-[inherit] text-body-md text-text transition-colors duration-[120ms] placeholder:text-text-secondary [&::-webkit-resizer]:hidden hover:enabled:border-border-level-1 focus:outline-none focus:border-border-primary focus:bg-action-outline-disabled hover:focus:border-border-primary disabled:bg-surface-level-1 disabled:border-border-level-1 disabled:cursor-not-allowed disabled:resize-none"
+      [class.border-text-error]="error() && !disabled()"
+      [class.border-border-transparent-level-1]="!error() && !disabled()"
+      [id]="inputId"
+      [rows]="rows()"
+      [placeholder]="placeholder()"
+      [disabled]="disabled()"
+      [attr.maxlength]="maxLength()"
+      [value]="value()"
+      (input)="onInput($event)"
+    ></textarea>
+    <svg class="absolute right-0 bottom-0 w-6 h-6 box-border pt-[9px] pr-[5px] pb-[5px] pl-[9px] text-text-disabled pointer-events-none" viewBox="0 0 8.8726 9.04805" aria-hidden="true">
+      <path d="M4.97593 8.26096L8.12249 5.11434M8.1226 0.75L7.79065 1.08203L1.34943 7.69937L0.75 8.29805" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+    </svg>
+  </div>
+  @if (showHelperText() || showCount()) {
+    <div class="flex items-center justify-end gap-1 w-full">
+      @if (showHelperText()) {
+        <app-input-helper-text class="flex items-center flex-1 min-w-0" [type]="helperType()" [size]="helperSize()" [icon]="helperIcon()">{{ helperCaption() }}</app-input-helper-text>
+      }
+      @if (showCount()) {
+        <span class="shrink-0 text-text-secondary text-body-sm whitespace-nowrap">{{ counterText() }}</span>
+      }
+    </div>
+  }
+</div>

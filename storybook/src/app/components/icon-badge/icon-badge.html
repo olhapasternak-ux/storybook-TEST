@@ -1,0 +1,7 @@
+<div [class]="containerClasses()">
+  @if (size() === 'content') {
+    <span [class]="pillClasses()"><ng-content /></span>
+  } @else {
+    <span [class]="dotClasses()"></span>
+  }
+</div>

@@ -1,0 +1,95 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as StepperStories from './stepper.stories';
+
+<Meta of={StepperStories} />
+
+# Stepper
+
+A horizontal row of [`StepHeader`](?path=/docs/atoms-stepheader--docs)s that
+shows progress through a multi-step flow. Mirrors the Figma "Stepper"
+component (node `2718:91877`): `flex gap-[8px]` of step-header instances,
+each with its own trailing connector; the last step drops the connector.
+
+## Usage
+
+<Canvas of={StepperStories.Default} />
+<Controls of={StepperStories.Default} />
+
+## Driving the stepper
+
+**Derived (default).** Pass plain `steps` and an `activeIndex`. The Stepper
+assigns each step a state by position:
+
+- index `< activeIndex` → `completed`
+- index `=== activeIndex` → `current`
+- index `> activeIndex` → `not-started`
+
+<Canvas of={StepperStories.ProgressOverview} />
+
+**Explicit.** Give any step its own `variant` to override the derived value —
+e.g. a step that's still `loading` while its data resolves.
+
+<Canvas of={StepperStories.WithLoadingStep} />
+
+## Anatomy
+
+The step number is the 1-based position. Connector colour follows each
+step's own state (brand for completed/current, grey for upcoming) — this is
+handled entirely by `StepHeader`, so the Stepper only decides layout,
+numbering, and which step is last.
+
+## When to use
+
+- ✅ Wizards / multi-step forms where users benefit from seeing position + progress
+- ✅ 2–5 sequential steps that fit on one line
+
+## When NOT to use
+
+- ❌ Non-sequential navigation → use [`Tab`](?path=/docs/atoms-tab--docs)
+- ❌ Many steps or long labels that won't fit one line → consider a vertical stepper (not yet in this DS)
+
+## Design tokens used
+
+The Stepper adds no visual tokens of its own — every colour, typography, and
+radius value comes from [`StepHeader`](?path=/docs/atoms-stepheader--docs)
+(see its "Design tokens used" table). The only layout value is the `gap-2`
+(8px) between steps, matching Figma's Stepper auto-layout gap.
+
+| Element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Gap between steps | gap | `--spacing` × 2 | `8px` | Figma `Stepper` auto-layout gap |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `steps` | `StepperStep[]` | `[]` | Ordered steps to render |
+| `activeIndex` | `number` | `0` | Zero-based index of the current step (drives derived variants) |
+
+`StepperStep`:
+
+| Field | Type | Description |
+|---|---|---|
+| `label` | `string` | Step label |
+| `variant` | `'not-started' \| 'loading' \| 'current' \| 'completed'` | Optional explicit state (overrides derivation) |
+| `info` | `boolean` | Show the trailing info icon on this step |
+
+## Code example
+
+```html
+<app-stepper
+  [steps]="[
+    { label: 'Add client details' },
+    { label: 'Select form' },
+    { label: 'Result' }
+  ]"
+  [activeIndex]="currentStep"
+/>
+```
+
+## Accessibility
+
+- Renders `role="list"` with each step as `role="listitem"`; the current step
+  carries `aria-current="step"`.
+- Meaning is carried by the label text and number/check glyph, not colour
+  alone — safe for non-colour users.

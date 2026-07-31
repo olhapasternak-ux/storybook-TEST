@@ -1,0 +1,16 @@
+<div class="flex items-stretch w-full p-1 rounded-default bg-action-transparent" [class.h-8]="size() === 'sm'" role="tablist">
+  @for (item of items(); track $index) {
+    <app-tab
+      class="flex-1 min-w-0 [--tab-width:100%]"
+      [style.--tab-height]="size() === 'sm' ? '100%' : null"
+      [style.--tab-label-size]="size() === 'sm' ? 'var(--text-body-sm-medium)' : null"
+      [style.--tab-label-line-height]="size() === 'sm' ? 'var(--text-body-sm-medium--line-height)' : null"
+      type="tertiary"
+      [leftIcon]="showIcons()"
+      [counter]="false"
+      [label]="item"
+      [selected]="selectedIndex() === $index"
+      (click)="select($index)"
+    />
+  }
+</div>

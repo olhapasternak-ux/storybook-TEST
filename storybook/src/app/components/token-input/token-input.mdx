@@ -1,0 +1,125 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TokenInputStories from './token-input.stories';
+
+<Meta of={TokenInputStories} />
+
+# TokenInput
+
+A form field for entering an **unbounded** list of freeform tokens/tags,
+each rendered as this project's own dismissable
+[`Chip`](?path=/docs/atoms-chip--docs). Mirrors the Figma "TokenInput"
+component (node `7653:2370`): [`InputLabel`](?path=/docs/atoms-inputlabel--docs)
++ a Control-like wrapper holding N dismissable Chips (wrapping as needed)
++ helper text.
+
+Figma's demo is frozen at 2 chips — generalized to a real `tokens` array,
+same reasoning as `SegmentedControl` generalizing `Tab`'s fixed `count`
+demo. Figma shows the chips as static content with no caret; a real
+native `<input>` is embedded after the last chip (`Enter`/`,` commits a
+token, `Backspace` on an empty draft removes the last one). The
+container reuses `Control`'s Default tokens exactly, except padding
+(uniform 8px vs `Control`'s 8/12 split, confirmed from the Figma export).
+
+## Usage
+
+<Canvas of={TokenInputStories.Default} />
+<Controls of={TokenInputStories.Default} />
+
+## Empty state
+
+<Canvas of={TokenInputStories.Empty} />
+
+## Unbounded — many tokens
+
+<Canvas of={TokenInputStories.ManyTokens} />
+
+## Label variants
+
+<Canvas of={TokenInputStories.Required} />
+<Canvas of={TokenInputStories.WithTag} />
+
+## States
+
+<Canvas of={TokenInputStories.ErrorState} />
+<Canvas of={TokenInputStories.Disabled} />
+
+## All variants
+
+<Canvas of={TokenInputStories.AllVariants} />
+
+## Edge cases
+
+<Canvas of={TokenInputStories.LongTokenLabel} />
+
+## When to use
+
+- ✅ Multi-value fields with no fixed upper bound — recipients, tags, skills, filters
+- ✅ `error` synced with `helperType="error"` for a matching message
+
+## When NOT to use
+
+- ❌ A single value → use [`FieldInput`](?path=/docs/molecules-fieldinput--docs) or bare [`InputControl`](?path=/docs/atoms-inputcontrol--docs)
+- ❌ A fixed, small set of mutually-exclusive choices → use [`Tag`](?path=/docs/atoms-tag--docs) or [`Chip`](?path=/docs/atoms-chip--docs) directly, not a whole input field
+
+## Design tokens used
+
+No new tokens — the container reuses `Control`'s own Default-state tokens:
+
+| Property | Token | Value | Source |
+|---|---|---|---|
+| Background | `--color-action-outline` | `#ffffff` | Figma `action/outline/default`, same as Control |
+| Border | `--color-border-transparent-level-1` | `#0000001a` (10%) | Figma `border/transparent/1-level`, same as Control |
+| Focus border | `--color-border-primary` | `#6760f9` | Same binding as Control's own Focus |
+| Error border | `--color-text-error` | `#cc311a` | Same binding as Control's own Error |
+| Disabled background | `--color-surface-level-1` | `#f6f6f7` | Same as Control's own Disabled |
+| Shadow | `--shadow-button` | `0 2px 3px -1px #00000008` | Figma effect `Action/Button`, same as Control |
+| Radius | `--radius-default` | `8px` | Figma `border/radius/default`, same as Control |
+| Container padding | literal `8px` (uniform) | `8px` | Figma exact value — differs from Control's own 8/12 split |
+| Row/chip gap | `--spacing` | `4px` | Figma exact value |
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `showLabel` | `boolean` | `true` | Show the label row (Figma `label`) |
+| `showHelperText` | `boolean` | `true` | Show the helper text row (Figma `helperText`) |
+| `labelText` | `string` | `'Label'` | Label text |
+| `required` | `boolean` | `false` | Red required asterisk |
+| `optional` | `boolean` | `false` | "(Optional)" hint |
+| `tooltip` | `boolean` | `false` | Info tooltip icon |
+| `tag` | `boolean` | `false` | Trailing Tag badge |
+| `tagLabel` | `string` | `'Tag_name'` | Tag text |
+| `tagStatus` | `TagStatus` | `'yellow'` | Tag color |
+| `tokens` | `string[]` (model) | `[]` | Current tokens, two-way bindable via `[(tokens)]` — unbounded |
+| `disabled` | `boolean` | `false` | Disables adding new tokens and removing existing ones |
+| `error` | `boolean` | `false` | Error border on the container |
+| `placeholder` | `string` | `'Add a token'` | Placeholder shown in the draft input when there are no tokens yet |
+| `helperCaption` | `string` | `'Helper text'` | Helper text content |
+| `helperType` | `'default' \| 'error'` | `'default'` | Helper text tone |
+| `helperSize` | `'S' \| 'M'` | `'S'` | Helper text size |
+| `helperIcon` | `boolean` | `false` | Helper text's leading icon |
+
+## Code example
+
+```html
+<app-token-input
+  labelText="Recipients"
+  [(tokens)]="recipients"
+  placeholder="Add an email"
+  [error]="hasError"
+  [helperType]="hasError ? 'error' : 'default'"
+  [helperCaption]="hasError ? 'Enter at least one recipient' : 'Press Enter to add'"
+></app-token-input>
+```
+
+## Accessibility
+
+- Draft `<input>` is real native text input — `Enter`/`,` commit, `Backspace` removes the last token.
+- Remove button is `Chip`'s own `<button aria-label="Remove">`.
+- Doesn't wire label `for`/`id` automatically — add at the call site if needed.
+
+## Related components
+
+- [Chip](?path=/docs/atoms-chip--docs) — the dismissable token itself
+- [InputLabel](?path=/docs/atoms-inputlabel--docs) — the label row alone
+- [FieldInput](?path=/docs/molecules-fieldinput--docs) — the single-value equivalent

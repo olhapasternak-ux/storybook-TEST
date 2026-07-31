@@ -1,0 +1,157 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TableCellTextStories from './table-cell-text.stories';
+
+<Meta of={TableCellTextStories} />
+
+# TableCellText
+
+The **text + icons + badge** content cell for a data row. Mirrors the Figma
+"table-cell / text + icons + badge" set (node `2861:14117`): an optional
+leading icon, a text label, an optional trailing icon, and an optional
+neutral count badge. `State` = Default / Selected / Hover / Editing, `Type`
+= Regular / Inline editing.
+
+This is the second of several **per-content-type cell components** (after
+[`TableCellTags`](?path=/docs/atoms-tablecelltags--docs)); it **reuses that
+component's cell frame verbatim** (state / border / editable overlay /
+empty) and only swaps the content. **Square by design** (no corner radius)
+so cells tile cleanly in a table.
+
+Figma exposes the content as four independent booleans — reproduced 1:1 as
+`showLeftIcon`, `showLabel`, `showRightIcon`, `showBadge`. Each icon slot
+renders the design system's **swappable placeholder square** (the same glyph
+slot as [`TableHeaderCell`](?path=/docs/atoms-tableheadercell--docs)); project
+a real glyph via `[leftIcon]` / `[rightIcon]` to override it. The badge is
+Figma's "badge count" chip (node `433:6506`) — a neutral `action/transparent`
+pill, **not** the standalone [`IconBadge`](?path=/docs/atoms-iconbadge--docs).
+
+`Regular` vs `Inline editing` look identical at rest. Only an `editable`
+(Inline editing) cell shows the **rounded inset overlay** — on **hover** (a
+"you can edit this" hint) and persistently in the `editing` state. `align`
+(left/center/right) is an extension for numeric columns.
+
+## Usage
+
+<Canvas of={TableCellTextStories.Default} />
+<Controls of={TableCellTextStories.Default} />
+
+## States
+
+<Canvas of={TableCellTextStories.Selected} />
+<Canvas of={TableCellTextStories.Hover} />
+<Canvas of={TableCellTextStories.EditableHover} />
+<Canvas of={TableCellTextStories.Editing} />
+
+## Content toggles
+
+Each element is an independent Figma boolean.
+
+<Canvas of={TableCellTextStories.LabelOnly} />
+<Canvas of={TableCellTextStories.IconAndLabel} />
+<Canvas of={TableCellTextStories.LabelAndBadge} />
+
+## Avatar
+
+Toggle `showAvatar` for a leading [`Avatar`](?path=/docs/atoms-avatar--docs) +
+name — the **assigned agent** table column. It uses the **smallest** avatar we
+have (`xs`, 24px); set its content via `avatarVariant` / `avatarInitials` /
+`avatarSrc`, with the name in `label`.
+
+<Canvas of={TableCellTextStories.WithAvatar} />
+
+## Projected (real) icons
+
+The placeholder icon slots are swappable — project a real glyph to override.
+
+<Canvas of={TableCellTextStories.ProjectedIcons} />
+
+## Empty
+
+<Canvas of={TableCellTextStories.Empty} />
+
+## All variants
+
+<Canvas of={TableCellTextStories.AllVariants} />
+
+## When to use
+
+- ✅ A data-row cell whose value is text, optionally flanked by icons and a count badge
+- ✅ `editable` for inline-editable columns; `state="selected"` for selected rows; `empty` when there's no value
+
+## When NOT to use
+
+- ❌ Column headers → use `TableHeaderCell`
+- ❌ Tag/label content → use [`TableCellTags`](?path=/docs/atoms-tablecelltags--docs)
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Default | background | `--color-surface` | `#ffffff` | Figma `surface/base/0-default` |
+| Hover / Editing | background | `--color-surface-level-05` | `#fbfbfb` | Figma `surface/base/0,5-level` |
+| Selected | background | `--color-surface-primary-level-1` | `#eff2fe` | Figma `surface/primary/1-default` |
+| Inline overlay (hover/editing) | background | `--color-action-transparent` | `#0000000d` (5%) | Figma `action/transparent/default` |
+| Row divider | border-bottom | `--color-border-transparent` | `#0000000d` (5%) | Figma `border/transparent/0-default` |
+| Label | color / font | `--color-text` / `text-body-md` | `#040711` / 15·24 | Figma `text/base/default`, `body/M/regular` |
+| Icon slot | color | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` |
+| Badge | background | `--color-action-transparent` | `#0000000d` (5%) | Figma `action/transparent/default` |
+| Badge | color / font | `--color-text-secondary` / `text-caption-medium` | `#656975` / 13·20·500 | Figma `text/base/secondary`, `caption/medium` |
+| Badge / icon radius | border-radius | `--radius-xs` | `2px` | Figma `border/radius/extra small` |
+| Cell corner radius | border-radius | — (none) | `0` | Cell is squared per design team so cells tile in a grid |
+| Inline overlay radius | border-radius | `--radius-default` | `8px` | Figma `border/radius/default` — rounding lives on the overlay, not the cell |
+| Height / padding / gap | size | `h-12` / `p-3` / `gap-1` | 48 / 12 / 4px | Figma frame |
+| Empty placeholder (`-`) | color | `--color-text-disabled` | `#9fa2ab` | Figma `text/base/disabled` |
+
+All tokens already existed in `styles.css` — no new tokens were added.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `state` | `'default' \| 'selected' \| 'editing'` | `'default'` | Persistent state (Figma `State`; Hover is a live `:hover`) |
+| `editable` | `boolean` | `false` | Figma Type = `Inline editing` — enables the editing state/overlay |
+| `align` | `'left' \| 'center' \| 'right'` | `'left'` | Content alignment (extension for numeric columns) |
+| `empty` | `boolean` | `false` | Empty state — renders a `-` placeholder instead of content (Figma `table-cell / empty`) |
+| `showAvatar` | `boolean` | `false` | Figma `Avatar` — show a leading avatar (smallest, `xs` 24px) |
+| `avatarVariant` / `avatarInitials` / `avatarSrc` | — | `'initials'` / `'AB'` / — | Avatar content (used when `showAvatar`) |
+| `showLeftIcon` | `boolean` | `true` | Figma `Left icon` — show the leading icon slot |
+| `showLabel` | `boolean` | `true` | Figma `Label` — show the text label |
+| `showRightIcon` | `boolean` | `true` | Figma `Right icon` — show the trailing icon slot |
+| `showBadge` | `boolean` | `true` | Figma `Badge count` — show the trailing count badge |
+| `label` | `string` | `'table-cell'` | Label text |
+| `badge` | `string` | `'2'` | Badge count text |
+
+Real icons project via `[leftIcon]` / `[rightIcon]` (overriding the
+placeholder square). An optional edit control for the editing overlay
+projects via `[cellAction]`.
+
+## Code example
+
+```html
+<!-- text + icons + badge -->
+<app-table-cell-text label="Documents" badge="12" />
+
+<!-- label only -->
+<app-table-cell-text label="Name" [showLeftIcon]="false" [showRightIcon]="false" [showBadge]="false" />
+
+<!-- real projected leading icon -->
+<app-table-cell-text label="Info" [showRightIcon]="false" [showBadge]="false">
+  <svg leftIcon viewBox="0 0 16 16"><!-- … --></svg>
+</app-table-cell-text>
+
+<!-- inline-editable, selected row -->
+<app-table-cell-text state="selected" [editable]="true" label="Documents" />
+
+<!-- empty -->
+<app-table-cell-text [empty]="true" />
+```
+
+## Accessibility
+
+- `role="cell"` with `aria-selected` on selected cells; pair with `role="row"`/`role="rowgroup"` (or native `<td>`/`<tr>`) at the table level.
+- Icon slots are `aria-hidden` (decorative); meaning comes from the label.
+
+## Related components
+
+- [TableCellTags](?path=/docs/atoms-tablecelltags--docs) — the tag-content sibling cell
+- [TableHeaderCell](?path=/docs/atoms-tableheadercell--docs) — the column-header counterpart

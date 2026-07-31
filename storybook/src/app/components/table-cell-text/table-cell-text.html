@@ -1,0 +1,56 @@
+<div [class]="cellClasses()" role="cell" [attr.aria-selected]="state() === 'selected' ? true : null">
+  @if (empty()) {
+    <!-- empty state (Figma "table-cell / empty") — "-" placeholder in disabled colour -->
+    <span class="text-body-md text-text-disabled">-</span>
+  } @else {
+    @if (showAvatar()) {
+      <!-- leading avatar (Figma "Avatar" boolean) — smallest size (xs, 24px) -->
+      <app-avatar
+        class="shrink-0"
+        size="xs"
+        [variant]="avatarVariant()"
+        [initials]="avatarInitials()"
+        [src]="avatarSrc()"
+        [alt]="label()"
+      />
+    }
+
+    @if (showLeftIcon()) {
+      <!-- left-icon slot (Figma node 2861:14108): 20px frame, swappable placeholder
+           square — same glyph slot as TableHeaderCell. Override via [leftIcon]. -->
+      <span class="flex items-center justify-center shrink-0 size-5 text-text-secondary" aria-hidden="true">
+        <ng-content select="[leftIcon]">
+          <span class="w-3.5 h-3.5 border-[1.5px] border-current rounded-xs"></span>
+        </ng-content>
+      </span>
+    }
+
+    @if (showLabel()) {
+      <span class="min-w-0 truncate text-body-md text-text">{{ label() }}</span>
+    }
+
+    @if (showRightIcon()) {
+      <!-- right-icon slot (Figma node 2910:13405). Override via [rightIcon]. -->
+      <span class="flex items-center justify-center shrink-0 size-5 text-text-secondary" aria-hidden="true">
+        <ng-content select="[rightIcon]">
+          <span class="w-3.5 h-3.5 border-[1.5px] border-current rounded-xs"></span>
+        </ng-content>
+      </span>
+    }
+
+    @if (showBadge()) {
+      <!-- badge count (Figma "badge count" node 433:6506): neutral action/transparent
+           pill, caption/medium secondary text. Not the standalone IconBadge. -->
+      <span class="inline-flex items-center justify-center shrink-0 px-1.5 rounded-xs bg-action-transparent text-caption-medium uppercase text-text-secondary">{{ badge() }}</span>
+    }
+  }
+
+  @if (editable()) {
+    <!-- table-cell-hover-overlay: rounded inset tint — the inline-editing
+         affordance. Shown on hover, and persistently in the editing state;
+         holds optional edit controls via [cellAction]. -->
+    <div [class]="overlayClasses()" aria-hidden="true">
+      <ng-content select="[cellAction]" />
+    </div>
+  }
+</div>

@@ -1,0 +1,26 @@
+<label class="radio inline-flex items-center gap-2" [class.cursor-not-allowed]="disabled()" [class.cursor-pointer]="!disabled()" [attr.for]="inputId">
+  <span class="relative w-6 h-6 flex-none grid place-content-center">
+    <input
+      type="radio"
+      class="radio__input peer absolute inset-0 m-0 opacity-0 cursor-inherit"
+      [id]="inputId"
+      [attr.name]="name() || null"
+      [attr.value]="value() ?? null"
+      [checked]="checked()"
+      [disabled]="disabled()"
+      (change)="onChange($event)"
+    />
+    <span
+      class="w-4 h-4 grid place-content-center rounded-full border border-border-strong bg-surface transition-colors duration-[120ms] pointer-events-none
+             peer-hover:bg-surface-level-1 peer-active:bg-surface-level-2 peer-focus-visible:shadow-focus
+             peer-checked:border-transparent peer-checked:bg-action-primary
+             peer-checked:peer-hover:bg-action-primary-hover peer-checked:peer-active:bg-action-primary-press
+             peer-disabled:border-border-level-1 peer-disabled:bg-surface-level-3
+             peer-checked:peer-disabled:border-transparent peer-checked:peer-disabled:bg-action-transparent-disabled
+             after:content-[''] after:w-2 after:h-2 after:rounded-full after:bg-surface after:scale-0 after:transition-transform after:duration-[120ms]
+             peer-checked:after:scale-100"
+      aria-hidden="true"
+    ></span>
+  </span>
+  <span class="text-body-md text-text"><ng-content /></span>
+</label>

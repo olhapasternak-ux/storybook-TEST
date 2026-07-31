@@ -1,0 +1,81 @@
+@switch (type()) {
+  <!-- ── checkbox: select-all column header ─────────────────────── -->
+  @case ('checkbox') {
+    <div [class]="cellClasses()" role="columnheader">
+      <app-checkbox
+        class="[--checkbox-label-gap:0px]"
+        [(checked)]="checked"
+        [(indeterminate)]="indeterminate"
+        [disabled]="disabled()"
+      />
+    </div>
+  }
+
+  <!-- ── action: transparent icon button (Figma default glyph: add-plus) ── -->
+  @case ('action') {
+    <div [class]="cellClasses()" role="columnheader">
+      <button
+        type="button"
+        class="inline-flex items-center justify-center p-0.5 size-6 rounded-sm text-text transition-colors duration-[120ms]
+               hover:bg-action-transparent-hover focus-visible:outline-none focus-visible:shadow-focus
+               disabled:text-text-disabled disabled:hover:bg-transparent disabled:cursor-not-allowed
+               [&:not(:disabled)]:cursor-pointer"
+        [disabled]="disabled()"
+        (click)="onAction()"
+      >
+        <span class="inline-flex items-center justify-center size-4" aria-hidden="true">
+          <!-- ic/outline/add-plus (Figma node I2891:12900;37:349) -->
+          <svg class="w-[10.83px] h-[10.83px]" viewBox="0 0 10.8333 10.8333" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5.41667 0.75L5.45609 10.0833M0.75 5.41667H10.0833" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </button>
+    </div>
+  }
+
+  <!-- ── default: leading icon slot + label + sort ──────────────── -->
+  @default {
+    <div
+      [class]="cellClasses()"
+      role="columnheader"
+      [attr.aria-sort]="ariaSort()"
+      [attr.aria-disabled]="disabled() ? true : null"
+      [attr.tabindex]="sortable() && !disabled() ? 0 : null"
+      (click)="toggleSort()"
+      (keydown.enter)="toggleSort()"
+      (keydown.space)="toggleSort()"
+    >
+      @if (leftIcon()) {
+        <span class="flex items-center justify-center shrink-0 size-5 text-current" aria-hidden="true">
+          <span class="w-3.5 h-3.5 border-[1.5px] border-current rounded-xs"></span>
+        </span>
+      }
+      @if (label()) {
+        <span class="min-w-0 truncate"><ng-content /></span>
+      }
+      @if (info()) {
+        <span class="inline-flex items-center justify-center size-4 shrink-0 text-text-secondary" role="img" aria-label="More information">
+          <!-- ic/info (reused from InputLabel — real Figma glyph) -->
+          <svg class="w-full h-full" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 11.3333V9C8 9 8 7.57789 8 6.66667M8 14.6667C9.84093 14.6667 11.5076 13.9205 12.714 12.714C13.9205 11.5076 14.6667 9.84093 14.6667 8C14.6667 6.15907 13.9205 4.4924 12.714 3.28595C11.5076 2.07953 9.84093 1.33333 8 1.33333C6.15907 1.33333 4.4924 2.07953 3.28595 3.28595C2.07953 4.4924 1.33333 6.15907 1.33333 8C1.33333 9.84093 2.07953 11.5076 3.28595 12.714C4.4924 13.9205 6.15907 14.6667 8 14.6667Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M8.01831 4.33333H8" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" />
+          </svg>
+        </span>
+      }
+      @if (sortable()) {
+        <span
+          class="inline-flex items-center justify-center size-4 shrink-0 transition-[transform,opacity,color] duration-[120ms]"
+          [class.rotate-180]="sort() === 'asc'"
+          [class.opacity-50]="sort() === 'none'"
+          [class.text-text]="sort() !== 'none'"
+          aria-hidden="true"
+        >
+          <!-- ic/arrows/down-small (Figma node 2894:13669) -->
+          <svg class="w-2.5 h-2.5" viewBox="0 0 9.5 9.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.75277 8.7165V0.75M8.75 4.75L4.75 8.75L0.75 4.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      }
+    </div>
+  }
+}

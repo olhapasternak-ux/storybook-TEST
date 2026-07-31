@@ -1,0 +1,115 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SelectListItemStories from './select-list-item.stories';
+
+<Meta of={SelectListItemStories} />
+
+# SelectListItem
+
+A single option row for select/dropdown/listbox menus. Mirrors the Figma
+"select-list-item / base" component (node `294:2138`). All four booleans
+are implemented: `leftIcon` (default true), `rightIcon`, `multiSelect`,
+`secondaryText` (Figma's on/off variant) — plus `state`
+(Default/Hover/Current/Disabled).
+
+`multiSelect`'s checkbox reuses this project's own real
+[`Checkbox`](?path=/docs/atoms-checkbox--docs) (bound to `selected`) —
+Figma's own export shows only a static grey square with no checked-state
+variant, so a real functional checkbox is a deliberate upgrade, not a
+guess. `current` (Figma "state=current") is a separate, persistent
+highlight — independent of `selected`, both can be true at once. Renders
+as `role="option"` rather than a native `<button>` so the checkbox (a
+real `<label>`/`<input>`) never ends up nested inside another interactive
+element.
+
+## Usage
+
+<Canvas of={SelectListItemStories.Default} />
+<Controls of={SelectListItemStories.Default} />
+
+## States
+
+<Canvas of={SelectListItemStories.Hover} />
+<Canvas of={SelectListItemStories.Current} />
+<Canvas of={SelectListItemStories.Disabled} />
+
+## Slots
+
+<Canvas of={SelectListItemStories.WithRightIcon} />
+<Canvas of={SelectListItemStories.WithSecondaryText} />
+<Canvas of={SelectListItemStories.MultiSelect} />
+<Canvas of={SelectListItemStories.MultiSelectChecked} />
+<Canvas of={SelectListItemStories.NoLeftIcon} />
+
+## Interaction — multi-select list
+
+<Canvas of={SelectListItemStories.MultiSelectList} />
+
+## All variants
+
+<Canvas of={SelectListItemStories.AllVariants} />
+
+## Edge cases
+
+<Canvas of={SelectListItemStories.LongLabel} />
+
+## When to use
+
+- ✅ Rows inside a select/dropdown/combobox/listbox menu
+- ✅ `multiSelect` for checkbox-style multi-selection; `current` for the single-select active row
+
+## When NOT to use
+
+- ❌ A standalone checkbox outside a list context → use [`Checkbox`](?path=/docs/atoms-checkbox--docs) directly
+
+## Design tokens used
+
+| State / element | Property | Token | Value | Source |
+|---|---|---|---|---|
+| Hover | background | `--color-action-transparent` | `#0000000d` (5%) | Figma `action/transparent/default` |
+| Current | background | `--color-surface-primary-level-1` | `#eff2fe` | Figma `surface/primary/1-default` |
+| Default text | color | `--color-text` | `#040711` | Figma `text/base/default` |
+| Disabled text/icon | color | `--color-text-disabled` | `#9fa2ab` | Figma `text/base/disabled` |
+| Secondary text | color | `--color-text-secondary` | `#656975` | Figma `text/base/secondary` |
+| Focus ring | box-shadow | `--shadow-focus` | `0 0 0 2px #fff, 0 0 0 4px #a9b3fe` | DS-wide focus ring (not a distinct Figma state for this component) |
+| Corner radius | border-radius | `--radius-default` | `8px` | Figma `border/radius/default` |
+| Icon placeholder corner | border-radius | `--radius-xs` | `2px` | Figma `border/radius/extra-small` |
+| Label typography | font | `--text-button` | 15/24 Inter Medium | Figma `button/default` |
+| Secondary typography | font | `--text-body-sm` | 13/20 Inter Regular | Figma `body/S/regular` |
+| Chevron icon | vector | Figma SVG export, pulled 1:1 (`ic/arrows/chevron-right`) | `viewBox 0 0 6.5 11.5` | Figma's own SVG asset — not a CSS approximation |
+
+All tokens already existed in `tokens.css` — no new tokens were added.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `leftIcon` | `boolean` | `true` | Show the leading icon (Figma `leftIcon`) |
+| `rightIcon` | `boolean` | `false` | Show the trailing chevron (Figma `rightIcon`) |
+| `multiSelect` | `boolean` | `false` | Show the leading checkbox (Figma `multiSelect`) |
+| `selected` | `boolean` (model) | `false` | Checkbox checked state, two-way bindable via `[(selected)]` |
+| `secondaryText` | `boolean` | `false` | Show a second line of supporting text (Figma `secondaryText`) |
+| `secondaryCaption` | `string` | `'Supporting text'` | Supporting text content |
+| `current` | `boolean` | `false` | Persistent highlight for the active row (Figma `state=current`) |
+| `disabled` | `boolean` | `false` | Disables the row (Figma `state=Disabled`) |
+
+Label goes in the default slot.
+
+## Code example
+
+```html
+<app-select-list-item [rightIcon]="true">Settings</app-select-list-item>
+
+<app-select-list-item [multiSelect]="true" [(selected)]="isChecked">Design</app-select-list-item>
+
+<app-select-list-item [secondaryText]="true" secondaryCaption="user@example.com">Jane Doe</app-select-list-item>
+```
+
+## Accessibility
+
+- `role="option"` with `aria-selected`/`aria-disabled` wired — pair with a `role="listbox"` container.
+- Real keyboard activation via Enter/Space; the checkbox stops click propagation so it doesn't double-toggle with the row.
+- Doesn't manage roving `tabindex` across a list — wire that at the call site if building a full keyboard-navigable listbox.
+
+## Related components
+
+- [Checkbox](?path=/docs/atoms-checkbox--docs) — reused directly for `multiSelect`

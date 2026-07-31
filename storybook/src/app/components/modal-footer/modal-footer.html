@@ -1,0 +1,10 @@
+<div class="flex w-full items-end justify-end gap-2 p-3 bg-surface border-t border-border-transparent">
+  @if (leftAction()) {
+    <app-button variant="outline" size="medium" (click)="leftActionClick.emit()">{{ leftActionLabel() }}</app-button>
+  }
+
+  <div class="flex flex-1 min-w-0 items-center justify-end gap-2">
+    <app-button variant="outline" size="medium" (click)="secondaryClick.emit()">{{ secondaryLabel() }}</app-button>
+    <app-button variant="filled" size="medium" (click)="primaryClick.emit()">{{ primaryLabel() }}</app-button>
+  </div>
+</div>

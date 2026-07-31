@@ -1,0 +1,35 @@
+<div [class]="wrapperClasses()">
+  <span class="inline-flex items-center justify-center shrink-0 w-5 h-5 text-text-disabled" aria-hidden="true">
+    <svg class="w-[70%] h-[70%]" viewBox="0 0 14.5333 14.5333" fill="none">
+      <path
+        d="M10.3041 10.304L13.9333 13.9333M6.28445 11.9691C9.42387 11.9691 11.9689 9.42402 11.9689 6.28455C11.9689 3.14507 9.42387 0.6 6.28445 0.6C3.14503 0.6 0.6 3.14507 0.6 6.28455C0.6 9.42402 3.14503 11.9691 6.28445 11.9691Z"
+        stroke="currentColor"
+        stroke-width="1.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </span>
+  <input
+    class="search-input__field flex-1 min-w-0 border-none outline-none bg-transparent text-body-md text-text placeholder:text-text-secondary disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
+    type="search"
+    [id]="inputId"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
+    [value]="value()"
+    (input)="onInput($event)"
+  />
+  @if (clearable() && value()) {
+    <button
+      type="button"
+      class="inline-flex items-center justify-center shrink-0 w-5 h-5 p-0.5 rounded-sm bg-transparent text-text cursor-pointer enabled:hover:bg-action-transparent"
+      [disabled]="disabled()"
+      (click)="clear()"
+      aria-label="Clear"
+    >
+      <svg class="w-3 h-3" viewBox="0 0 12 12" aria-hidden="true">
+        <path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+      </svg>
+    </button>
+  }
+</div>

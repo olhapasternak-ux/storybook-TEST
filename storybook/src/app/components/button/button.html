@@ -1,0 +1,13 @@
+<button
+  [class]="classes()"
+  [attr.type]="type()"
+  [disabled]="disabled()"
+>
+  @if (leftIcon()) {
+    <span [class]="iconClasses()" aria-hidden="true"><span [class]="iconPhClasses()"></span></span>
+  }
+  <span [class]="labelClasses()"><ng-content /></span>
+  @if (rightIcon()) {
+    <span [class]="iconClasses()" aria-hidden="true"><span [class]="iconPhClasses()"></span></span>
+  }
+</button>
