@@ -1,0 +1,40 @@
+<app-page-layout class="block h-screen" activeItem="dashboard" orgName="Acme Insurance">
+
+  <!-- Page content sits on the layout's white content card -->
+  <div class="min-h-full flex flex-col gap-6 p-6">
+
+    <header class="flex flex-col gap-1">
+      <h1 class="text-h2 text-text">Dashboard</h1>
+      <p class="text-body-md text-text-secondary">Overview of your team's activity.</p>
+    </header>
+
+    <!-- Agents Performance widget -->
+    <section class="w-full max-w-lg bg-surface rounded-md border border-border shadow-elevation-1 flex flex-col overflow-hidden">
+      <!-- Widget header -->
+      <header class="flex items-center justify-between gap-2 px-5 py-4 border-b border-border">
+        <div class="flex flex-col gap-0.5">
+          <h2 class="text-body-lg-medium text-text">Agents Performance</h2>
+          <p class="text-caption text-text-secondary">Last 30 days</p>
+        </div>
+        <app-tag status="blue" [icon]="false">{{ agents().length }} agents</app-tag>
+      </header>
+
+      <!-- Agent rows -->
+      <ul class="flex flex-col">
+        @for (agent of agents(); track agent.id) {
+          <li class="flex items-center gap-3 px-5 py-3 border-b border-border last:border-b-0">
+            <app-avatar size="sm" variant="initials" [initials]="agent.initials" />
+
+            <div class="flex flex-col gap-0.5 min-w-0 flex-1">
+              <span class="text-body-md-medium text-text truncate">{{ agent.name }}</span>
+              <span class="text-caption text-text-secondary">{{ agent.tasks }} tasks processed</span>
+            </div>
+
+            <app-tag [status]="rateColor(agent.successRate)">{{ agent.successRate }}%</app-tag>
+          </li>
+        }
+      </ul>
+    </section>
+
+  </div>
+</app-page-layout>
