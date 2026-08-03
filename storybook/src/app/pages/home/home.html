@@ -6,22 +6,32 @@
       <p class="text-body-md text-text-secondary">Xilo prototype pages — click any to open.</p>
     </header>
 
-    <ul class="flex flex-col gap-3">
-      @for (proto of prototypes; track proto.path) {
-        <li>
-          <a
-            [routerLink]="proto.path"
-            class="flex items-center justify-between gap-4 bg-surface rounded-md border border-border p-4 hover:border-border-level-1 transition-colors"
-          >
-            <span class="flex flex-col gap-0.5 min-w-0">
-              <span class="text-body-lg-medium text-text">{{ proto.title }}</span>
-              <span class="text-caption text-text-secondary truncate">{{ proto.description }}</span>
-            </span>
-            <span class="text-body-sm-medium text-text-link shrink-0">{{ proto.path }}</span>
-          </a>
-        </li>
-      }
-    </ul>
+    <app-search-input
+      [value]="query()"
+      (valueChange)="query.set($event)"
+      placeholder="Search prototypes"
+    />
+
+    @if (filtered().length) {
+      <ul class="flex flex-col gap-3">
+        @for (proto of filtered(); track proto.path) {
+          <li>
+            <a
+              [routerLink]="proto.path"
+              class="flex items-center justify-between gap-4 bg-surface rounded-md border border-border p-4 hover:border-border-level-1 transition-colors"
+            >
+              <span class="flex flex-col gap-0.5 min-w-0">
+                <span class="text-body-lg-medium text-text">{{ proto.title }}</span>
+                <span class="text-caption text-text-secondary truncate">{{ proto.description }}</span>
+              </span>
+              <span class="text-body-sm-medium text-text-link shrink-0">{{ proto.path }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="text-body-md text-text-secondary py-4">No prototypes match “{{ query() }}”.</p>
+    }
 
   </div>
 </main>
