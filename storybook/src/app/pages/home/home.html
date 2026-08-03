@@ -1,7 +1,27 @@
-<main class="min-h-screen flex flex-col items-center justify-center gap-2 bg-surface-level-1 text-text">
-  <h1 class="text-h1">{{ title() }}</h1>
-  <p class="text-body-md text-text-secondary">
-    Design tokens live in <code class="text-body-md-medium">src/styles.css</code>.
-    Explore them in Storybook → <code class="text-body-md-medium">npm run storybook</code>.
-  </p>
+<main class="min-h-screen bg-surface-level-1 text-text flex justify-center p-6">
+  <div class="w-full max-w-2xl flex flex-col gap-6">
+
+    <header class="flex flex-col gap-1">
+      <h1 class="text-h2 text-text">Prototypes</h1>
+      <p class="text-body-md text-text-secondary">Xilo prototype pages — click any to open.</p>
+    </header>
+
+    <ul class="flex flex-col gap-3">
+      @for (proto of prototypes; track proto.path) {
+        <li>
+          <a
+            [routerLink]="proto.path"
+            class="flex items-center justify-between gap-4 bg-surface rounded-md border border-border p-4 hover:border-border-level-1 transition-colors"
+          >
+            <span class="flex flex-col gap-0.5 min-w-0">
+              <span class="text-body-lg-medium text-text">{{ proto.title }}</span>
+              <span class="text-caption text-text-secondary truncate">{{ proto.description }}</span>
+            </span>
+            <span class="text-body-sm-medium text-text-link shrink-0">{{ proto.path }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+
+  </div>
 </main>
